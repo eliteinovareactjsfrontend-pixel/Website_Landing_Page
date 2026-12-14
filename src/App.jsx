@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/common/Header";
+import Background from "./components/common/Background";
 import HomePage from "./pages/HomePage";
 
 // Temporary placeholder page. Replace each one with your real page component later.
@@ -13,7 +14,10 @@ const Page = ({ title }) => (
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#0c1e3f]">
+      {/* one common background for the whole site */}
+      <Background />
+
+       <div className="relative z-10">
         <Header />
 
         <main>

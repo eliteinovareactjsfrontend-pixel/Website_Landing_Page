@@ -6,8 +6,6 @@ import React, {
 } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 
-// Later, when your logo is ready: put it in frontend/public/logo.png
-// and change this to: const LOGO_SRC = "/logo.png";
 const LOGO_SRC = null;
 
 const navItems = [
@@ -30,7 +28,6 @@ const navItems = [
   { name: "Privacy Policy", path: "/privacy-policy" },
 ];
 
-// Tiny twinkling dots in the header background
 const sparkles = [
   { l: "6%", t: "28%", d: "0s" },
   { l: "17%", t: "72%", d: "1.2s" },
@@ -99,13 +96,26 @@ const Header = () => {
   const [hoverIdx, setHoverIdx] = useState(null);
   const [pill, setPill] = useState({ left: 0, width: 0, ready: false });
   const [pillAnimate, setPillAnimate] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [particles, setParticles] = useState([]);
 
   const closeTimer = useRef(null);
   const dropdownRef = useRef(null);
   const itemRefs = useRef([]);
   const progressRef = useRef(null);
 
-  // Parent "Maintenance" stays active on its child pages too
+  useEffect(() => {
+    const newParticles = [...Array(6)].map(() => ({
+      left: `${15 + Math.random() * 70}%`,
+      bottom: "10%",
+      animation: `modal-particle ${3 + Math.random() * 2}s ease-out infinite ${
+        Math.random() * 2
+      }s`,
+    }));
+    setParticles(newParticles);
+  }, []);
+
   const isItemActive = (item) =>
     item.dropdown
       ? pathname === item.path ||
@@ -115,15 +125,25 @@ const Header = () => {
   const activeIdx = navItems.findIndex(isItemActive);
   const targetIdx = hoverIdx ?? activeIdx;
 
-  // Close everything whenever the page changes
   useEffect(() => {
     setMobileOpen(false);
     setDesktopDropdown(false);
     setMobileDropdown(false);
     setHoverIdx(null);
+    setIsModalOpen(false);
   }, [pathname]);
 
-  // Close desktop dropdown when clicking outside
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isModalOpen]);
+
   useEffect(() => {
     const handler = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -134,7 +154,6 @@ const Header = () => {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  // Shrink on scroll + scroll progress line
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -151,7 +170,6 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Move the sliding pill to the hovered (or active) nav item
   const measure = () => {
     const el = itemRefs.current[targetIdx];
     if (!el) {
@@ -186,8 +204,15 @@ const Header = () => {
           : "bg-[#0c1e3f]"
       }`}
     >
-      {/* All keyframes live here so no Tailwind config change is needed */}
       <style>{`
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+
         @keyframes ei-aurora-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(120px,18px) scale(1.25); } }
         @keyframes ei-aurora-b { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-140px,-14px) scale(1.2); } }
         @keyframes ei-border-flow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
@@ -198,6 +223,11 @@ const Header = () => {
         @keyframes ei-ring { 0% { box-shadow: 0 0 0 0 rgba(54,132,255,.5); } 100% { box-shadow: 0 0 0 16px rgba(54,132,255,0); } }
         @keyframes ei-shine { 0% { transform: translateX(-250%) skewX(-20deg); } 100% { transform: translateX(450%) skewX(-20deg); } }
         @keyframes ei-drop { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes modal-3d-in { 0% { opacity: 0; transform: perspective(1000px) rotateX(-20deg) translateY(40px) scale(0.9); } 100% { opacity: 1; transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1); } }
+        @keyframes modal-float { 0%,100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); } 50% { transform: translateY(-8px) rotateX(2deg) rotateY(-2deg); } }
+        @keyframes modal-glow-pulse { 0%,100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.1); } }
+        @keyframes modal-particle { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-100px) scale(0); opacity: 0; } }
+        @keyframes btn-float-3d { 0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); } 50% { transform: translateY(-4px) rotateX(4deg) rotateY(-4deg); } }
 
         .ei-aurora-a { animation: ei-aurora-a 14s ease-in-out infinite; }
         .ei-aurora-b { animation: ei-aurora-b 17s ease-in-out infinite; }
@@ -219,12 +249,9 @@ const Header = () => {
 
       {/* ===== BACKGROUND EFFECTS ===== */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* drifting aurora glows */}
         <div className="ei-aurora-a absolute -top-24 left-1/4 h-48 w-96 rounded-full bg-blue-600/15 blur-[100px]" />
         <div className="ei-aurora-b absolute -bottom-20 right-1/4 h-40 w-80 rounded-full bg-purple-600/15 blur-[100px]" />
         <div className="ei-aurora-a absolute -bottom-24 left-0 h-36 w-72 rounded-full bg-cyan-500/10 blur-[90px]" />
-
-        {/* faint tech grid, fades out at the edges */}
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
@@ -237,8 +264,6 @@ const Header = () => {
               "radial-gradient(ellipse at center, black 30%, transparent 75%)",
           }}
         />
-
-        {/* twinkling dots */}
         {sparkles.map((s, i) => (
           <span
             key={i}
@@ -246,8 +271,6 @@ const Header = () => {
             style={{ left: s.l, top: s.t, animationDelay: s.d }}
           />
         ))}
-
-        {/* light streak travelling along the bottom edge */}
         <div className="absolute bottom-0 left-0 h-px w-full bg-cyan-400/10">
           <div className="ei-streak h-px w-24 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
         </div>
@@ -259,7 +282,6 @@ const Header = () => {
           scrolled ? "min-h-[72px] py-2" : "min-h-[88px] py-3"
         }`}
       >
-        {/* LEFT: LOGO + COMPANY NAME */}
         <Link to="/" className="group flex shrink-0 items-center gap-3">
           <div className="relative">
             <span className="ei-glow absolute inset-0 rounded-full bg-cyan-400/40 blur-xl" />
@@ -282,16 +304,13 @@ const Header = () => {
           </div>
         </Link>
 
-        {/* CENTER: NAVIGATION */}
         <nav className="hidden xl:block">
-          {/* animated flowing gradient border */}
           <div className="ei-border-flow rounded-full bg-[linear-gradient(90deg,rgba(34,211,238,0.5),rgba(59,130,246,0.15),rgba(168,85,247,0.5),rgba(59,130,246,0.15),rgba(34,211,238,0.5))] p-[1px]">
             <div className="flex items-center justify-center rounded-full bg-gradient-to-r from-[#102b50] via-[#183b67] to-[#102b50] px-1 py-1 shadow-[inset_0_0_20px_rgba(30,150,255,0.1)]">
               <ul
                 className="relative flex items-center"
                 onMouseLeave={() => setHoverIdx(null)}
               >
-                {/* sliding highlight pill */}
                 <span
                   aria-hidden="true"
                   className={`pointer-events-none absolute bottom-0 top-0 rounded-full border border-cyan-400/60 bg-gradient-to-b from-cyan-400/20 to-blue-500/10 shadow-[0_0_14px_rgba(34,211,238,0.35)] ${
@@ -338,7 +357,6 @@ const Header = () => {
                         )}
                       </NavLink>
 
-                      {/* MAINTENANCE DROPDOWN */}
                       {item.dropdown && (
                         <div
                           className={`absolute left-0 top-full z-50 w-64 pt-3 transition-all duration-300 ${
@@ -348,7 +366,6 @@ const Header = () => {
                           }`}
                         >
                           <div className="relative rounded-2xl border border-cyan-400/25 bg-[#0b2041]/95 p-2 shadow-[0_10px_40px_rgba(0,0,0,0.45),0_0_25px_rgba(34,211,238,0.08)] backdrop-blur-xl">
-                            {/* little pointer notch */}
                             <span className="absolute -top-1.5 left-8 h-3 w-3 rotate-45 border-l border-t border-cyan-400/25 bg-[#0b2041]" />
                             {item.dropdown.map((sub, j) => (
                               <NavLink
@@ -388,34 +405,57 @@ const Header = () => {
           </div>
         </nav>
 
-        {/* RIGHT: CONNECT BUTTON */}
-        <Link
-          to="/contact"
-          className="group relative hidden shrink-0 items-center gap-2 overflow-visible rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3 text-sm font-bold text-white shadow-[0_0_20px_rgba(40,130,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(65,150,255,0.55)] active:translate-y-0 active:scale-95 sm:flex"
-        >
-          {/* pulsing ring */}
-          <span className="ei-ring pointer-events-none absolute inset-0 rounded-full" />
-          {/* shine sweep on hover */}
-          <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-            <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/30 blur-[2px] group-hover:[animation:ei-shine_0.9s_ease]" />
-          </span>
-          <span className="relative">Connect With Us</span>
-          <svg
-            className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5"
-            viewBox="0 0 20 20"
-            fill="none"
+        {/* RIGHT: REDESIGNED 3D CONNECT BUTTON (DESKTOP) */}
+        <div className="hidden shrink-0 sm:block">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="group relative flex items-center justify-center rounded-xl outline-none"
+            style={{ perspective: '800px' }}
           >
-            <path
-              d="M4 10H16M10 4L16 10L10 16"
-              stroke="white"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
+            {/* 3D Depth Layer 1 (Back plate) */}
+            <div className="absolute inset-0 rounded-xl bg-[#0a1d3a] translate-y-2 translate-z-[-10px] shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:translate-y-2.5" />
+            
+            {/* 3D Depth Layer 2 (Back glow) */}
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
 
-        {/* MOBILE MENU BUTTON (hamburger morphs into an X) */}
+            {/* Main Button Face */}
+            <div className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-2.5 text-[14px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
+              
+              {/* Animated Ring / Pulse */}
+              <span className="ei-ring pointer-events-none absolute inset-0 rounded-xl" />
+              
+              {/* Shine Sweep */}
+              <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/40 blur-[3px] group-hover:[animation:ei-shine_0.9s_ease]" />
+              </span>
+
+              {/* Floating particles inside button */}
+              <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
+                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]" style={{ left: '10%', bottom: '20%' }} />
+                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]" style={{ left: '80%', bottom: '30%' }} />
+                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]" style={{ left: '50%', bottom: '10%' }} />
+              </div>
+
+              <span className="relative z-10 tracking-wide drop-shadow-md">Connect With Us</span>
+              
+              {/* 3D Arrow Icon */}
+              <svg
+                className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 drop-shadow-md"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M4 10H16M10 4L16 10L10 16"
+                  stroke="white"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </button>
+        </div>
+
         <button
           onClick={() => setMobileOpen((o) => !o)}
           className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#12305a] text-white transition hover:bg-cyan-400/20 hover:shadow-[0_0_14px_rgba(34,211,238,0.3)] active:scale-95 xl:hidden"
@@ -512,26 +552,50 @@ const Header = () => {
             })}
           </ul>
 
-          <Link
-            to="/contact"
-            className="group relative mt-4 flex items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 active:scale-95 sm:hidden"
-          >
-            <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/30 blur-[2px] group-hover:[animation:ei-shine_0.9s_ease]" />
-            <span className="relative">Connect With Us</span>
-            <svg
-              className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5"
-              viewBox="0 0 20 20"
-              fill="none"
+          {/* MOBILE REDESIGNED 3D CONNECT BUTTON */}
+          <div className="mt-4 sm:hidden">
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="group relative flex w-full items-center justify-center rounded-xl outline-none"
+              style={{ perspective: '800px' }}
             >
-              <path
-                d="M4 10H16M10 4L16 10L10 16"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+              {/* 3D Depth Layer 1 */}
+              <div className="absolute inset-0 rounded-xl bg-[#0a1d3a] translate-y-2 translate-z-[-10px] shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:translate-y-2.5" />
+              
+              {/* 3D Depth Layer 2 */}
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
+
+              {/* Main Button Face */}
+              <div className="relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-3 text-[14px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
+                <span className="ei-ring pointer-events-none absolute inset-0 rounded-xl" />
+                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                  <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/40 blur-[3px] group-hover:[animation:ei-shine_0.9s_ease]" />
+                </span>
+                
+                {/* Floating particles inside button */}
+                <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
+                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]" style={{ left: '10%', bottom: '20%' }} />
+                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]" style={{ left: '80%', bottom: '30%' }} />
+                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]" style={{ left: '50%', bottom: '10%' }} />
+                </div>
+
+                <span className="relative z-10 tracking-wide drop-shadow-md">Connect With Us</span>
+                <svg
+                  className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 drop-shadow-md"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                >
+                  <path
+                    d="M4 10H16M10 4L16 10L10 16"
+                    stroke="white"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </button>
+          </div>
         </nav>
       </div>
 
@@ -540,6 +604,108 @@ const Header = () => {
         ref={progressRef}
         className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] shadow-[0_0_10px_rgba(54,132,255,0.8)]"
       />
+
+      {/* 3D MODAL */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6" style={{ perspective: '1000px' }}>
+          <div 
+            className="absolute inset-0 bg-[#061a36]/80 backdrop-blur-md transition-opacity duration-300"
+            onClick={() => setIsModalOpen(false)}
+          />
+          
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-[2rem]">
+            <div 
+              className="relative w-full overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-[#0b2041]/95 p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_40px_rgba(34,211,238,0.15)]"
+              style={{ 
+                animation: 'modal-3d-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                transformStyle: 'preserve-3d'
+              }}
+            >
+              <div className="absolute inset-0 pointer-events-none" style={{ transform: 'translateZ(-20px)' }}>
+                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-500/20 blur-[80px]" style={{ animation: 'modal-glow-pulse 4s ease-in-out infinite' }} />
+                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-purple-500/20 blur-[80px]" style={{ animation: 'modal-glow-pulse 4s ease-in-out infinite 2s' }} />
+                
+                {particles.map((particle, i) => (
+                  <div 
+                    key={i}
+                    className="absolute h-1 w-1 rounded-full bg-cyan-300/60"
+                    style={{
+                      left: particle.left,
+                      bottom: particle.bottom,
+                      animation: particle.animation,
+                    }}
+                  />
+                ))}
+              </div>
+
+              <button 
+                onClick={() => setIsModalOpen(false)}
+                className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+
+              <div className="relative z-10" style={{ animation: 'modal-float 6s ease-in-out infinite', transformStyle: 'preserve-3d' }}>
+                
+                <div className="mb-6 flex justify-center">
+                  <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-[0_0_30px_rgba(34,211,238,0.4)]" style={{ transform: 'translateZ(30px)' }}>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h2 className="mb-2 text-center text-2xl font-bold text-white" style={{ transform: 'translateZ(20px)' }}>
+                  Let's Connect
+                </h2>
+                <p className="mb-8 text-center text-sm text-slate-300" style={{ transform: 'translateZ(15px)' }}>
+                  Ready to elevate your digital presence? Drop us a line and our team will get back to you within 24 hours.
+                </p>
+
+                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); }}>
+                  <div style={{ transform: 'translateZ(10px)' }}>
+                    <input 
+                      type="text" 
+                      placeholder="Your Name" 
+                      className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
+                    />
+                  </div>
+                  <div style={{ transform: 'translateZ(10px)' }}>
+                    <input 
+                      type="email" 
+                      placeholder="Email Address" 
+                      className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
+                    />
+                  </div>
+                  <div style={{ transform: 'translateZ(10px)' }}>
+                    <textarea 
+                      rows="3" 
+                      placeholder="Your Message" 
+                      className="w-full resize-none rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
+                    ></textarea>
+                  </div>
+                  
+                  <button 
+                    type="submit"
+                    className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(54,132,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_30px_rgba(54,132,255,0.5)] active:translate-y-0 active:scale-[0.98]"
+                    style={{ transform: 'translateZ(25px)' }}
+                  >
+                    <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                      <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/30 blur-[2px] group-hover:[animation:ei-shine_0.9s_ease]" />
+                    </span>
+                    <span className="relative">Send Message</span>
+                    <svg className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none">
+                      <path d="M4 10H16M10 4L16 10L10 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
