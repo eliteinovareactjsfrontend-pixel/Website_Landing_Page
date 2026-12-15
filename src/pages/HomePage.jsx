@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 // Image file lives at: src/assets/hbanner.png
 import HERO_IMAGE from "../assets/hbanner.png";
 // Image file lives at: src/assets/matrimony.png
@@ -11,11 +11,19 @@ import COMPANY_IMG from "../assets/company.png";
 // Image file lives at: src/assets/about.png
 import ABOUT_IMG from "../assets/habout.png";
 
+// Brand Universe card images
+// Image file lives at: src/assets/btechnology.png
+import BU_TECH_IMG from "../assets/btechnology.png";
+// Image file lives at: src/assets/bmatrimony.png
+import BU_MATRI_IMG from "../assets/bmatrimony.png";
+// Image file lives at: src/assets/bproperties.png
+import BU_PROP_IMG from "../assets/bproperties.png";
+
 // ===== ECOSYSTEM CARD LOGOS / IMAGES (put these files in src/assets/ecosystem/) =====
 // TODO: uncomment these when the images are ready, then set logo/image in `brands` below
-// import TECH_LOGO from "../assets/ecosystem/tech-logo.png";
-// import MATRI_LOGO from "../assets/ecosystem/matrimony-logo.png";
-// import PROP_LOGO from "../assets/ecosystem/properties-logo.png";
+import TECH_LOGO from "../assets/tech-logo.png";
+import MATRI_LOGO from "../assets/matrimony-logo.png";
+import PROP_LOGO from "../assets/properties-logo.png";
 
 // NOTE: the page background (glows, grid, shapes, particles, 3D effects)
 // now lives in components/common/Background.jsx and is added once in App.jsx.
@@ -55,7 +63,7 @@ const ripples = [
 // Floating glass chips shown in front of the city (3D depth)
 const chips = [
   { label: "Websites", pos: "left-[4%] top-[14%]", z: 70, d: "0s" },
-  { label: "Mobile Apps", pos: "right-[4%] top-[8%]", z: 90, d: "1.2s" },
+  { label: "Matrimony", pos: "right-[4%] top-[8%]", z: 90, d: "1.2s" },
   { label: "Real Estate", pos: "right-[10%] bottom-[22%]", z: 60, d: "2.1s" },
 ];
 
@@ -80,7 +88,7 @@ const cardSparks = [
 const brands = [
   {
     key: "tech",
-    logo: null, // TECH_LOGO
+    logo: TECH_LOGO, 
     image: COMPANY_IMG,
     imgPos: "100% 40%",
     title: "Eliteinova",
@@ -106,7 +114,7 @@ const brands = [
   },
   {
     key: "matrimony",
-    logo: null, // MATRI_LOGO
+    logo: MATRI_LOGO,
     image: MATRI_IMG,
     imgPos: "75% 8%",
     title: "Eliteinova",
@@ -130,7 +138,7 @@ const brands = [
   },
   {
     key: "properties",
-    logo: null, // PROP_LOGO
+    logo: PROP_LOGO,
     image: PROP_IMG,
     // shows the house on the right side clearly
     imgPos: "85% 50%",
@@ -488,7 +496,18 @@ const BrandCard = ({ b, index }) => {
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         style={{ "--acc": b.accent }}
-        className="hp-card3d group relative flex min-h-[230px] rounded-2xl"
+        role="link"
+        tabIndex={0}
+        aria-label={b.button}
+        onClick={() => window.open(b.href, "_blank", "noopener,noreferrer")}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+             e.preventDefault();
+              e.stopPropagation();
+              window.open(b.href, "_blank", "noopener,noreferrer");
+          }
+        }}
+        className="hp-card3d group relative flex min-h-[230px] cursor-pointer rounded-2xl"
       >
         {/* ---------- FACE: everything that must be clipped to the rounded card ---------- */}
         <div
@@ -559,7 +578,7 @@ const BrandCard = ({ b, index }) => {
                   src={b.logo}
                   alt={`${b.title} ${b.sub} logo`}
                   draggable="false"
-                  className="hp-logo-float relative h-11 w-11 object-contain"
+                  className="hp-logo-float relative h-11 w-11 rounded-full bg-white object-cover p-[2px] shadow-[0_0_12px_rgba(255,255,255,0.35)] ring-2 ring-white/70"
                 />
               ) : (
                 /* temporary logo placeholder until the real logo is added */
@@ -630,6 +649,904 @@ const BrandCard = ({ b, index }) => {
         </div>
       </article>
     </div>
+  );
+};
+
+// ===== OUR BRAND UNIVERSE (larger version + 3D extras) =====
+//
+
+const uIcon = {
+  check: (<><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.7 2.7L16 9.5" /></>),
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+  home: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />,
+  chart: <path d="M4 20V14M10 20V10M16 20V13M3 20h18M4 9l5-4 4 3 7-5" />,
+  shield: (<><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3Z" /><path d="M8.5 12l2.5 2.5L15.5 10" /></>),
+  monitor: (<><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>),
+  star: <path d="M12 3l2.4 5.6L20 9.5l-4.2 3.8L17 19l-5-3-5 3 1.2-5.7L4 9.5l5.6-.9L12 3Z" />,
+   globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9Z" />
+    </>
+  ),
+};
+
+// UIcon now accepts an optional `style` prop
+const UIcon = ({ n, className = "h-4 w-4", style }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    style={style}
+  >
+    {uIcon[n]}
+  </svg>
+);
+
+const universeBrands = [
+  {
+    key: "tech",
+    badge: "Technology",
+    badgeIcon: "globe",
+    badgeStyle: {
+  frame: "linear-gradient(145deg,#e6fbff,#7fd8ff 50%,#3a8dff)",
+  tile: "linear-gradient(145deg,#38c6ff 0%,#1f6fe5 55%,#0f3fa8 100%)",
+  side: "#0b2f7a",
+  glow: "#22d3ee",
+  icon: "#ffffff",
+},
+    decor: "globe",
+    title: "Eliteinova Tech Pvt Ltd",
+    text: "Innovating today. Enriching tomorrow. Eliteinova Tech Pvt Ltd brings advanced technology and smart solutions to empower businesses and communities.",
+    points: [{ t: "Smart Technology", ic: "check" }, { t: "Digital Innovation", ic: "check" }, { t: "Future-Ready Solutions", ic: "check" }],
+    list: "row",
+    button: "Explore Technology",
+    href: "https://www.eliteinovatechpvtltd.in/",
+    image: BU_TECH_IMG, 
+    imgPos: "50% 50%",
+    side: "left",
+    acc: "#22d3ee",
+    acc2: "#3b82f6",
+    panel: "bg-gradient-to-br from-[#0b2c63]/80 via-[#0a2150]/85 to-[#07163a]/90",
+  },
+  {
+    key: "matrimony",
+    badge: "Matrimony",
+    badgeIcon: "heart",
+    decor: "heart",
+    badgeStyle: {
+  frame: "linear-gradient(145deg,#fff0ff,#d9b3ff 50%,#9b5cf6)",
+  tile: "linear-gradient(145deg,#a855f7 0%,#6d28d9 55%,#2e1065 100%)",
+  side: "#3b0f7a",
+  glow: "#c084fc",
+  icon: "#ffffff",
+},
+    title: "Eliteinova Matrimony",
+    text: "Find your life partner with trust & care. Eliteinova Matrimony helps you discover meaningful connections for a happier life.",
+    points: [{ t: "Trusted Matches", ic: "heart" }, { t: "Verified Profiles", ic: "heart" }, { t: "Lifetime Support", ic: "heart" }],
+    list: "row",
+    button: "Explore Matrimony",
+    href: "https://eliteinovamatrimony.in/",
+    image: BU_MATRI_IMG,
+    imgPos: "85% 20%",
+    side: "right",
+    acc: "#c084fc",
+    acc2: "#ec4899",
+    panel: "bg-gradient-to-br from-[#2b1660]/80 via-[#1c1b5e]/80 to-[#0f1a48]/90",
+  },
+  {
+    key: "properties",
+    badge: "Properties",
+    badgeIcon: "home",
+  badgeStyle: {
+  frame: "linear-gradient(145deg,#d9fff0,#5eead4 50%,#10b981)",
+  tile: "linear-gradient(145deg,#10b981 0%,#065f46 45%,#03211a 100%)",
+  side: "#02302a",
+  glow: "#34d399",
+  icon: "#b8ffe0",
+},
+    decor: "house",
+    title: "Eliteinova Properties Hub",
+    text: "Discover premium homes and better living. Eliteinova Properties Hub offers the finest residential and commercial properties for your dream life.",
+    points: [{ t: "Premium Homes", ic: "home" }, { t: "Smart Investments", ic: "chart" }, { t: "Better Living", ic: "shield" }],
+    list: "row",
+    button: "Explore Properties",
+    href: "https://eliteinovapropertieshub.in/",
+    image: BU_PROP_IMG,
+    imgPos: "80% 50%",
+    side: "left",
+    acc: "#34d399",
+    acc2: "#06b6d4",
+    panel: "bg-gradient-to-br from-[#0b3d3f]/70 via-[#0b2b4c]/85 to-[#071a3a]/90",
+  },
+];
+
+const UniverseRow = ({ b, index }) => {
+  const [ref, shown] = useReveal(0.15);
+  const right = b.side === "right";
+
+  return (
+    <div
+      ref={ref}
+      className={`bu-reveal ${shown ? "bu-in" : ""}`}
+      style={{ animationDelay: `${index * 0.1}s`, perspective: "1400px" }}
+    >
+      <Tilt maxX={3} maxY={4} style={{ "--acc": b.acc }} className="group relative">
+        {/* ---------- slanted glass panel ---------- */}
+        <div
+          className={`bu-panel pointer-events-none absolute inset-0 overflow-hidden rounded-[34px] border ${
+            right ? "skew-x-[3deg]" : "-skew-x-[3deg]"
+          } ${b.panel}`}
+          style={{ borderColor: `${b.acc}66` }}
+        >
+          <span
+            className="bu-glow absolute -top-12 h-56 w-56 rounded-full blur-[80px]"
+            style={{ background: `${b.acc}33`, [right ? "right" : "left"]: "-3rem" }}
+          />
+          <span
+            className="bu-glow absolute -bottom-14 h-56 w-56 rounded-full blur-[80px]"
+            style={{ background: `${b.acc2}2e`, [right ? "left" : "right"]: "-2rem", animationDelay: "2s" }}
+          />
+          {whySparks.map((s, k) => (
+            <span
+              key={k}
+              className="ab-spark absolute bottom-0 rounded-full"
+              style={{
+                left: s.l, width: s.s, height: s.s, background: b.acc,
+                boxShadow: `0 0 8px 2px ${b.acc}`,
+                animationDuration: s.dur, animationDelay: s.d,
+              }}
+            />
+          ))}
+          <span className="bu-sheen absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+            <span
+              className="bu-line absolute inset-y-0 left-0 w-1/3"
+              style={{ background: `linear-gradient(90deg, transparent, ${b.acc}, transparent)` }}
+            />
+          </div>
+          <div className="ab-glare absolute inset-0" />
+        </div>
+
+        {/* ---------- 3D decoration (globe / heart / house) ---------- */}
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-[34px] lg:block">
+          {b.decor === "globe" && (
+            <div className="bu-float absolute right-6 top-4 h-24 w-24 opacity-80" style={{ perspective: "600px" }}>
+              <span className="bu-ring absolute inset-0 rounded-full border" style={{ borderColor: b.acc }} />
+              <span
+                className="bu-ring absolute inset-2 rounded-full border border-dashed"
+                style={{ borderColor: b.acc2, animationDirection: "reverse", animationDuration: "12s" }}
+              />
+              <UIcon
+                n="globe"
+                className="bu-spin-y absolute inset-7 h-10 w-10"
+                style={{ color: b.acc, filter: `drop-shadow(0 0 8px ${b.acc})` }}
+              />
+            </div>
+          )}
+
+          {b.decor === "heart" && (
+            <div className="bu-float absolute bottom-5 left-4 h-20 w-20">
+             
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={b.acc}
+                strokeWidth="1.2"
+                className="bu-heartbeat relative h-20 w-20 -rotate-12 opacity-70"
+                style={{ filter: `drop-shadow(0 0 12px ${b.acc})` }}
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </div>
+          )}
+
+          {b.decor === "house" && (
+            <div className="bu-cube absolute right-6 top-4 h-20 w-20 opacity-80">
+              <span className="bu-ring absolute inset-[-6px] rounded-full border" style={{ borderColor: b.acc }} />
+              <UIcon
+                n="home"
+                className="absolute inset-4 h-12 w-12"
+                style={{ color: b.acc, filter: `drop-shadow(0 0 10px ${b.acc})` }}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* ---------- content ---------- */}
+        <div
+          className={`relative z-10 grid items-center gap-5 p-4 sm:p-5 lg:gap-8 lg:px-8 lg:py-6 ${
+            right ? "lg:grid-cols-[1fr_1.08fr]" : "lg:grid-cols-[1.08fr_1fr]"
+          }`}
+        >
+               {/* IMAGE CELL */}
+          <div className={`relative order-1 min-w-0 ${right ? "lg:order-2" : ""}`}>
+            {/* masked picture layer (merges into the card) */}
+            <div
+              className={`relative -my-8 px-6 py-8
+                [-webkit-mask-image:linear-gradient(to_bottom,#000_0,#000_75%,transparent_100%)]
+                [mask-image:linear-gradient(to_bottom,#000_0,#000_75%,transparent_100%)]
+                ${
+                  right
+                    ? "lg:[-webkit-mask-image:linear-gradient(to_left,#000_0,#000_55%,transparent_100%)] lg:[mask-image:linear-gradient(to_left,#000_0,#000_55%,transparent_100%)]"
+                    : "lg:[-webkit-mask-image:linear-gradient(to_right,#000_0,#000_55%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,#000_0,#000_55%,transparent_100%)]"
+                }`}
+            >
+              {/* soft glow behind the frame */}
+              <div
+                className={`absolute inset-x-5 inset-y-7 rounded-[30px] blur-xl ${right ? "-skew-x-[6deg]" : "skew-x-[6deg]"}`}
+                style={{ background: `${b.acc}33` }}
+              />
+
+              {/* stacked outline layers */}
+              <span
+                className={`pointer-events-none absolute inset-x-6 inset-y-8 rounded-[30px] border ${
+                  right ? "-skew-x-[6deg] translate-x-5" : "skew-x-[6deg] -translate-x-5"
+                } translate-y-3 opacity-40`}
+                style={{ borderColor: b.acc }}
+              />
+              <span
+                className={`pointer-events-none absolute inset-x-6 inset-y-8 rounded-[30px] border-2 ${
+                  right ? "-skew-x-[6deg] translate-x-2.5" : "skew-x-[6deg] -translate-x-2.5"
+                } translate-y-1.5 opacity-70`}
+                style={{ borderColor: b.acc, boxShadow: `0 0 18px ${b.acc}55` }}
+              />
+
+              {/* main slanted frame */}
+              <div
+                className={`relative h-[170px] overflow-hidden rounded-[30px] border-2 sm:h-[210px] lg:h-[250px] ${
+                  right ? "-skew-x-[6deg]" : "skew-x-[6deg]"
+                }`}
+                style={{
+                  borderColor: b.acc,
+                  boxShadow: `0 0 0 4px ${b.acc}14, 0 0 34px ${b.acc}66, 14px 22px 44px rgba(0,0,0,.5)`,
+                }}
+              >
+                <div className={`absolute inset-y-0 -inset-x-[3%] ${right ? "skew-x-[6deg]" : "-skew-x-[6deg]"}`}>
+                  <img
+                    src={b.image}
+                    alt={b.title}
+                    draggable="false"
+                    style={{ objectPosition: b.imgPos }}
+                    className="bu-img h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06152f]/40 via-transparent to-transparent" />
+                <span className="bu-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+
+                {/* holographic scan line */}
+                <span
+                  className="bu-scan pointer-events-none absolute inset-x-0 h-10"
+                  style={{ background: `linear-gradient(to bottom, transparent, ${b.acc}55, transparent)` }}
+                />
+                {/* corner brackets */}
+                {[
+                  "left-3 top-3 border-l-2 border-t-2",
+                  "right-3 top-3 border-r-2 border-t-2",
+                  "left-3 bottom-3 border-b-2 border-l-2",
+                  "right-3 bottom-3 border-b-2 border-r-2",
+                ].map((c) => (
+                  <span
+                    key={c}
+                    className={`pointer-events-none absolute h-4 w-4 ${c}`}
+                    style={{ borderColor: b.acc, filter: `drop-shadow(0 0 4px ${b.acc})` }}
+                  />
+                ))}
+
+                <span
+                  className="pointer-events-none absolute inset-x-6 bottom-0 h-[3px] rounded-full"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${b.acc}, transparent)`,
+                    boxShadow: `0 0 14px 3px ${b.acc}`,
+                  }}
+                />
+              </div>
+            </div>
+
+    {/* floating 3D glow badge (rotating) */}
+<div
+  className={`bu-badge-float absolute -top-6 z-20 ${right ? "right-2" : "left-2"}`}
+  style={{ perspective: "700px" }}
+>
+  <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d" }}>
+    {/* glow under the badge */}
+    <span
+      className="pointer-events-none absolute inset-0 rounded-[20px] blur-xl"
+      style={{ background: `${b.badgeStyle.glow}99`, transform: "translateZ(-24px) scale(1.2)" }}
+    />
+    {/* pulse ring */}
+    <span
+      className="ab-pulse pointer-events-none absolute inset-0 rounded-[20px] border"
+      style={{ borderColor: b.badgeStyle.glow }}
+    />
+    {/* thickness layers */}
+    <span
+      className="absolute inset-0 rounded-[20px]"
+      style={{ background: b.badgeStyle.side, transform: "translateZ(-14px)" }}
+    />
+    <span
+      className="absolute inset-0 rounded-[20px]"
+      style={{ background: b.badgeStyle.side, filter: "brightness(1.5)", transform: "translateZ(-7px)" }}
+    />
+
+    {/* light glass frame */}
+    <div
+      className="relative h-full w-full rounded-[20px] p-[5px]"
+      style={{
+        background: b.badgeStyle.frame,
+        boxShadow: `0 0 26px ${b.badgeStyle.glow}bb, inset 0 2px 3px rgba(255,255,255,.8), inset 0 -3px 5px rgba(0,0,0,.2)`,
+        transform: "translateZ(4px)",
+      }}
+    >
+      {/* glowing colour tile */}
+      <div
+        className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[15px]"
+        style={{
+          background: b.badgeStyle.tile,
+          boxShadow: `inset 0 0 14px ${b.badgeStyle.glow}aa, inset 0 2px 4px rgba(255,255,255,.4), inset 0 -3px 6px rgba(0,0,0,.35)`,
+        }}
+      >
+        <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent" />
+        <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+        {/* neon icon */}
+        <span
+          className="relative"
+          style={{
+            color: b.badgeStyle.icon,
+            filter: `drop-shadow(0 0 3px ${b.badgeStyle.icon}) drop-shadow(0 0 10px ${b.badgeStyle.glow}) drop-shadow(0 0 18px ${b.badgeStyle.glow})`,
+          }}
+        >
+          <UIcon n={b.badgeIcon} className="h-8 w-8" />
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+          
+          {/* TEXT */}
+          <div className={`ab-layer relative order-2 px-1 lg:px-3 ${right ? "lg:order-1" : ""}`}>
+            <span
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold text-white"
+              style={{
+                borderColor: `${b.acc}88`,
+                background: `linear-gradient(90deg, ${b.acc}33, ${b.acc2}33)`,
+                boxShadow: `0 0 14px ${b.acc}33`,
+              }}
+            >
+              <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: b.acc, boxShadow: `0 0 8px ${b.acc}` }} />
+              {b.badge}
+            </span>
+
+            <h3 className="mt-2.5 text-xl font-extrabold leading-tight text-white sm:text-2xl lg:text-[28px]">{b.title}</h3>
+
+            <p className="mt-2.5 max-w-xl text-[13px] leading-5 text-slate-200/90 sm:text-sm sm:leading-6">{b.text}</p>
+
+            {/* feature points: 3D flip-in with hover lift */}
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2" style={{ perspective: "700px" }}>
+              {b.points.map((p, i) => (
+                <li
+                  key={p.t}
+                  className={`bu-point flex items-center gap-2 text-[13px] font-semibold text-slate-100 sm:text-sm ${shown ? "bu-point-in" : ""}`}
+                  style={{ animationDelay: `${0.5 + i * 0.15}s` }}
+                >
+                  <span
+                    className="flex h-5 w-5 items-center justify-center rounded-full border"
+                    style={{ color: b.acc, borderColor: `${b.acc}66`, background: `${b.acc}14`, filter: `drop-shadow(0 0 4px ${b.acc}aa)` }}
+                  >
+                    <UIcon n={p.ic} className="h-3 w-3" />
+                  </span>
+                  {p.t}
+                </li>
+              ))}
+            </ul>
+
+            <a
+  href={b.href}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group/btn relative mt-4 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+  style={{ boxShadow: `0 0 18px ${b.acc}33` }}
+>
+  {/* spinning gradient border */}
+  <span
+    className="absolute -inset-[150%] animate-[spin_4s_linear_infinite]"
+    style={{
+      background: `conic-gradient(from 0deg, transparent 0%, ${b.acc} 20%, ${b.acc2} 38%, transparent 60%, transparent 100%)`,
+    }}
+  />
+  {/* dark pill */}
+  <span className="relative flex items-center gap-3 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-6 pr-1 text-[13px] font-semibold text-white">
+    <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+    <span className="relative">{b.button}</span>
+    <span
+      className="relative flex h-8 w-8 items-center justify-center rounded-full text-[#06152f] transition-transform duration-500 group-hover/btn:-rotate-45 group-hover/btn:scale-110"
+      style={{
+        background: `linear-gradient(135deg, ${b.acc}, ${b.acc2})`,
+        boxShadow: `0 0 12px ${b.acc}99`,
+      }}
+    >
+      <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none">
+        <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </span>
+</a>
+          </div>
+        </div>
+      </Tilt>
+    </div>
+  );
+};
+
+const BrandUniverse = () => {
+  const [headRef, headShown] = useReveal(0.3);
+  const [barRef, barShown] = useReveal(0.3);
+
+  return (
+    <section id="our-brands" className="relative isolate pt-2 pb-12 sm:pt-3 sm:pb-16">
+      {/* background decoration */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="bu-glow absolute -left-32 top-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-[90px]" />
+        <div className="bu-glow absolute right-[-100px] top-[35%] h-72 w-72 rounded-full bg-purple-500/10 blur-[100px]" style={{ animationDelay: "2s" }} />
+        <div className="bu-glow absolute bottom-0 left-[35%] h-56 w-56 rounded-full bg-emerald-500/10 blur-[90px]" style={{ animationDelay: "3s" }} />
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(125,211,252,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,.4) 1px, transparent 1px)",
+            backgroundSize: "65px 65px",
+          }}
+        />
+
+        {/* 3D rings, drifting cubes and rising dots */}
+        <div className="bu-ring-wrap absolute left-[6%] top-[18%] h-40 w-40" style={{ perspective: "800px" }}>
+          <div className="bu-ring absolute inset-0 rounded-full border border-cyan-300/30" />
+        </div>
+        <div className="bu-ring-wrap absolute right-[5%] bottom-[14%] h-52 w-52" style={{ perspective: "800px" }}>
+          <div className="bu-ring absolute inset-0 rounded-full border border-purple-300/30" style={{ animationDirection: "reverse" }} />
+        </div>
+        <span className="bu-drift absolute right-[14%] top-[10%] h-6 w-6 rotate-12 rounded-md border border-cyan-300/40 bg-cyan-400/5" />
+        <span className="bu-drift absolute left-[10%] bottom-[22%] h-5 w-5 -rotate-12 rounded-md border border-emerald-300/40 bg-emerald-400/5" style={{ animationDelay: "2s" }} />
+        {[12, 28, 46, 63, 81, 92].map((l, i) => (
+          <span
+            key={l}
+            className="ab-spark absolute bottom-0 h-1 w-1 rounded-full bg-cyan-200"
+            style={{ left: `${l}%`, boxShadow: "0 0 8px 2px #67e8f9", animationDuration: `${9 + i}s`, animationDelay: `${i * 1.3}s` }}
+          />
+        ))}
+      </div>
+
+      <div className="relative mx-auto max-w-[1280px] px-5 lg:px-10">
+        {/* HEADING */}
+        <div ref={headRef} className={`relative mb-8 text-center bu-reveal ${headShown ? "bu-in" : ""}`}>
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
+            <span className="flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[.22em] text-white shadow-[0_0_16px_rgba(52,211,153,.25)] backdrop-blur-xl">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_8px_#34d399]" />
+              Our Brands
+            </span>
+            <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
+          </div>
+
+          <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+            Three Powerful Brands. One <span className="ab-grad">Eliteinova.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Innovative solutions. Lasting value. A better tomorrow.
+          </p>
+          <div className="mx-auto mt-4 h-px w-48 bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
+        </div>
+
+        {/* THREE ROWS + animated connectors */}
+        <div className="space-y-0">
+          {universeBrands.map((b, i) => (
+            <React.Fragment key={b.key}>
+              <UniverseRow b={b} index={i} />
+              {i < universeBrands.length - 1 && (
+                <div
+                  className="relative mx-auto my-1 hidden h-8 w-px lg:block"
+                  style={{
+                    background: `linear-gradient(to bottom, ${b.acc}, ${universeBrands[i + 1].acc})`,
+                    opacity: 0.5,
+                  }}
+                >
+                  <span
+                    className="bu-conn absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full"
+                    style={{ background: b.acc, boxShadow: `0 0 10px 3px ${b.acc}` }}
+                  />
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+      {/* BOTTOM BAR */}
+<div ref={barRef} className={`mt-8 bu-reveal ${barShown ? "bu-in" : ""}`} style={{ perspective: "1400px" }}>
+  <Tilt maxX={3} maxY={4} style={{ "--acc": "#22d3ee" }} className="group relative">
+    <div
+      className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[26px] border border-cyan-300/50 px-6 py-3 backdrop-blur-xl lg:flex-row lg:justify-between lg:px-8"
+      style={{
+        background: "linear-gradient(100deg, rgba(4,20,64,.92) 0%, rgba(8,40,110,.78) 50%, rgba(4,20,64,.92) 100%)",
+        boxShadow: "0 0 36px rgba(34,211,238,.25), inset 0 0 28px rgba(54,132,255,.25), inset 0 1px 0 rgba(255,255,255,.25)",
+      }}
+    >
+      {/* top glowing line */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
+        <span className="bu-line absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-300 to-transparent" />
+      </div>
+      <span className="bu-sheen pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="ab-glare pointer-events-none absolute inset-0" />
+
+      {/* LEFT: sparkle badge + text */}
+      <div className="ab-layer relative flex items-center gap-4">
+        <div className="relative h-11 w-11 shrink-0">
+          <span className="ab-pulse absolute inset-0 rounded-2xl border border-cyan-300" />
+          <div
+            className="relative h-full w-full rounded-2xl p-[4px]"
+            style={{
+              background: "linear-gradient(145deg,#e6fbff,#7fd8ff 50%,#3a8dff)",
+              boxShadow: "0 0 24px rgba(34,211,238,.8), inset 0 2px 3px rgba(255,255,255,.8)",
+            }}
+          >
+            <div
+              className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[12px]"
+              style={{
+                background: "linear-gradient(145deg,#38c6ff 0%,#1f6fe5 55%,#0f3fa8 100%)",
+                boxShadow: "inset 0 0 12px rgba(34,211,238,.8), inset 0 -3px 6px rgba(0,0,0,.3)",
+              }}
+            >
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent" />
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="ab-bob relative h-5 w-5 text-white"
+                style={{ filter: "drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #22d3ee)" }}
+              >
+                <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div className="text-base font-bold leading-snug text-white sm:text-lg">
+          Building a Smarter, Kinder and
+          <span className="block bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+            More Connected World
+          </span>
+        </div>
+      </div>
+
+      {/* divider */}
+      <div className="hidden h-10 w-px bg-gradient-to-b from-transparent via-cyan-300/60 to-transparent lg:block" />
+
+      {/* MIDDLE: three glowing icons */}
+      <div className="ab-layer relative flex items-center gap-6 sm:gap-10">
+        {[
+          { t: "Technology", ic: "monitor", c: "#38bdf8", g: "linear-gradient(145deg,#1b4fd8,#0a2a6b)" },
+          { t: "Matrimony", ic: "heart", c: "#c084fc", g: "linear-gradient(145deg,#6d28d9,#2e1065)" },
+          { t: "Properties", ic: "home", c: "#34d399", g: "linear-gradient(145deg,#0f766e,#03211a)" },
+        ].map((x) => (
+          <div key={x.t} className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-3">
+            <span
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border"
+              style={{
+                background: x.g,
+                borderColor: `${x.c}aa`,
+                color: x.c,
+                boxShadow: `0 0 18px ${x.c}88, inset 0 0 10px ${x.c}55`,
+              }}
+            >
+              <span className="ab-pulse pointer-events-none absolute inset-0 rounded-full border" style={{ borderColor: x.c }} />
+              <span style={{ filter: `drop-shadow(0 0 4px ${x.c}) drop-shadow(0 0 9px ${x.c})` }}>
+                <UIcon n={x.ic} className="h-4 w-4" />
+              </span>
+            </span>
+            <span className="text-xs font-semibold text-slate-100 sm:text-sm">{x.t}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* RIGHT: gradient button */}
+            <a
+        href="https://www.eliteinovatechpvtltd.in/html/contact.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ab-layer group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#22d36b] via-[#2f9bff] to-[#8b3cf0] py-2 pl-6 pr-5 text-[13px] font-bold text-white shadow-[0_0_22px_rgba(80,140,255,.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(139,60,240,.7)] active:scale-95"
+      >
+        <span className="bu-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+        <span className="relative">Connect With Us</span>
+        <svg className="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" viewBox="0 0 20 20" fill="none">
+          <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    {/* animated border on hover */}
+    <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
+      <span className="ab-border-spin absolute -inset-[60%]" />
+    </div>
+  </Tilt>
+</div>
+      </div>
+    </section>
+  );
+};
+
+// ===== TECHNOLOGIES WE WORK WITH =====
+const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const LOBE = "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons";
+
+const techLogos = [
+  { name: "Node.js", src: `${DEV}/nodejs/nodejs-original.svg` },
+  { name: "React", src: `${DEV}/react/react-original.svg` },
+  { name: "Shopify", src: "https://cdn.simpleicons.org/shopify/7AB55C" },
+  { name: "Python", src: `${DEV}/python/python-original.svg` },
+  { name: "PHP", src: `${DEV}/php/php-original.svg` },
+  { name: "MySQL", src: `${DEV}/mysql/mysql-original.svg` },
+  { name: "PostgreSQL", src: `${DEV}/postgresql/postgresql-original.svg` },
+  { name: "MongoDB", src: `${DEV}/mongodb/mongodb-original.svg` },
+  { name: "FastAPI", src: `${DEV}/fastapi/fastapi-original.svg` },
+  { name: "Java", src: `${DEV}/java/java-original.svg` },
+  { name: "JavaScript", src: `${DEV}/javascript/javascript-original.svg` },
+  { name: "TypeScript", src: `${DEV}/typescript/typescript-original.svg` },
+  { name: "Angular", src: `${DEV}/angularjs/angularjs-original.svg` },
+  { name: "Azure", src: `${DEV}/azure/azure-original.svg` },
+  { name: "Firebase", src: "https://cdn.simpleicons.org/firebase/FFCA28" },
+  { name: "Figma", src: `${DEV}/figma/figma-original.svg` },
+  { name: "Git", src: `${DEV}/git/git-original.svg` },
+  { name: "Google Cloud", src: `${DEV}/googlecloud/googlecloud-original.svg` },
+  { name: "Flutter", src: `${DEV}/flutter/flutter-original.svg` },
+  { name: "Claude", src: `${LOBE}/claude-color.svg` },
+  { name: "DeepSeek", src: `${LOBE}/deepseek-color.svg` },
+  { name: "ChatGPT", src: `${LOBE}/openai.svg`, invert: true },
+];
+
+// ===== FOOTER DATA (same links as Header.jsx) =====
+const SITE = "https://www.eliteinovatechpvtltd.in";
+
+const footerLinks = [
+  { name: "Home", path: "/" },
+  { name: "Website", href: `${SITE}/html/website.html` },
+  { name: "SEO", href: `${SITE}/html/seo.html` },
+  { name: "About Us", href: `${SITE}/html/about.html` },
+  { name: "Blog", href: `${SITE}/html/blog.html` },
+  { name: "Contact Us", href: `${SITE}/html/contact.html` },
+  { name: "Privacy Policy", href: `${SITE}/html/privacy.html` },
+];
+
+const footerBrands = [
+  { name: "Eliteinova Tech Pvt Ltd", href: `${SITE}/`, logo: TECH_LOGO, c: "#22d3ee" },
+  { name: "Eliteinova Matrimony", href: "https://eliteinovamatrimony.in/", logo: MATRI_LOGO, c: "#f5b942" },
+  { name: "Eliteinova Properties Hub", href: "https://eliteinovapropertieshub.in/", logo: PROP_LOGO, c: "#34d399" },
+];
+
+const footerServices = [
+  { name: "Website Development", href: `${SITE}/html/website.html` },
+  { name: "SEO Services", href: `${SITE}/html/seo.html` },
+  { name: "Real Estate Solutions", href: "https://eliteinovapropertieshub.in/" },
+  { name: "Matrimony Platforms", href: "https://eliteinovamatrimony.in/" },
+];
+
+// TODO: put your real phone, hours and social URLs here
+const footerContact = {
+  email: "info@eliteinovatechpvtltd.in",
+  phone: "+91 73972 60093",
+  address: "Plot 78, 1st Street, Kumaran Colony, Vadaplani, Chennai, Tamil Nadu, India.",
+  hours: "10:00 AM – 6:00 PM",
+};
+
+const footerSocials = [
+  { name: "LinkedIn", href: "#", path: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.06 3.75-2.06 4 0 4.74 2.63 4.74 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4V9.75Z" },
+  { name: "YouTube", href: "#", path: "M21.6 7.2a2.5 2.5 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.83.43A2.5 2.5 0 0 0 2.4 7.2C2 8.78 2 12 2 12s0 3.22.4 4.8a2.5 2.5 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.83-.43a2.5 2.5 0 0 0 1.77-1.77C22 15.22 22 12 22 12s0-3.22-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" },
+  { name: "X", href: "#", path: "M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.16h1.7L7.4 4.74H5.57l11.1 14.42Z" },
+  { name: "Instagram", href: "#", path: "M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" },
+];
+
+// opens the "Let's Connect" popup from Header.jsx
+const openConnectModal = () => window.dispatchEvent(new Event("open-connect-modal"));
+const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+const FooterHeading = ({ children }) => (
+  <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
+    <span className="h-3.5 w-[3px] rounded-full bg-gradient-to-b from-[#22d3ee] to-[#9145f5]" />
+    {children}
+  </div>
+);
+
+const FIcon = ({ children }) => (
+  <svg className="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+);
+
+
+// ===== CONTACT / GET IN TOUCH SECTION =====
+const ContactSection = () => {
+  const [ref, shown] = useReveal(0.15);
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  // TODO: replace with your backend API call. For now it opens the mail app with the message filled in.
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`;
+    window.location.href = `mailto:${footerContact.email}?subject=${encodeURIComponent(
+      "Website enquiry from " + form.name
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+    setForm({ name: "", email: "", phone: "", message: "" });
+    setTimeout(() => setSent(false), 5000);
+  };
+
+  const rows = [
+    {
+      c: "#22d3ee",
+      label: "Address",
+      value: footerContact.address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`,
+      icon: <><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    },
+    {
+      c: "#3b9cff",
+      label: "Email",
+      value: footerContact.email,
+      href: `mailto:${footerContact.email}`,
+      icon: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    },
+    {
+      c: "#34d399",
+      label: "Call us",
+      value: footerContact.phone,
+      href: `tel:${footerContact.phone.replace(/\s/g, "")}`,
+      icon: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />,
+    },
+    {
+      c: "#f5b942",
+      label: "Working hours",
+      value: footerContact.hours,
+      icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    },
+  ];
+
+  const inputCls =
+    "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none backdrop-blur transition focus:border-cyan-300/70 focus:bg-white/10 focus:shadow-[0_0_16px_rgba(34,211,238,0.15)]";
+
+  return (
+    <section id="contact" className="relative px-5 pb-16 lg:px-10">
+      <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
+        <div ref={ref} className={`ab-flip ${shown ? "ab-flip-in" : ""}`}>
+          <Tilt maxX={0} maxY={0} style={{ "--acc": "#3684ff" }} className="group">
+            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-6 sm:px-8 lg:py-6">
+              {/* glow effects */}
+              <span className="ab-orb pointer-events-none absolute -left-10 top-4 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
+              <span className="ab-orb pointer-events-none absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-purple-500/20 blur-3xl" style={{ animationDelay: "2s" }} />
+           
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
+                <span className="ab-bar absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+              </div>
+
+              <div className="relative grid items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
+                {/* ---------- LEFT: details + map ---------- */}
+                <div>
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200 backdrop-blur">
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
+                    Contact
+                  </div>
+                  <h3 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+                    Get in <span className="ab-grad">Touch</span>
+                  </h3>
+                  <p className="mt-2 text-lg font-semibold text-cyan-200">Eliteinova Tech Pvt Ltd</p>
+
+                  <ul className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+                    {rows.map((r) => {
+                      const inner = (
+                        <>
+                          <span
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-white/5"
+                            style={{ color: r.c, borderColor: `${r.c}66`, filter: `drop-shadow(0 0 6px ${r.c}88)` }}
+                          >
+                            <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              {r.icon}
+                            </svg>
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">{r.label}</span>
+                            <span className="block break-words text-sm leading-relaxed text-slate-100">{r.value}</span>
+                          </span>
+                        </>
+                      );
+                      return (
+                        <li key={r.label} className={r.label === "Address" ? "sm:col-span-2" : ""}>
+                          {r.href ? (
+                            <a
+                              href={r.href}
+                              target={r.href.startsWith("http") ? "_blank" : undefined}
+                              rel="noopener noreferrer"
+                              className="flex items-start gap-3 transition hover:text-cyan-300"
+                            >
+                              {inner}
+                            </a>
+                          ) : (
+                            <div className="flex items-start gap-3">{inner}</div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  {/* map (dark look, normal colours on hover) */}
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-cyan-300/30 shadow-[0_0_24px_rgba(34,211,238,0.15)]">
+                    <iframe
+                      title="Eliteinova Tech Pvt Ltd location"
+                      src={`https://www.google.com/maps?q=${encodeURIComponent(footerContact.address)}&output=embed`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="block h-[150px] w-full opacity-90 transition duration-500 [filter:invert(90%)_hue-rotate(180deg)] hover:opacity-100 hover:[filter:none]"
+                    />
+                  </div>
+                </div>
+
+                               {/* ---------- RIGHT: form ---------- */}
+                <div className="flex flex-col rounded-2xl border border-white/15 bg-white/5 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur sm:p-6">
+                  <h4 className="text-xl font-bold text-white sm:text-2xl">Send us a message</h4>
+                  <p className="mb-5 mt-1 text-sm text-slate-300">
+                    Tell us about your project and our team will get back to you shortly.
+                  </p>
+
+                  <form onSubmit={onSubmit} className="flex flex-1 flex-col gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <input name="name" required value={form.name} onChange={onChange} placeholder="Your Name" className={inputCls} />
+                      <input name="email" type="email" required value={form.email} onChange={onChange} placeholder="Your Email" className={inputCls} />
+                    </div>
+                    <input name="phone" type="tel" value={form.phone} onChange={onChange} placeholder="Your Phone Number" className={inputCls} />
+                    <textarea
+                      name="message"
+                      required
+                      rows={3}
+                      value={form.message}
+                      onChange={onChange}
+                      placeholder="Your Message"
+                      className={`${inputCls} min-h-[84px] flex-1 resize-none`}
+                    />
+
+                    <div className="flex flex-wrap items-center gap-4">
+                      <button
+                        type="submit"
+                        className="group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] py-3 pl-7 pr-6 text-sm font-bold text-white shadow-[0_10px_24px_rgba(54,132,255,0.35)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(54,132,255,0.55)] active:scale-95"
+                      >
+                        <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                        <span className="relative">Send Message</span>
+                        <svg className="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" viewBox="0 0 20 20" fill="none">
+                          <path d="M4 10H16M10 4L16 10L10 16" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+
+                      {sent && (
+                        <span className="text-sm text-emerald-300" role="status">
+                          Thank you! Your message is ready to send in your mail app.
+                        </span>
+                      )}
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            {/* animated gradient border */}
+            <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+              <span className="ab-border-spin absolute -inset-[60%]" />
+            </div>
+          </Tilt>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -849,6 +1766,10 @@ const HomePage = () => {
         </div>
       </section>
 
+  
+
+<BrandUniverse />
+
            {/* ===================== ABOUT ELITEINOVA ===================== */}
       <section className="relative overflow-hidden pb-16 pt-6 lg:pb-24">
         {/* background extras */}
@@ -905,10 +1826,7 @@ const HomePage = () => {
               </h3>
 
               <p className="ab-word mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300" style={{ transitionDelay: "0.45s" }}>
-                Eliteinova Pvt Tech Ltd is a forward-thinking company focused on
-                technology, meaningful connections and property solutions.
-                Through our digital platforms, we aim to create innovative
-                experiences and opportunities for people.
+                At Eliteinova Tech Pvt Ltd, we turn innovative ideas into powerful software solutions that help businesses thrive in the digital age. We have been driven by a single goal: to empower organizations with technology that solves real-world problems, streamlines operations, and creates lasting value.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3" style={{ perspective: "800px" }}>
@@ -926,8 +1844,10 @@ const HomePage = () => {
                 ))}
               </div>
 
-              <NavLink
-                to="/about"
+               <a
+                href="https://www.eliteinovatechpvtltd.in/html/about.html"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="ab-word group relative mt-8 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_26px_rgba(245,185,66,0.4)] active:scale-95"
                 style={{ transitionDelay: "0.9s" }}
               >
@@ -941,7 +1861,7 @@ const HomePage = () => {
                     </svg>
                   </span>
                 </span>
-              </NavLink>
+              </a>
             </div>
           </div>
 
@@ -995,145 +1915,119 @@ const HomePage = () => {
       </section>
 
       
-{/* ===================== COMPACT CTA BANNER ===================== */}
-<section className="relative px-5 pb-8 lg:px-10 -mt-10">
-  <div
-    className="hp-eco-wrap mx-auto max-w-[1600px]"
-    style={{ perspective: "1200px" }}
-  >
-    <Tilt
-      maxX={4}
-      maxY={5}
-      style={{ "--acc": "#22d3ee" }}
-      className="group"
-    >
-      {/* Glass banner */}
-      <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-7 text-center sm:px-10 sm:py-8 lg:py-9">
+      {/* ===================== TECHNOLOGIES WE WORK WITH ===================== */}
+      <section className="relative px-5 pb-10 lg:px-10 -mt-10">
+        <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
+          <Tilt maxX={2} maxY={3} style={{ "--acc": "#22d3ee" }} className="group">
+            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-8 sm:px-10 lg:py-10">
+              {/* glow effects */}
+              <span className="ab-orb pointer-events-none absolute -left-10 top-4 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
+              <span
+                className="ab-orb pointer-events-none absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-purple-500/20 blur-3xl"
+                style={{ animationDelay: "2s" }}
+              />
+             
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
+                <span className="ab-bar absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+              </div>
 
-        {/* Background glow effects */}
-        <span className="ab-orb pointer-events-none absolute -left-10 top-4 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
+              <div className="ab-layer relative">
+                {/* heading */}
+                <div className="mb-8 text-center">
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200 backdrop-blur">
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
+                    Our Stack
+                  </div>
+                  <h3 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+                    Technologies we <span className="ab-grad">work with</span>
+                  </h3>
+                </div>
 
-        <span
-          className="ab-orb pointer-events-none absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-purple-500/20 blur-3xl"
-          style={{ animationDelay: "2s" }}
-        />
-
-        {/* 3D orbit effect */}
-        <div className="ab-orbit-wrap pointer-events-none absolute inset-0 hidden sm:block">
-          <div className="ab-orbit" />
-        </div>
-
-        {/* Floating sparkles */}
-        {whySparks.map((s, k) => (
-          <span
-            key={k}
-            className="ab-spark pointer-events-none absolute bottom-0 rounded-full"
-            style={{
-              left: s.l,
-              width: s.s,
-              height: s.s,
-              background: "#22d3ee",
-              boxShadow: "0 0 8px 2px #22d3ee",
-              animationDuration: s.dur,
-              animationDelay: s.d,
-            }}
-          />
-        ))}
-
-        {/* Light sweep and cursor glare */}
-       
-
-        <div className="ab-glare pointer-events-none absolute inset-0" />
-
-        {/* Top glowing line */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
-          <span className="ab-bar absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
-        </div>
-
-        {/* Center content */}
-        <div className="ab-layer relative mx-auto max-w-2xl">
-
-          {/* Let's Connect badge */}
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
-            Let&apos;s Connect
-          </div>
-
-          {/* Heading */}
-          <h3 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
-            Let&apos;s Build the{" "}
-            <span className="ab-grad">Future</span> Together.
-          </h3>
-
-          {/* Description */}
-          <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
-            Explore our digital platforms and discover what Eliteinova can create for you.
-          </p>
-
-          {/* Connect button */}
-          <NavLink
-            to="/contact"
-            className="cta-btn group/btn relative mt-5 inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#3684ff] to-[#9145f5] py-1 pl-5 pr-1 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(54,132,255,0.55)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(54,132,255,0.7)] active:scale-95"
-          >
-            <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-
-            <span className="relative">
-              Connect With Us
-            </span>
-
-            <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/20 transition-transform duration-500 group-hover/btn:-rotate-45 group-hover/btn:scale-110">
-              <svg
-                className="h-3.5 w-3.5"
-                viewBox="0 0 20 20"
-                fill="none"
-              >
-                <path
-                  d="M4 10H16M10 4L16 10L10 16"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </NavLink>
-
-        </div>
-      </div>
-
-      {/* Animated gradient border */}
-      <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-        <span className="ab-border-spin absolute -inset-[60%]" />
-      </div>
-
-    </Tilt>
-  </div>
-</section>
-
-
-      {/* ===================== FOOTER ===================== */}
-      <footer className="relative border-t border-white/10 px-5 pb-6 pt-10 lg:px-10 bg-slate-900/40 backdrop-blur">
-        <div className="hp-eco-wrap mx-auto max-w-[1600px]">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr]">
-            {/* brand */}
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#00b9ed] via-[#3684ff] to-[#9145f5] text-lg font-extrabold">E</span>
-                <div className="leading-tight">
-                  <div className="text-base font-bold">Eliteinova</div>
-                  <div className="text-xs text-slate-300">Tech Pvt Ltd</div>
+                {/* logos */}
+                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-11">
+                  {techLogos.map((t) => (
+                    <div
+                      key={t.name}
+                        className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2 py-3 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/10 hover:shadow-[0_10px_24px_rgba(34,211,238,0.2)]"
+                    >
+                      <img
+                        src={t.src}
+                        alt={t.name}
+                        loading="lazy"
+                        draggable="false"
+                        className={`h-10 w-10 object-contain ${t.invert ? "invert" : ""}`}
+                      />
+                      <span className="text-[11px] font-medium text-slate-200">{t.name}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <p className="mt-3 text-xs text-slate-400">Innovating Today, Enriching Tomorrow.</p>
             </div>
 
-            {/* quick links */}
+            {/* animated gradient border */}
+            <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+              <span className="ab-border-spin absolute -inset-[60%]" />
+            </div>
+          </Tilt>
+        </div>
+      </section>
+
+        <ContactSection />
+
+            {/* ===================== FOOTER ===================== */}
+      <footer className="relative border-t border-white/10 bg-slate-900/40 px-5 pb-6 pt-12 backdrop-blur lg:px-10">
+        <div className="hp-eco-wrap mx-auto max-w-[1600px]">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr_1.4fr]">
+            {/* brand */}
             <div>
-              <div className="mb-3 text-sm font-semibold">Quick Links</div>
-              <ul className="space-y-2 text-xs text-slate-300">
-                {[["Home", "/"], ["About", "/about"], ["Careers", "/careers"], ["Contact", "/contact"]].map(([t, to]) => (
-                  <li key={t}>
-                    <NavLink to={to} className="transition hover:text-cyan-300">{t}</NavLink>
+              <NavLink to="/" onClick={scrollTop} className="flex items-center gap-3">
+                <img
+                  src={TECH_LOGO}
+                  alt="Eliteinova Tech Pvt Ltd logo"
+                  draggable="false"
+                  className="h-11 w-11 rounded-full bg-white object-cover p-[2px] ring-2 ring-white/60 shadow-[0_0_14px_rgba(54,132,255,0.45)]"
+                />
+                <div className="leading-tight">
+                  <div className="text-base font-bold text-white">Eliteinova</div>
+                  <div className="text-xs text-slate-300">Tech Pvt Ltd</div>
+                </div>
+              </NavLink>
+              <p className="mt-3 text-xs font-semibold text-cyan-200">Innovating Today, Enriching Tomorrow.</p>
+              <p className="mt-2 max-w-xs text-xs leading-relaxed text-slate-400">
+                We build websites and digital platforms across technology, matrimony and real estate, so people and businesses can connect and grow.
+              </p>
+              <button
+                type="button"
+                onClick={openConnectModal}
+                className="group mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(54,132,255,0.4)] transition hover:-translate-y-0.5 active:scale-95"
+              >
+                Connect With Us
+                <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10H16M10 4L16 10L10 16" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            {/* quick links (same as header) */}
+            <div>
+              <FooterHeading>Quick Links</FooterHeading>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                {footerLinks.map((l) => (
+                  <li key={l.name}>
+                    {l.href ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-cyan-300">
+                        {l.name}
+                      </a>
+                    ) : (
+                      <NavLink
+                        to={l.path}
+                        end
+                        onClick={scrollTop}
+                        className={({ isActive }) => `transition hover:text-cyan-300 ${isActive ? "font-semibold text-cyan-300" : ""}`}
+                      >
+                        {l.name}
+                      </NavLink>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -1141,53 +2035,102 @@ const HomePage = () => {
 
             {/* our brands */}
             <div>
-              <div className="mb-3 text-sm font-semibold">Our Brands</div>
-              <ul className="space-y-2.5 text-xs font-semibold text-slate-200">
-                {[
-                  ["Eliteinova Tech Pvt Ltd", "https://www.eliteinovatechpvtltd.in/", "#22d3ee"],
-                  ["Eliteinova Matrimony", "https://eliteinovamatrimony.in/", "#f43f5e"],
-                  ["Eliteinova Properties Hub", "https://eliteinovapropertieshub.in/", "#fb923c"],
-                ].map(([t, href, c]) => (
-                  <li key={t}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition hover:text-cyan-300">
-                      <span className="flex h-5 w-5 items-center justify-center rounded text-[11px] font-extrabold" style={{ color: c, border: `1px solid ${c}66` }}>E</span>
-                      {t}
+              <FooterHeading>Our Brands</FooterHeading>
+              <ul className="space-y-3 text-xs font-semibold text-slate-200">
+                {footerBrands.map((b) => (
+                  <li key={b.name}>
+                    <a href={b.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition hover:text-cyan-300">
+                      <img
+                        src={b.logo}
+                        alt=""
+                        draggable="false"
+                        className="h-6 w-6 rounded-full bg-white object-cover p-[1px] ring-1"
+                        style={{ "--tw-ring-color": `${b.c}99` }}
+                      />
+                      {b.name}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* get in touch */}
+            {/* what we do */}
             <div>
-              <div className="mb-3 text-sm font-semibold">Get in Touch</div>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-center gap-2">
-                  <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-                  info@eliteinova.com
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg className="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                  Chennai, India
+              <FooterHeading>What We Do</FooterHeading>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                {footerServices.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-cyan-300">
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <button type="button" onClick={openConnectModal} className="text-left transition hover:text-cyan-300">
+                    Start a Project
+                  </button>
                 </li>
               </ul>
-              <div className="mt-3 flex gap-2">
-                {["in", "yt", "x", "ig"].map((s) => (
-                  <a key={s} href="#" className="flex h-7 w-7 items-center justify-center rounded-md border border-white/20 text-[10px] font-bold uppercase text-slate-300 transition hover:border-cyan-300 hover:text-cyan-300">
-                    {s}
+            </div>
+
+            {/* get in touch */}
+            <div>
+              <FooterHeading>Get in Touch</FooterHeading>
+              <ul className="space-y-3 text-xs text-slate-300">
+  <li>
+    <a href={`mailto:${footerContact.email}`} className="flex items-start gap-2.5 break-all transition hover:text-cyan-300">
+      <span className="mt-0.5"><FIcon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></FIcon></span>
+      {footerContact.email}
+    </a>
+  </li>
+  <li>
+    <a href={`tel:${footerContact.phone.replace(/\s/g, "")}`} className="flex items-start gap-2.5 transition hover:text-cyan-300">
+      <span className="mt-0.5"><FIcon><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></FIcon></span>
+      {footerContact.phone}
+    </a>
+  </li>
+  <li>
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-start gap-2.5 leading-relaxed transition hover:text-cyan-300"
+    >
+      <span className="mt-0.5"><FIcon><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></FIcon></span>
+      {footerContact.address}
+    </a>
+  </li>
+  <li className="flex items-start gap-2.5">
+    <span className="mt-0.5"><FIcon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></FIcon></span>
+    {footerContact.hours}
+  </li>
+</ul>
+
+              <div className="mt-4 flex gap-2">
+                {footerSocials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target={s.href === "#" ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    title={s.name}
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-white/20 text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-300"
+                  >
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d={s.path} /></svg>
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-slate-400 sm:flex-row">
-            <span>© 2026 Eliteinova Tech Pvt Ltd All rights reserved.</span>
-            <span>
-              <NavLink to="/privacy" className="hover:text-cyan-300">Privacy Policy</NavLink>
-              <span className="mx-2">|</span>
-              <NavLink to="/terms" className="hover:text-cyan-300">Terms of Service</NavLink>
-            </span>
+          {/* bottom bar */}
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-400 sm:flex-row">
+            <span>© {new Date().getFullYear()} Eliteinova Tech Pvt Ltd. All rights reserved.</span>
+            <a href={`${SITE}/html/privacy.html`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
+              Privacy Policy
+            </a>
+           
           </div>
         </div>
       </footer>
@@ -1586,6 +2529,108 @@ const HomePage = () => {
         @media (hover: none) {
           .ab-tilt { transform: none !important; }
         }
+
+   /* ---------- OUR BRAND UNIVERSE ---------- */
+@keyframes bu-reveal { from { opacity: 0; transform: translateY(60px) rotateX(14deg) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes bu-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bu-cube { 0%,100% { transform: translateY(0) rotate(-14deg); } 50% { transform: translateY(-14px) rotate(10deg); } }
+@keyframes bu-ring { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+@keyframes bu-sheen { 0%,55% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(560%) skewX(-20deg); } }
+@keyframes bu-glow { 0%,100% { opacity: .35; transform: scale(.95); } 50% { opacity: .8; transform: scale(1.08); } }
+@keyframes bu-line { 0% { transform: translateX(-110%); } 100% { transform: translateX(310%); } }
+
+.bu-reveal { opacity: 0; transform-origin: 50% 100%; }
+.bu-in { animation: bu-reveal .9s cubic-bezier(.2,.8,.2,1) both; }
+.bu-float { animation: bu-float 6s ease-in-out infinite; }
+.bu-cube { animation: bu-cube 7s ease-in-out infinite; }
+.bu-glow { animation: bu-glow 5s ease-in-out infinite; }
+.bu-sheen { display: none; }
+.bu-line { animation: bu-line 4.2s ease-in-out infinite; }
+.bu-ring { animation: bu-ring 8s linear infinite; }
+.bu-ring::after {
+  content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 9999px;
+  background: #9be7ff; box-shadow: 0 0 12px 4px rgba(155,231,255,.8);
+}
+
+/* glass panel */
+.bu-panel {
+  box-shadow: 0 25px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
+  transition: box-shadow .4s ease, border-color .4s ease;
+}
+.bu-panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,.10), transparent 35%);
+}
+.group:hover .bu-panel {
+  box-shadow: 0 25px 70px rgba(0,0,0,.4), 0 0 50px color-mix(in srgb, var(--acc) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* slanted neon image frame (3D) */
+.bu-frame {
+  border-radius: 30px; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--acc) 75%, transparent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--acc) 10%, transparent),
+    0 0 38px color-mix(in srgb, var(--acc) 45%, transparent),
+    18px 26px 50px rgba(0,0,0,.5);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 1024px) {
+  .bu-frame-l { transform: perspective(1400px) rotateY(10deg) rotateX(2deg); }
+  .bu-frame-r { transform: perspective(1400px) rotateY(-10deg) rotateX(2deg); }
+  .group:hover .bu-frame-l, .group:hover .bu-frame-r { transform: perspective(1400px) rotateY(0deg) rotateX(0deg); }
+}
+.bu-img {
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -8px), 0) scale(1.08);
+  transition: transform .45s ease-out;
+}
+.group:hover .bu-img { transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -8px), 0) scale(1.14); }
+
+.bu-btn { transition: transform .35s ease, filter .35s ease; }
+.bu-btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bu-reveal { opacity: 1; }
+  .bu-in, .bu-float, .bu-cube, .bu-glow, .bu-sheen, .bu-line, .bu-ring { animation: none !important; }
+  .bu-frame, .bu-img, .bu-btn { transition: none !important; }
+}
+
+@keyframes bu-badge-rot {
+  0%,100% { transform: rotateX(8deg) rotateY(-30deg); }
+  50% { transform: rotateX(8deg) rotateY(30deg); }
+}
+@keyframes bu-badge-float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.bu-badge-rot { animation: bu-badge-rot 5s ease-in-out infinite; }
+.bu-badge-float { animation: bu-badge-float 6s ease-in-out infinite; }
+
+/* ---- Brand Universe extras ---- */
+@keyframes bu-scan { 0% { top: -20%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+@keyframes bu-spin-y { to { transform: rotateY(360deg); } }
+@keyframes bu-heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+@keyframes bu-point-in { 0% { opacity: 0; transform: translateY(14px) rotateX(-70deg); } 100% { opacity: 1; transform: none; } }
+@keyframes bu-conn { 0% { top: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes bu-drift { 0%,100% { transform: translate3d(0,0,0) rotate(12deg); } 50% { transform: translate3d(14px,-22px,0) rotate(60deg); } }
+
+.bu-scan { animation: bu-scan 5s ease-in-out 1s infinite; }
+.bu-spin-y { animation: bu-spin-y 6s linear infinite; transform-style: preserve-3d; }
+.bu-heartbeat { animation: bu-heartbeat 2.4s ease-in-out infinite; }
+.bu-point { opacity: 0; transition: transform .3s ease; }
+.bu-point-in { animation: bu-point-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.bu-point:hover { transform: translateY(-3px) translateZ(10px); }
+.bu-conn { animation: bu-conn 2.8s ease-in-out infinite; }
+.bu-drift { animation: bu-drift 12s ease-in-out infinite; }
+.bu-ring-wrap { transform-style: preserve-3d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bu-scan, .bu-spin-y, .bu-heartbeat, .bu-conn, .bu-drift { animation: none !important; }
+  .bu-point { opacity: 1; }
+  .bu-point-in { animation: none; }
+}
+  
       `}</style>
     </div>
   );

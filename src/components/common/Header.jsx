@@ -5,27 +5,47 @@ import React, {
   useRef,
 } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
+import { createPortal } from "react-dom";
+import techLogo from "../../assets/tech-logo.png";
 
-const LOGO_SRC = null;
+const LOGO_SRC = techLogo;
 
 const navItems = [
   { name: "Home", path: "/" },
-  { name: "Website", path: "/website" },
-  { name: "Mobile App", path: "/mobile-app" },
   {
-    name: "Maintenance",
-    path: "/maintenance",
-    dropdown: [
-      { name: "Website Maintenance", path: "/website-maintenance" },
-      { name: "Application Maintenance", path: "/application-maintenance" },
-      { name: "Technical Support", path: "/technical-support" },
-    ],
+    name: "Website",
+    href: "https://www.eliteinovatechpvtltd.in/html/website.html",
   },
-  { name: "SEO", path: "/seo" },
-  { name: "About Us", path: "/about" },
-  { name: "Blog", path: "/blog" },
-  { name: "Contact Us", path: "/contact" },
-  { name: "Privacy Policy", path: "/privacy-policy" },
+  // { name: "Mobile App", path: "/mobile-app" },
+  // {
+  //   name: "Maintenance",
+  //   path: "/maintenance",
+  //   dropdown: [
+  //     { name: "Website Maintenance", path: "/website-maintenance" },
+  //     { name: "Application Maintenance", path: "/application-maintenance" },
+  //     { name: "Technical Support", path: "/technical-support" },
+  //   ],
+  // },
+  {
+    name: "SEO",
+    href: "https://www.eliteinovatechpvtltd.in/html/seo.html",
+  },
+  {
+    name: "About Us",
+    href: "https://www.eliteinovatechpvtltd.in/html/about.html",
+  },
+  {
+    name: "Blog",
+    href: "https://www.eliteinovatechpvtltd.in/html/blog.html",
+  },
+  {
+    name: "Contact Us",
+    href: "https://www.eliteinovatechpvtltd.in/html/contact.html",
+  },
+  {
+    name: "Privacy Policy",
+    href: "https://www.eliteinovatechpvtltd.in/html/privacy.html",
+  },
 ];
 
 const sparkles = [
@@ -44,7 +64,7 @@ const LogoMark = () =>
     <img
       src={LOGO_SRC}
       alt="Eliteinova logo"
-      className="h-[53px] w-[53px] object-contain"
+      className="h-[65px] w-[65px] rounded-xl object-contain"
     />
   ) : (
     <svg
@@ -116,8 +136,17 @@ const Header = () => {
     setParticles(newParticles);
   }, []);
 
+  useEffect(() => {
+  const open = () => setIsModalOpen(true);
+  window.addEventListener("open-connect-modal", open);
+  return () => window.removeEventListener("open-connect-modal", open);
+}, []);
+
+  // External pages (item.href) open in a new tab, so they are never "active" here.
   const isItemActive = (item) =>
-    item.dropdown
+    item.href
+      ? false
+      : item.dropdown
       ? pathname === item.path ||
         item.dropdown.some((s) => pathname === s.path)
       : pathname === item.path;
@@ -325,6 +354,10 @@ const Header = () => {
 
                 {navItems.map((item, i) => {
                   const highlighted = targetIdx === i;
+                  const linkClass = `relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-semibold transition-colors duration-300 2xl:px-3 2xl:text-[15px] ${
+                    highlighted ? "text-white" : "text-slate-300"
+                  }`;
+
                   return (
                     <li
                       key={item.name}
@@ -339,23 +372,36 @@ const Header = () => {
                       }}
                       onMouseLeave={item.dropdown ? closeDropdown : undefined}
                     >
-                      <NavLink
-                        to={item.path}
-                        end
-                        onFocus={() => setHoverIdx(i)}
-                        onBlur={() => setHoverIdx(null)}
-                        className={`relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-semibold transition-colors duration-300 2xl:px-3 2xl:text-[15px] ${
-                          highlighted ? "text-white" : "text-slate-300"
-                        }`}
-                      >
-                        {item.name}
-                        {item.dropdown && (
-                          <Chevron
-                            open={desktopDropdown}
-                            className={highlighted ? "text-cyan-300" : ""}
-                          />
-                        )}
-                      </NavLink>
+                      {item.href ? (
+                        /* EXTERNAL PAGE -> opens in a separate tab/window */
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onFocus={() => setHoverIdx(i)}
+                          onBlur={() => setHoverIdx(null)}
+                          className={linkClass}
+                        >
+                          {item.name}
+                        </a>
+                      ) : (
+                        /* INTERNAL ROUTE */
+                        <NavLink
+                          to={item.path}
+                          end
+                          onFocus={() => setHoverIdx(i)}
+                          onBlur={() => setHoverIdx(null)}
+                          className={linkClass}
+                        >
+                          {item.name}
+                          {item.dropdown && (
+                            <Chevron
+                              open={desktopDropdown}
+                              className={highlighted ? "text-cyan-300" : ""}
+                            />
+                          )}
+                        </NavLink>
+                      )}
 
                       {item.dropdown && (
                         <div
@@ -410,20 +456,19 @@ const Header = () => {
           <button
             onClick={() => setIsModalOpen(true)}
             className="group relative flex items-center justify-center rounded-xl outline-none"
-            style={{ perspective: '800px' }}
+            style={{ perspective: "800px" }}
           >
             {/* 3D Depth Layer 1 (Back plate) */}
             <div className="absolute inset-0 rounded-xl bg-[#0a1d3a] translate-y-2 translate-z-[-10px] shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:translate-y-2.5" />
-            
+
             {/* 3D Depth Layer 2 (Back glow) */}
             <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
 
             {/* Main Button Face */}
             <div className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-2.5 text-[14px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
-              
               {/* Animated Ring / Pulse */}
               <span className="ei-ring pointer-events-none absolute inset-0 rounded-xl" />
-              
+
               {/* Shine Sweep */}
               <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
                 <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/40 blur-[3px] group-hover:[animation:ei-shine_0.9s_ease]" />
@@ -431,13 +476,24 @@ const Header = () => {
 
               {/* Floating particles inside button */}
               <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
-                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]" style={{ left: '10%', bottom: '20%' }} />
-                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]" style={{ left: '80%', bottom: '30%' }} />
-                <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]" style={{ left: '50%', bottom: '10%' }} />
+                <span
+                  className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]"
+                  style={{ left: "10%", bottom: "20%" }}
+                />
+                <span
+                  className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]"
+                  style={{ left: "80%", bottom: "30%" }}
+                />
+                <span
+                  className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]"
+                  style={{ left: "50%", bottom: "10%" }}
+                />
               </div>
 
-              <span className="relative z-10 tracking-wide drop-shadow-md">Connect With Us</span>
-              
+              <span className="relative z-10 tracking-wide drop-shadow-md">
+                Connect With Us
+              </span>
+
               {/* 3D Arrow Icon */}
               <svg
                 className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 drop-shadow-md"
@@ -492,6 +548,12 @@ const Header = () => {
           <ul className="flex flex-col gap-1">
             {navItems.map((item, i) => {
               const active = isItemActive(item);
+              const mobileClass = `relative flex-1 overflow-hidden rounded-xl border px-4 py-3 text-sm font-medium transition ${
+                active
+                  ? "border-cyan-400/60 bg-gradient-to-r from-[#12305a] to-[#12305a]/40 text-white"
+                  : "border-transparent text-slate-200 hover:bg-cyan-400/10 hover:text-cyan-300"
+              }`;
+
               return (
                 <li
                   key={item.name}
@@ -503,20 +565,26 @@ const Header = () => {
                   }`}
                 >
                   <div className="flex items-center">
-                    <NavLink
-                      to={item.path}
-                      end
-                      className={`relative flex-1 overflow-hidden rounded-xl border px-4 py-3 text-sm font-medium transition ${
-                        active
-                          ? "border-cyan-400/60 bg-gradient-to-r from-[#12305a] to-[#12305a]/40 text-white"
-                          : "border-transparent text-slate-200 hover:bg-cyan-400/10 hover:text-cyan-300"
-                      }`}
-                    >
-                      {active && (
-                        <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-                      )}
-                      {item.name}
-                    </NavLink>
+                    {item.href ? (
+                      /* EXTERNAL PAGE -> opens in a separate tab/window */
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileOpen(false)}
+                        className={mobileClass}
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      /* INTERNAL ROUTE */
+                      <NavLink to={item.path} end className={mobileClass}>
+                        {active && (
+                          <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+                        )}
+                        {item.name}
+                      </NavLink>
+                    )}
 
                     {item.dropdown && (
                       <button
@@ -557,11 +625,11 @@ const Header = () => {
             <button
               onClick={() => setIsModalOpen(true)}
               className="group relative flex w-full items-center justify-center rounded-xl outline-none"
-              style={{ perspective: '800px' }}
+              style={{ perspective: "800px" }}
             >
               {/* 3D Depth Layer 1 */}
               <div className="absolute inset-0 rounded-xl bg-[#0a1d3a] translate-y-2 translate-z-[-10px] shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:translate-y-2.5" />
-              
+
               {/* 3D Depth Layer 2 */}
               <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
 
@@ -571,15 +639,26 @@ const Header = () => {
                 <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
                   <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/40 blur-[3px] group-hover:[animation:ei-shine_0.9s_ease]" />
                 </span>
-                
+
                 {/* Floating particles inside button */}
                 <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
-                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]" style={{ left: '10%', bottom: '20%' }} />
-                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]" style={{ left: '80%', bottom: '30%' }} />
-                  <span className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]" style={{ left: '50%', bottom: '10%' }} />
+                  <span
+                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]"
+                    style={{ left: "10%", bottom: "20%" }}
+                  />
+                  <span
+                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]"
+                    style={{ left: "80%", bottom: "30%" }}
+                  />
+                  <span
+                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]"
+                    style={{ left: "50%", bottom: "10%" }}
+                  />
                 </div>
 
-                <span className="relative z-10 tracking-wide drop-shadow-md">Connect With Us</span>
+                <span className="relative z-10 tracking-wide drop-shadow-md">
+                  Connect With Us
+                </span>
                 <svg
                   className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 drop-shadow-md"
                   viewBox="0 0 20 20"
@@ -606,27 +685,39 @@ const Header = () => {
       />
 
       {/* 3D MODAL */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6" style={{ perspective: '1000px' }}>
-          <div 
+      {isModalOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+          style={{ perspective: "1000px" }}
+        >
+          <div
             className="absolute inset-0 bg-[#061a36]/80 backdrop-blur-md transition-opacity duration-300"
             onClick={() => setIsModalOpen(false)}
           />
-          
+
           <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-[2rem]">
-            <div 
+            <div
               className="relative w-full overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-[#0b2041]/95 p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_40px_rgba(34,211,238,0.15)]"
-              style={{ 
-                animation: 'modal-3d-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
-                transformStyle: 'preserve-3d'
+              style={{
+                animation: "modal-3d-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+                transformStyle: "preserve-3d",
               }}
             >
-              <div className="absolute inset-0 pointer-events-none" style={{ transform: 'translateZ(-20px)' }}>
-                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-500/20 blur-[80px]" style={{ animation: 'modal-glow-pulse 4s ease-in-out infinite' }} />
-                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-purple-500/20 blur-[80px]" style={{ animation: 'modal-glow-pulse 4s ease-in-out infinite 2s' }} />
-                
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ transform: "translateZ(-20px)" }}
+              >
+                <div
+                  className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-500/20 blur-[80px]"
+                  style={{ animation: "modal-glow-pulse 4s ease-in-out infinite" }}
+                />
+                <div
+                  className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-purple-500/20 blur-[80px]"
+                  style={{ animation: "modal-glow-pulse 4s ease-in-out infinite 2s" }}
+                />
+
                 {particles.map((particle, i) => (
-                  <div 
+                  <div
                     key={i}
                     className="absolute h-1 w-1 rounded-full bg-cyan-300/60"
                     style={{
@@ -638,73 +729,119 @@ const Header = () => {
                 ))}
               </div>
 
-              <button 
+              <button
                 onClick={() => setIsModalOpen(false)}
                 className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 transition hover:bg-white/10 hover:text-white"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  <path
+                    d="M1 1L13 13M1 13L13 1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
 
-              <div className="relative z-10" style={{ animation: 'modal-float 6s ease-in-out infinite', transformStyle: 'preserve-3d' }}>
-                
+              <div
+                className="relative z-10"
+                style={{
+                  animation: "modal-float 6s ease-in-out infinite",
+                  transformStyle: "preserve-3d",
+                }}
+              >
                 <div className="mb-6 flex justify-center">
-                  <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-[0_0_30px_rgba(34,211,238,0.4)]" style={{ transform: 'translateZ(30px)' }}>
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <div
+                    className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-[0_0_30px_rgba(34,211,238,0.4)]"
+                    style={{ transform: "translateZ(30px)" }}
+                  >
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                     </svg>
                   </div>
                 </div>
 
-                <h2 className="mb-2 text-center text-2xl font-bold text-white" style={{ transform: 'translateZ(20px)' }}>
+                <h2
+                  className="mb-2 text-center text-2xl font-bold text-white"
+                  style={{ transform: "translateZ(20px)" }}
+                >
                   Let's Connect
                 </h2>
-                <p className="mb-8 text-center text-sm text-slate-300" style={{ transform: 'translateZ(15px)' }}>
-                  Ready to elevate your digital presence? Drop us a line and our team will get back to you within 24 hours.
+                <p
+                  className="mb-8 text-center text-sm text-slate-300"
+                  style={{ transform: "translateZ(15px)" }}
+                >
+                  Ready to elevate your digital presence? Drop us a line and our
+                  team will get back to you within 24 hours.
                 </p>
 
-                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); }}>
-                  <div style={{ transform: 'translateZ(10px)' }}>
-                    <input 
-                      type="text" 
-                      placeholder="Your Name" 
+                <form
+                  className="space-y-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setIsModalOpen(false);
+                  }}
+                >
+                  <div style={{ transform: "translateZ(10px)" }}>
+                    <input
+                      type="text"
+                      placeholder="Your Name"
                       className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
                     />
                   </div>
-                  <div style={{ transform: 'translateZ(10px)' }}>
-                    <input 
-                      type="email" 
-                      placeholder="Email Address" 
+                  <div style={{ transform: "translateZ(10px)" }}>
+                    <input
+                      type="email"
+                      placeholder="Email Address"
                       className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
                     />
                   </div>
-                  <div style={{ transform: 'translateZ(10px)' }}>
-                    <textarea 
-                      rows="3" 
-                      placeholder="Your Message" 
+                  <div style={{ transform: "translateZ(10px)" }}>
+                    <textarea
+                      rows="3"
+                      placeholder="Your Message"
                       className="w-full resize-none rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
                     ></textarea>
                   </div>
-                  
-                  <button 
+
+                  <button
                     type="submit"
                     className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(54,132,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_30px_rgba(54,132,255,0.5)] active:translate-y-0 active:scale-[0.98]"
-                    style={{ transform: 'translateZ(25px)' }}
+                    style={{ transform: "translateZ(25px)" }}
                   >
                     <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
                       <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/30 blur-[2px] group-hover:[animation:ei-shine_0.9s_ease]" />
                     </span>
                     <span className="relative">Send Message</span>
-                    <svg className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none">
-                      <path d="M4 10H16M10 4L16 10L10 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg
+                      className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                    >
+                      <path
+                        d="M4 10H16M10 4L16 10L10 16"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </button>
                 </form>
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
