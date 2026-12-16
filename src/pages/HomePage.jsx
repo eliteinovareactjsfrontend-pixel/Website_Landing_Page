@@ -25,6 +25,12 @@ import TECH_LOGO from "../assets/tech-logo.png";
 import MATRI_LOGO from "../assets/matrimony-logo.png";
 import PROP_LOGO from "../assets/properties-logo.png";
 
+// Product Categories images (src/assets/products/)
+import PC_WEB_IMG from "../assets/web-design.png";
+import PC_ECOM_IMG from "../assets/ecommerce-web.png";
+import PC_MOBILE_IMG from "../assets/mobile-app.png";
+import PC_SEO_IMG from "../assets/seo.png";
+
 // NOTE: the page background (glows, grid, shapes, particles, 3D effects)
 // now lives in components/common/Background.jsx and is added once in App.jsx.
 
@@ -569,7 +575,7 @@ const BrandCard = ({ b, index }) => {
         </div>
 
         {/* ---------- TEXT SIDE (pushed forward in 3D) ---------- */}
-        <div className="hp-card-layer relative z-10 flex w-[54%] flex-col justify-between p-4 sm:p-5">
+        <div className="hp-card-layer relative z-10 flex w-[62%] flex-col justify-between p-4 sm:w-[54%] sm:p-5 xl:w-[60%] 2xl:w-[54%]">
           {/* logo + heading */}
           <div className="flex items-center gap-3">
             <div className="hp-logo-wrap relative h-11 w-11 shrink-0">
@@ -605,8 +611,8 @@ const BrandCard = ({ b, index }) => {
               e.preventDefault();
               window.open(b.href, "_blank", "noopener,noreferrer");
             }}
-            className={`hp-card-btn relative mt-4 inline-flex w-fit items-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-[13px] font-semibold transition-all duration-300 active:scale-95 ${
-              b.fancyBtn ? "py-1 pl-5 pr-1" : "px-5 py-2"
+            className={`hp-card-btn relative mt-4 inline-flex w-fit items-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-[12px] font-semibold transition-all duration-300 active:scale-95 sm:text-[13px] ${
+              b.fancyBtn ? "py-1 pl-4 pr-1 sm:pl-5" : "px-5 py-2"
             } ${b.btnCls}`}
           >
             {/* shine sweeping across (fancy button only) */}
@@ -898,7 +904,7 @@ const UniverseRow = ({ b, index }) => {
 
               {/* main slanted frame */}
               <div
-                className={`relative h-[170px] overflow-hidden rounded-[30px] border-2 sm:h-[210px] lg:h-[250px] ${
+                className={`relative h-[170px] overflow-hidden rounded-[30px] border-2 sm:h-[210px] lg:h-[250px] 2xl:h-[290px] ${
                   right ? "-skew-x-[6deg]" : "skew-x-[6deg]"
                 }`}
                 style={{
@@ -1122,7 +1128,7 @@ const BrandUniverse = () => {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-[1280px] px-5 lg:px-10">
+      <div className="hp-eco-wrap relative mx-auto max-w-[1600px] px-5 lg:px-10">
         {/* HEADING */}
         <div ref={headRef} className={`relative mb-8 text-center bu-reveal ${headShown ? "bu-in" : ""}`}>
           <div className="mb-4 flex items-center justify-center gap-3">
@@ -1282,31 +1288,28 @@ const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 const LOBE = "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons";
 
 const techLogos = [
-  { name: "Node.js", src: `${DEV}/nodejs/nodejs-original.svg` },
-  { name: "React", src: `${DEV}/react/react-original.svg` },
-  { name: "Shopify", src: "https://cdn.simpleicons.org/shopify/7AB55C" },
+  { name: "ReactJS", src: `${DEV}/react/react-original.svg` },
+  { name: "Tailwind CSS", src: `${DEV}/tailwindcss/tailwindcss-original.svg` },
   { name: "Python", src: `${DEV}/python/python-original.svg` },
   { name: "PHP", src: `${DEV}/php/php-original.svg` },
   { name: "MySQL", src: `${DEV}/mysql/mysql-original.svg` },
   { name: "PostgreSQL", src: `${DEV}/postgresql/postgresql-original.svg` },
-  { name: "MongoDB", src: `${DEV}/mongodb/mongodb-original.svg` },
   { name: "FastAPI", src: `${DEV}/fastapi/fastapi-original.svg` },
   { name: "Java", src: `${DEV}/java/java-original.svg` },
   { name: "JavaScript", src: `${DEV}/javascript/javascript-original.svg` },
-  { name: "TypeScript", src: `${DEV}/typescript/typescript-original.svg` },
-  { name: "Angular", src: `${DEV}/angularjs/angularjs-original.svg` },
-  { name: "Azure", src: `${DEV}/azure/azure-original.svg` },
   { name: "Firebase", src: "https://cdn.simpleicons.org/firebase/FFCA28" },
   { name: "Figma", src: `${DEV}/figma/figma-original.svg` },
   { name: "Git", src: `${DEV}/git/git-original.svg` },
-  { name: "Google Cloud", src: `${DEV}/googlecloud/googlecloud-original.svg` },
+  { name: "GitHub", src: `${DEV}/github/github-original.svg`, invert: true },
+  { name: "Vercel", src: `${DEV}/vercel/vercel-original.svg`, invert: true },
+  { name: "GCP", src: `${DEV}/googlecloud/googlecloud-original.svg` },
   { name: "Flutter", src: `${DEV}/flutter/flutter-original.svg` },
   { name: "Claude", src: `${LOBE}/claude-color.svg` },
   { name: "DeepSeek", src: `${LOBE}/deepseek-color.svg` },
   { name: "ChatGPT", src: `${LOBE}/openai.svg`, invert: true },
 ];
 
-// ===== FOOTER DATA (same links as Header.jsx) =====
+// === FOOTER DATA (same links as Header.jsx) ===
 const SITE = "https://www.eliteinovatechpvtltd.in";
 
 const footerLinks = [
@@ -1419,7 +1422,7 @@ const ContactSection = () => {
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none backdrop-blur transition focus:border-cyan-300/70 focus:bg-white/10 focus:shadow-[0_0_16px_rgba(34,211,238,0.15)]";
 
   return (
-    <section id="contact" className="relative px-5 pb-16 lg:px-10">
+    <section id="contact" className="relative px-5 pb-16 lg:px-0">
       <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
         <div ref={ref} className={`ab-flip ${shown ? "ab-flip-in" : ""}`}>
           <Tilt maxX={0} maxY={0} style={{ "--acc": "#3684ff" }} className="group">
@@ -1550,6 +1553,1046 @@ const ContactSection = () => {
   );
 };
 
+// ===== WEB DESIGN & MOBILE APP FEATURES =====
+const featureIconPaths = {
+  cms: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4M7 9h6M7 12h10" /></>,
+  static: <path d="M3 5h18v4H3zM3 11h8v4H3zM13 11h8v4h-8zM3 17h18v2H3z" />,
+  mobile: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
+  ssl: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" /></>,
+  seo: <path d="M4 20V14M10 20V10M16 20V13M3 20h18M4 9l5-4 4 3 7-5" />,
+  fast: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+};
+
+const featureCards = [
+  { k: "cms", c: "#22d3ee", c2: "#3b82f6", title: "Dynamic CMS Website", text: "We provide only Dynamic CMS Websites with premium design for all our Customers." },
+  { k: "static", c: "#fb923c", c2: "#f59e0b", title: "Static Website", text: "A static website is a collection of fixed web pages built with React.js and Tailwind CSS, delivered to the user's browser exactly as stored." },
+  { k: "mobile", c: "#c084fc", c2: "#ec4899", title: "Mobile Responsive", text: "Our mobile-friendly website is one that is designed to work the exact same way across devices." },
+  { k: "ssl", c: "#34d399", c2: "#06b6d4", title: "SSL Certificate", text: "SSL Certificate provides your website with a Trust indicator known as “Padlock”." },
+  { k: "seo", c: "#3b9cff", c2: "#8b5cf6", title: "SEO Friendly", text: "Let's start your online journey towards success with our SEO services." },
+  { k: "fast", c: "#fb7185", c2: "#f59e0b", title: "Fast Loading Website", text: "We use a high-end, lightweight server with cloud hosting & 99.9% uptime." },
+];
+
+// small animated decoration, different for every card
+const FeatureDeco = ({ k, c }) => {
+  const wrap = "pointer-events-none absolute right-5 top-5 h-12 w-12";
+  const glow = { background: c, boxShadow: `0 0 8px ${c}` };
+  if (k === "cms")
+    return (
+      <div className={`${wrap} flex flex-col justify-center gap-1.5`}>
+        {[100, 70, 85].map((w, n) => (
+          <span key={n} className="fx-bar block h-1.5 rounded-full" style={{ ...glow, width: `${w}%`, animationDelay: `${n * 0.4}s` }} />
+        ))}
+      </div>
+    );
+  if (k === "static")
+    return (
+      <div className={`${wrap} grid grid-cols-3 content-center gap-1`}>
+        {[0, 1, 2, 3, 4, 5].map((n) => (
+          <span key={n} className="fx-blink h-3 rounded-sm border" style={{ borderColor: c, background: `${c}22`, animationDelay: `${n * 0.25}s` }} />
+        ))}
+      </div>
+    );
+  if (k === "mobile")
+    return (
+      <div className={`${wrap} flex justify-end`}>
+        <div className="fx-float relative h-12 w-7 rounded-lg border-2" style={{ borderColor: c, boxShadow: `0 0 12px ${c}88` }}>
+          <span className="ab-pulse absolute inset-1 rounded-md border" style={{ borderColor: c }} />
+          <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full" style={glow} />
+        </div>
+      </div>
+    );
+  if (k === "ssl")
+    return (
+      <div className={wrap}>
+        <span className="ab-pulse absolute inset-0 rounded-full border" style={{ borderColor: c }} />
+        <span className="ab-spin absolute inset-1 rounded-full border border-dashed" style={{ borderColor: c }} />
+        <span className="absolute inset-4 rounded-full" style={glow} />
+      </div>
+    );
+  if (k === "seo")
+    return (
+      <div className={`${wrap} flex items-end gap-1`}>
+        {[40, 60, 80, 100].map((h, n) => (
+          <span key={n} className="fx-grow w-2.5 origin-bottom rounded-sm" style={{ ...glow, height: `${h}%`, animationDelay: `${n * 0.2}s` }} />
+        ))}
+      </div>
+    );
+  return (
+    <div className={`${wrap} flex flex-col justify-center gap-2 overflow-hidden`}>
+      {[100, 60, 80].map((w, n) => (
+        <span key={n} className="fx-streak h-[3px] rounded-full" style={{ ...glow, width: `${w}%`, animationDelay: `${n * 0.3}s` }} />
+      ))}
+    </div>
+  );
+};
+
+const FeatureCard = ({ f, i, shown }) => (
+  <div
+    className={`ab-flip ${shown ? "ab-flip-in" : ""}`}
+    style={{ animationDelay: `${i * 0.12}s`, perspective: "1000px" }}
+  >
+    <Tilt maxX={14} maxY={18} style={{ "--acc": f.c }} className="fx-lift group h-full">
+      {/* floor shadow + stacked back layers (real depth behind the card) */}
+      <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl" style={{ transform: "translateZ(-50px)" }} />
+      <span
+        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-30"
+        style={{ borderColor: f.c, transform: "translateZ(-24px) translate(9px, 9px)" }}
+      />
+      <span
+        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-50"
+        style={{ borderColor: f.c, transform: "translateZ(-12px) translate(4px, 4px)", boxShadow: `0 0 16px ${f.c}33` }}
+      />
+
+      {/* FACE: background, glows, effects (clipped to the rounded card) */}
+      <div
+        className="ab-face absolute inset-0 overflow-hidden rounded-[26px] border bg-gradient-to-br from-[#0b2358]/90 via-[#0a1d4a]/90 to-[#06122e]/95 backdrop-blur"
+        style={{ borderColor: `${f.c}44` }}
+      >
+        {/* dotted tech grid */}
+        <span
+          className="pointer-events-none absolute inset-0 opacity-40"
+          style={{ backgroundImage: `radial-gradient(${f.c}33 1px, transparent 1px)`, backgroundSize: "16px 16px" }}
+        />
+        <span className="ab-glow pointer-events-none absolute -left-10 -top-10 h-36 w-36 rounded-full blur-3xl" style={{ background: `${f.c}33` }} />
+        <span className="ab-glow pointer-events-none absolute -bottom-12 -right-8 h-32 w-32 rounded-full blur-3xl" style={{ background: `${f.c2}2e`, animationDelay: "2s" }} />
+
+        {whySparks.map((s, k) => (
+          <span
+            key={k}
+            className="ab-spark pointer-events-none absolute bottom-0 rounded-full"
+            style={{ left: s.l, width: s.s, height: s.s, background: f.c, boxShadow: `0 0 8px 2px ${f.c}`, animationDuration: s.dur, animationDelay: s.d }}
+          />
+        ))}
+
+
+
+        {/* corner brackets (appear on hover) */}
+        {[
+          "left-3 top-3 border-l-2 border-t-2",
+          "right-3 top-3 border-r-2 border-t-2",
+          "left-3 bottom-3 border-b-2 border-l-2",
+          "right-3 bottom-3 border-b-2 border-r-2",
+        ].map((c) => (
+          <span
+            key={c}
+            className={`pointer-events-none absolute h-3 w-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${c}`}
+            style={{ borderColor: f.c, filter: `drop-shadow(0 0 4px ${f.c})` }}
+          />
+        ))}
+
+        
+        <div className="ab-glare pointer-events-none absolute inset-0" />
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+          <span className="ab-bar absolute inset-y-0 left-0 w-1/3" style={{ background: `linear-gradient(90deg, transparent, ${f.c}, transparent)` }} />
+        </div>
+      </div>
+
+      {/* decoration floats furthest forward */}
+      <div className="pointer-events-none absolute inset-0" style={{ transform: "translateZ(70px)" }}>
+        <FeatureDeco k={f.k} c={f.c} />
+      </div>
+
+      {/* CONTENT: pushed forward in 3D */}
+      <div className="relative min-h-[150px] p-5" style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}>
+        {/* 3D rotating glass badge */}
+        <div
+          className="relative h-14 w-14 transition-transform duration-500 group-hover:scale-110"
+          style={{ perspective: "700px", transform: "translateZ(30px)" }}
+        >
+          <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d", animationDelay: `${i * 0.5}s` }}>
+            <span className="pointer-events-none absolute inset-0 rounded-[18px] blur-xl" style={{ background: `${f.c}44`, transform: "translateZ(-12px) scale(1.1)" }} />
+            <span className="ab-pulse pointer-events-none absolute inset-0 rounded-[18px] border" style={{ borderColor: f.c }} />
+            <span className="absolute inset-0 rounded-[18px]" style={{ background: f.c2, filter: "brightness(.35)", transform: "translateZ(-6px)" }} />
+            <span className="absolute inset-0 rounded-[18px]" style={{ background: f.c2, filter: "brightness(.5)", transform: "translateZ(-3px)" }} />
+            <div
+              className="relative h-full w-full rounded-[18px] p-[4px]"
+              style={{
+                background: `linear-gradient(145deg, ${f.c}88, ${f.c}55 55%, ${f.c2}55)`,
+                boxShadow: `0 0 10px ${f.c}44, inset 0 1px 2px rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.25)`,
+                transform: "translateZ(4px)",
+              }}
+            >
+              <div
+                className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[14px]"
+                style={{
+                  background: `linear-gradient(145deg, ${f.c}66, ${f.c2}55 60%, #06122e)`,
+                  boxShadow: `inset 0 0 8px ${f.c}55, inset 0 -3px 6px rgba(0,0,0,.35)`,
+                }}
+              >
+                 <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
+                <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="ab-bob relative h-7 w-7"
+                  style={{ filter: `drop-shadow(0 0 4px ${f.c}88)` }}
+                >
+                  {featureIconPaths[f.k]}
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 className="mt-3 text-lg font-bold text-white">{f.title}</h4>
+        <span className="mt-1.5 block h-[2px] w-10 rounded-full transition-all duration-500 group-hover:w-24" style={{ background: `linear-gradient(90deg, ${f.c}, ${f.c2})` }} />
+        <p className="mt-2 text-[13px] leading-snug text-slate-300">{f.text}</p>
+      </div>
+
+      {/* animated gradient border on hover */}
+      <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
+        <span className="ab-border-spin absolute -inset-[60%]" />
+      </div>
+    </Tilt>
+  </div>
+);
+
+const FeaturesSection = () => {
+  const [headRef, headShown] = useReveal(0.3);
+  const [gridRef, gridShown] = useReveal(0.1);
+
+  return (
+    <section id="features" className="relative isolate px-5 pb-14 pt-6 lg:px-0">
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <span className="ab-orb absolute left-[-5%] top-[10%] h-60 w-60 rounded-full bg-cyan-500/10 blur-3xl" />
+        <span className="ab-orb absolute right-[-4%] bottom-[8%] h-64 w-64 rounded-full bg-purple-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
+
+        {/* faint grid */}
+        <div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(125,211,252,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,.4) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+
+        {/* 3D orbit rings */}
+        <div className="bu-ring-wrap absolute left-[3%] top-[12%] h-36 w-36" style={{ perspective: "800px" }}>
+          <div className="bu-ring absolute inset-0 rounded-full border border-cyan-300/30" />
+        </div>
+        <div className="bu-ring-wrap absolute bottom-[6%] right-[4%] h-48 w-48" style={{ perspective: "800px" }}>
+          <div className="bu-ring absolute inset-0 rounded-full border border-purple-300/30" style={{ animationDirection: "reverse" }} />
+        </div>
+
+        {/* rotating wireframe cubes */}
+        <div className="ab-cube-scene absolute right-[7%] top-[6%] hidden lg:block">
+          <div className="ab-cube">
+            {["f", "b", "l", "r", "t", "u"].map((s) => (
+              <span key={s} className={`ab-cube-face ab-cube-${s}`} />
+            ))}
+          </div>
+        </div>
+        <div className="ab-cube-scene absolute bottom-[10%] left-[5%] hidden lg:block" style={{ transform: "scale(.7)" }}>
+          <div className="ab-cube" style={{ animationDirection: "reverse" }}>
+            {["f", "b", "l", "r", "t", "u"].map((s) => (
+              <span key={s} className={`ab-cube-face ab-cube-${s}`} />
+            ))}
+          </div>
+        </div>
+
+        {/* drifting squares + rising dots */}
+        <span className="bu-drift absolute right-[22%] top-[14%] h-5 w-5 rotate-12 rounded-md border border-cyan-300/40 bg-cyan-400/5" />
+        <span className="bu-drift absolute bottom-[20%] left-[18%] h-4 w-4 -rotate-12 rounded-md border border-emerald-300/40 bg-emerald-400/5" style={{ animationDelay: "2s" }} />
+        {[10, 30, 52, 70, 90].map((l, i) => (
+          <span
+            key={l}
+            className="ab-spark absolute bottom-0 h-1 w-1 rounded-full bg-cyan-200"
+            style={{ left: `${l}%`, boxShadow: "0 0 8px 2px #67e8f9", animationDuration: `${9 + i}s`, animationDelay: `${i * 1.3}s` }}
+          />
+        ))}
+      </div>
+
+      <div className="hp-eco-wrap mx-auto max-w-[1600px]">
+        {/* heading */}
+        <div ref={headRef} className={`bu-reveal mb-10 text-center ${headShown ? "bu-in" : ""}`}>
+          <div className="mb-3 flex items-center justify-center gap-4">
+            <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">What You Get</span>
+            <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
+          </div>
+          <h3 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+            Web Design &amp; Mobile App <span className="ab-grad">Features</span>
+          </h3>
+        </div>
+
+        {/* cards */}
+        <div ref={gridRef} className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {featureCards.map((f, i) => (
+            <FeatureCard key={f.k} f={f} i={i} shown={gridShown} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ===== PRODUCT CATEGORIES =====
+// Edit text / images / links / colours here only.
+const categories = [
+  {
+    key: "web",
+    title: "Web Application Design & Development",
+    text: "The process of creating, designing, and building functional and visually appealing websites.",
+    image: PC_WEB_IMG,
+    imgPos: "50% 40%",
+    href: `${SITE}/html/website.html`,
+    c: "#22d3ee",
+    c2: "#3b82f6",
+    back: "from-[#0b2c63] via-[#0a2150] to-[#07163a]",
+    icon: (<><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4M7 9h6M7 12h10" /></>),
+  },
+  {
+    key: "ecommerce",
+    title: "E-Commerce Web Application Development",
+    text: "The process of building online stores with features for product display, shopping carts, and secure payments.",
+    image: PC_ECOM_IMG,
+    imgPos: "50% 35%",
+    href: `${SITE}/html/website.html`,
+    c: "#fb923c",
+    c2: "#f59e0b",
+    back: "from-[#3a1d0b] via-[#2a1a2e] to-[#0b1a3a]",
+    icon: (<><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></>),
+  },
+  {
+    key: "mobile",
+    title: "Mobile App Design & Development",
+    text: "Creating user-friendly mobile apps with intuitive design and robust functionality for iOS and Android.",
+    image: PC_MOBILE_IMG,
+    imgPos: "50% 40%",
+    href: `${SITE}/html/website.html`,
+    c: "#c084fc",
+    c2: "#ec4899",
+    back: "from-[#2b1660] via-[#1c1b5e] to-[#0f1a48]",
+    icon: (<><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>),
+  },
+  {
+    key: "seo",
+    title: "SEO Services",
+    text: "Optimizing websites to improve visibility and rankings on search engines, driving more organic traffic.",
+    image: PC_SEO_IMG,
+    imgPos: "50% 45%",
+    href: `${SITE}/html/seo.html`,
+    c: "#34d399",
+    c2: "#06b6d4",
+    back: "from-[#0b3d3f] via-[#0b2b4c] to-[#071a3a]",
+    icon: (<><path d="M4 20V14M10 20V10M16 20V13M3 20h18" /><path d="M4 9l5-4 4 3 7-5M16 3h4v4" /></>),
+  },
+];
+
+const CategoryCard = ({ item, index, shown }) => {
+  const tiltRef = useRef(null);
+  const [flipped, setFlipped] = useState(false); // touch / keyboard
+
+  const move = (e) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
+    el.style.setProperty("--rx", `${(-(y - 0.5) * 8).toFixed(2)}deg`);
+    el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+  };
+  const leave = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--rx", "0deg");
+  };
+
+  return (
+    <div
+      className={`ab-flip ${shown ? "ab-flip-in" : ""}`}
+      style={{ animationDelay: `${index * 0.14}s`, perspective: "1200px" }}
+    >
+      <div
+        ref={tiltRef}
+        onMouseMove={move}
+        onMouseLeave={leave}
+        style={{ "--acc": item.c }}
+        className="pc-tilt group relative aspect-[5/4] sm:aspect-[4/3]"
+      >
+        <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl" style={{ transform: "translateZ(-40px)" }} />
+
+        <div
+          className={`pc-flip ${flipped ? "pc-flipped" : ""}`}
+          role="button"
+          tabIndex={0}
+          aria-label={`${item.title}. Press to flip card`}
+          aria-pressed={flipped}
+          onClick={() => setFlipped((f) => !f)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setFlipped((f) => !f);
+            }
+          }}
+        >
+          {/* ===== FRONT: full picture + heading at the bottom ===== */}
+          <div
+            className="pc-face absolute inset-0 overflow-hidden rounded-[22px] border bg-[#06152f]"
+            style={{ borderColor: `${item.c}55`, boxShadow: `0 14px 40px rgba(0,0,0,.35), 0 0 0 1px ${item.c}14` }}
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              draggable="false"
+              style={{ objectPosition: item.imgPos }}
+              className="pc-img h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#041028]/95 via-[#041028]/60 to-transparent" />
+
+            <div
+              className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg border bg-[#06152f]/70 backdrop-blur"
+              style={{ borderColor: `${item.c}88`, color: item.c, boxShadow: `0 0 14px ${item.c}55` }}
+            >
+              <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 5px ${item.c})` }}>
+                {item.icon}
+              </svg>
+            </div>
+
+            <div className="absolute inset-x-0 bottom-0 p-3.5">
+              <h4 className="text-[16px] font-bold leading-snug text-white [text-shadow:0_2px_10px_rgba(0,0,0,.7)] 2xl:text-[19px]">{item.title}</h4>
+              <span className="mt-1.5 block h-[3px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${item.c}, ${item.c2})`, boxShadow: `0 0 10px ${item.c}` }} />
+            </div>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+              <span className="ab-bar absolute inset-y-0 left-0 w-1/3" style={{ background: `linear-gradient(90deg, transparent, ${item.c}, transparent)` }} />
+            </div>
+          </div>
+
+          {/* ===== BACK: badge + heading on top, text + button at the bottom ===== */}
+          <div
+            className={`pc-face pc-back absolute inset-0 overflow-hidden rounded-[22px] border bg-gradient-to-br ${item.back}`}
+            style={{ borderColor: `${item.c}99`, boxShadow: `0 18px 50px ${item.c}33` }}
+          >
+            <span className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: `radial-gradient(${item.c}33 1px, transparent 1px)`, backgroundSize: "16px 16px" }} />
+            <span className="ab-glow pointer-events-none absolute -left-10 -top-10 h-36 w-36 rounded-full blur-3xl" style={{ background: `${item.c}40` }} />
+            <span className="ab-glow pointer-events-none absolute -bottom-12 -right-8 h-32 w-32 rounded-full blur-3xl" style={{ background: `${item.c2}35`, animationDelay: "2s" }} />
+
+            {whySparks.map((s, k) => (
+              <span
+                key={k}
+                className="ab-spark pointer-events-none absolute bottom-0 rounded-full"
+                style={{ left: s.l, width: s.s, height: s.s, background: item.c, boxShadow: `0 0 8px 2px ${item.c}`, animationDuration: s.dur, animationDelay: s.d }}
+              />
+            ))}
+
+            <div className="absolute inset-0 flex flex-col justify-between p-3.5">
+              {/* top: small rotating 3D badge + heading */}
+              <div className="flex items-center gap-3">
+                <div className="relative h-11 w-11 shrink-0" style={{ perspective: "500px" }}>
+                  <div className="bu-badge-rot relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
+                    <span className="pointer-events-none absolute inset-0 rounded-[14px] blur-lg" style={{ background: `${item.c}66`, transform: "translateZ(-10px) scale(1.15)" }} />
+                    <span className="ab-pulse pointer-events-none absolute inset-0 rounded-[14px] border" style={{ borderColor: item.c }} />
+                    <span className="absolute inset-0 rounded-[14px]" style={{ background: item.c2, filter: "brightness(.35)", transform: "translateZ(-6px)" }} />
+                    <span className="absolute inset-0 rounded-[14px]" style={{ background: item.c2, filter: "brightness(.55)", transform: "translateZ(-3px)" }} />
+                    <div
+                      className="relative h-full w-full rounded-[14px] p-[3px]"
+                      style={{
+                        background: `linear-gradient(145deg, ${item.c}cc, ${item.c}66 55%, ${item.c2}88)`,
+                        boxShadow: `0 0 16px ${item.c}77, inset 0 2px 3px rgba(255,255,255,.5)`,
+                        transform: "translateZ(4px)",
+                      }}
+                    >
+                      <div
+                        className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px]"
+                        style={{ background: `linear-gradient(145deg, ${item.c}99, ${item.c2}77 60%, #06122e)` }}
+                      >
+                        <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
+                        <svg className="ab-bob relative h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 5px ${item.c})` }}>
+                          {item.icon}
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <h4 className="text-[16px] font-bold leading-snug text-white 2xl:text-[18px]">{item.title}</h4>
+              </div>
+
+              {/* bottom: text + button */}
+              <div>
+                <span className="mb-2 block h-[3px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${item.c}, ${item.c2})`, boxShadow: `0 0 10px ${item.c}` }} />
+                <p
+                  className="text-[16px] leading-snug text-slate-200 2xl:text-[17px]"
+                  style={{ display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}
+                >
+                  {item.text}
+                </p>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="group/btn relative mt-2 inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border border-white/30 bg-[#0a1a38]/80 py-0.5 pl-4 pr-0.5 text-[13px] font-semibold text-white transition duration-300 hover:border-white/70 active:scale-95"
+                >
+                  <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                  <span className="relative">Learn more</span>
+                  <span
+                    className="relative flex h-5 w-5 items-center justify-center rounded-full text-[#06152f] transition-transform duration-500 group-hover/btn:-rotate-45"
+                    style={{ background: `linear-gradient(135deg, ${item.c}, ${item.c2})`, boxShadow: `0 0 10px ${item.c}99` }}
+                  >
+                    <svg className="h-3 w-3" viewBox="0 0 20 20" fill="none">
+                      <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+              <span className="ab-bar absolute inset-y-0 left-0 w-1/3" style={{ background: `linear-gradient(90deg, transparent, ${item.c}, transparent)` }} />
+            </div>
+          </div>
+        </div>
+
+        <div className="pc-glare pointer-events-none absolute inset-0 rounded-[22px]" />
+      </div>
+    </div>
+  );
+};
+
+const ProductCategories = () => {
+  const [headRef, headShown] = useReveal(0.3);
+  const [gridRef, gridShown] = useReveal(0.1);
+
+  return (
+    <section id="product-categories" className="relative isolate px-5 pb-16 pt-6 lg:px-0">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <span className="ab-orb absolute left-[-5%] top-[12%] h-60 w-60 rounded-full bg-cyan-500/10 blur-3xl" />
+        <span className="ab-orb absolute bottom-[8%] right-[-4%] h-64 w-64 rounded-full bg-purple-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
+        <div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(125,211,252,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,.4) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+        {[10, 32, 55, 74, 92].map((l, i) => (
+          <span
+            key={l}
+            className="ab-spark absolute bottom-0 h-1 w-1 rounded-full bg-cyan-200"
+            style={{ left: `${l}%`, boxShadow: "0 0 8px 2px #67e8f9", animationDuration: `${9 + i}s`, animationDelay: `${i * 1.3}s` }}
+          />
+        ))}
+      </div>
+
+      <div className="hp-eco-wrap mx-auto max-w-[1600px]">
+        <div ref={headRef} className={`bu-reveal mb-10 text-center ${headShown ? "bu-in" : ""}`}>
+          <div className="mb-3 flex items-center justify-center gap-4">
+            <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">What We Offer</span>
+            <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
+          </div>
+          <h3 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+            Product <span className="ab-grad">Categories</span>
+          </h3>
+        </div>
+
+        <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {categories.map((c, i) => (
+            <CategoryCard key={c.key} item={c} index={i} shown={gridShown} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ===== WEB APPLICATION DEVELOPMENT (11 type cards) =====
+// Edit text / colours here only.
+const webApps = [
+  { title: "Business Website", text: "Corporate or company profile, service listing, contact forms, about us.", c: "#22d3ee", c2: "#3b82f6",
+    icon: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></>) },
+  { title: "E-commerce Web Application", text: "Online stores with product listings, shopping cart, secure payments and order management.", c: "#fb923c", c2: "#f59e0b",
+    icon: (<><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></>) },
+  { title: "Portfolio Website", text: "Showcasing creative work, ideal for designers, photographers, etc.", c: "#c084fc", c2: "#ec4899",
+    icon: (<><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 9" /></>) },
+  { title: "Blog or News Web Application", text: "Article publishing, categorization, comments, SEO features.", c: "#34d399", c2: "#06b6d4",
+    icon: (<><path d="M5 4h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" /><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h5" /></>) },
+  { title: "Landing Page", text: "For marketing campaigns, product launches, or lead generation.", c: "#fb7185", c2: "#f59e0b",
+    icon: (<><path d="M5 19c0-4 2-7 6-10l5-4 3 3-4 5c-3 4-6 6-10 6Z" /><circle cx="15" cy="9" r="1.3" /><path d="M4 20l3-1" /></>) },
+  { title: "Educational Web Application", text: "Online courses, quizzes, student dashboards, certification.", c: "#3b9cff", c2: "#8b5cf6",
+    icon: (<><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6" /></>) },
+  { title: "Membership Web Application", text: "Restricted content, user subscriptions, tiered access.", c: "#f5b942", c2: "#fb923c",
+    icon: (<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 14h3" /></>) },
+  { title: "Forum or Community Web Application", text: "User discussions, threads, user profiles.", c: "#38bdf8", c2: "#22d3ee",
+    icon: (<><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9h8M8 12h5" /></>) },
+  { title: "Event Website", text: "Event details, registration, ticketing, schedule management.", c: "#e879f9", c2: "#8b5cf6",
+    icon: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>) },
+  { title: "Non-profit / NGO Web Application", text: "Donation systems, volunteer signups, impact stories.", c: "#f87171", c2: "#ec4899",
+    icon: (<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />) },
+  { title: "Real Estate Web Application", text: "Property listings, filtering, contact agents.", c: "#2dd4bf", c2: "#34d399",
+    icon: (<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />) },
+];
+
+const WebAppCard = ({ w, i, shown }) => (
+  <div
+    className={`ab-flip h-full ${shown ? "ab-flip-in" : ""}`}
+    style={{ animationDelay: `${(i % 4) * 0.12}s`, perspective: "1000px" }}
+  >
+    <Tilt maxX={12} maxY={16} style={{ "--acc": w.c }} className="fx-lift group h-full">
+      {/* floor shadow + back layers for depth */}
+      <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl" style={{ transform: "translateZ(-50px)" }} />
+      <span className="pointer-events-none absolute inset-0 rounded-[24px] border opacity-30" style={{ borderColor: w.c, transform: "translateZ(-20px) translate(8px, 8px)" }} />
+
+      {/* FACE */}
+      <div
+        className="ab-face absolute inset-0 overflow-hidden rounded-[24px] border bg-gradient-to-br from-[#0b2358]/90 via-[#0a1d4a]/90 to-[#06122e]/95 backdrop-blur"
+        style={{ borderColor: `${w.c}44` }}
+      >
+        <span className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: `radial-gradient(${w.c}33 1px, transparent 1px)`, backgroundSize: "16px 16px" }} />
+        <span className="ab-glow pointer-events-none absolute -left-10 -top-10 h-36 w-36 rounded-full blur-3xl" style={{ background: `${w.c}33` }} />
+        <span className="ab-glow pointer-events-none absolute -bottom-12 -right-8 h-32 w-32 rounded-full blur-3xl" style={{ background: `${w.c2}2e`, animationDelay: "2s" }} />
+
+        {/* big faded icon in the corner */}
+        <svg
+          className="pointer-events-none absolute -bottom-5 -right-5 h-32 w-32 opacity-[0.08]"
+          viewBox="0 0 24 24" fill="none" stroke={w.c} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
+        >
+          {w.icon}
+        </svg>
+
+        {whySparks.map((s, k) => (
+          <span
+            key={k}
+            className="ab-spark pointer-events-none absolute bottom-0 rounded-full"
+            style={{ left: s.l, width: s.s, height: s.s, background: w.c, boxShadow: `0 0 8px 2px ${w.c}`, animationDuration: s.dur, animationDelay: s.d }}
+          />
+        ))}
+
+        {/* corner brackets (appear on hover) */}
+        {[
+          "left-3 top-3 border-l-2 border-t-2",
+          "right-3 top-3 border-r-2 border-t-2",
+          "left-3 bottom-3 border-b-2 border-l-2",
+          "right-3 bottom-3 border-b-2 border-r-2",
+        ].map((c) => (
+          <span
+            key={c}
+            className={`pointer-events-none absolute h-3 w-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${c}`}
+            style={{ borderColor: w.c, filter: `drop-shadow(0 0 4px ${w.c})` }}
+          />
+        ))}
+
+        <div className="ab-glare pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+          <span className="ab-bar absolute inset-y-0 left-0 w-1/3" style={{ background: `linear-gradient(90deg, transparent, ${w.c}, transparent)` }} />
+        </div>
+      </div>
+
+      {/* CONTENT (pushed forward in 3D) */}
+      <div className="relative flex min-h-[200px] flex-col p-5" style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}>
+        {/* rotating 3D glass badge */}
+        <div className="relative h-14 w-14 transition-transform duration-500 group-hover:scale-110" style={{ perspective: "700px", transform: "translateZ(30px)" }}>
+          <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d", animationDelay: `${i * 0.4}s` }}>
+            <span className="pointer-events-none absolute inset-0 rounded-[18px] blur-xl" style={{ background: `${w.c}55`, transform: "translateZ(-12px) scale(1.1)" }} />
+            <span className="ab-pulse pointer-events-none absolute inset-0 rounded-[18px] border" style={{ borderColor: w.c }} />
+            <span className="absolute inset-0 rounded-[18px]" style={{ background: w.c2, filter: "brightness(.35)", transform: "translateZ(-6px)" }} />
+            <span className="absolute inset-0 rounded-[18px]" style={{ background: w.c2, filter: "brightness(.5)", transform: "translateZ(-3px)" }} />
+            <div
+              className="relative h-full w-full rounded-[18px] p-[4px]"
+              style={{
+                background: `linear-gradient(145deg, ${w.c}aa, ${w.c}66 55%, ${w.c2}77)`,
+                boxShadow: `0 0 14px ${w.c}66, inset 0 1px 2px rgba(255,255,255,.4), inset 0 -2px 4px rgba(0,0,0,.25)`,
+                transform: "translateZ(4px)",
+              }}
+            >
+              <div
+                className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[14px]"
+                style={{ background: `linear-gradient(145deg, ${w.c}88, ${w.c2}66 60%, #06122e)`, boxShadow: `inset 0 0 8px ${w.c}66, inset 0 -3px 6px rgba(0,0,0,.35)` }}
+              >
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
+                <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="ab-bob relative h-7 w-7" style={{ filter: `drop-shadow(0 0 5px ${w.c})` }}>
+                  {w.icon}
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 className="mt-4 text-[17px] font-bold leading-snug text-white">{w.title}</h4>
+        <span className="mt-2 block h-[3px] w-10 rounded-full transition-all duration-500 group-hover:w-24" style={{ background: `linear-gradient(90deg, ${w.c}, ${w.c2})`, boxShadow: `0 0 10px ${w.c}` }} />
+        <p className="mt-2.5 text-[14px] leading-relaxed text-slate-300">{w.text}</p>
+      </div>
+
+      {/* animated gradient border on hover */}
+      <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-[24px]">
+        <span className="ab-border-spin absolute -inset-[60%]" />
+      </div>
+    </Tilt>
+  </div>
+);
+
+// ===== WEB APPLICATION DEVELOPMENT  =====
+const SLIDE_GAP = 20; // px gap between cards
+const SLIDE_SPEED = 45; // px per second (smaller = slower, bigger = faster)
+
+const WebApplications = () => {
+  const [headRef, headShown] = useReveal(0.3);
+  const [gridRef, gridShown] = useReveal(0.08);
+  const [pv, setPv] = useState(4); // cards visible at once
+  const trackRef = useRef(null);
+  const offsetRef = useRef(0);
+  const jumpRef = useRef(0);
+  const hoverRef = useRef(false);
+  const speedRef = useRef(1); // 1 = running, 0 = stopped (eases between them)
+  const touchX = useRef(null);
+
+  // cards per screen: 4 desktop, 2 tablet, 1 mobile
+  useEffect(() => {
+    const calc = () => {
+      const w = window.innerWidth;
+      setPv(w >= 2200 ? 6 : w >= 1700 ? 5 : w >= 1280 ? 4 : w >= 900 ? 3 : w >= 640 ? 2 : 1);
+    };
+    calc();
+    window.addEventListener("resize", calc);
+    return () => window.removeEventListener("resize", calc);
+  }, []);
+
+  const getStep = () => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const cardW = (track.clientWidth - (pv - 1) * SLIDE_GAP) / pv;
+    return cardW + SLIDE_GAP;
+  };
+
+  // non-stop slow movement (never pauses, loops from last card to first card)
+  useEffect(() => {
+    const reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf;
+    let last = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      const track = trackRef.current;
+      if (track) {
+        const step = getStep();
+        const loop = step * webApps.length; // width of one full set of cards
+        let o = offsetRef.current;
+        // ease to a stop while hovering, ease back to full speed when the cursor leaves
+        const target = hoverRef.current ? 0 : 1;
+        speedRef.current += (target - speedRef.current) * Math.min(1, dt * 4);
+        if (!reduce) o += SLIDE_SPEED * dt * speedRef.current;
+
+        // smooth nudge when an arrow is clicked
+        const d = jumpRef.current * Math.min(1, dt * 5);
+        jumpRef.current -= d;
+        o += d;
+
+        o = ((o % loop) + loop) % loop;
+        offsetRef.current = o;
+        track.style.transform = `translate3d(${-o}px,0,0)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pv]);
+
+  const next = () => { jumpRef.current += getStep(); };
+  const prev = () => { jumpRef.current -= getStep(); };
+
+  const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+    touchX.current = null;
+  };
+
+  const arrowCls =
+    "group/arr absolute top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan-300/50 bg-[#0a1a38]/80 text-white shadow-[0_0_18px_rgba(34,211,238,0.25)] backdrop-blur transition duration-300 hover:border-cyan-200 hover:shadow-[0_0_26px_rgba(34,211,238,0.55)] active:scale-90 sm:h-11 sm:w-11";
+
+  // two copies of the list = endless loop with no gap
+  const loopCards = [...webApps, ...webApps];
+
+  return (
+    <section id="web-applications" className="relative isolate px-3 pb-16 pt-6 lg:px-4">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <span className="ab-orb absolute right-[-5%] top-[10%] h-60 w-60 rounded-full bg-purple-500/10 blur-3xl" />
+        <span className="ab-orb absolute bottom-[6%] left-[-4%] h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
+        <div className="bu-ring-wrap absolute right-[4%] top-[8%] h-40 w-40" style={{ perspective: "800px" }}>
+          <div className="bu-ring absolute inset-0 rounded-full border border-cyan-300/30" />
+        </div>
+        <div className="ab-cube-scene absolute bottom-[8%] right-[6%] hidden lg:block">
+          <div className="ab-cube">
+            {["f", "b", "l", "r", "t", "u"].map((s) => (
+              <span key={s} className={`ab-cube-face ab-cube-${s}`} />
+            ))}
+          </div>
+        </div>
+        {[8, 28, 50, 72, 90].map((l, i) => (
+          <span
+            key={l}
+            className="ab-spark absolute bottom-0 h-1 w-1 rounded-full bg-cyan-200"
+            style={{ left: `${l}%`, boxShadow: "0 0 8px 2px #67e8f9", animationDuration: `${9 + i}s`, animationDelay: `${i * 1.3}s` }}
+          />
+        ))}
+      </div>
+
+      <div className="hp-eco-wrap mx-auto max-w-[1600px]">
+        <div ref={headRef} className={`bu-reveal mb-10 text-center ${headShown ? "bu-in" : ""}`}>
+          <div className="mb-3 flex items-center justify-center gap-4">
+            <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">Web Solutions</span>
+            <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
+          </div>
+          <h3 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+            Web Application <span className="ab-grad">Development</span>
+          </h3>
+        </div>
+
+        {/* ---------- non-stop sliding row ---------- */}
+        <div
+          ref={gridRef}
+          className="relative"
+          onPointerEnter={(e) => { if (e.pointerType === "mouse") hoverRef.current = true; }}
+          onPointerLeave={() => { hoverRef.current = false; }}
+        >
+          <button type="button" onClick={prev} aria-label="Previous cards" className={`${arrowCls} left-1 sm:left-3`}>
+            <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <svg className="relative h-4 w-4 transition-transform duration-300 group-hover/arr:-translate-x-0.5" viewBox="0 0 20 20" fill="none">
+              <path d="M12.5 4L6.5 10L12.5 16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+
+          <div
+            className="-my-8 overflow-hidden px-12 py-8 sm:px-14"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
+            <div
+              ref={trackRef}
+              className="flex will-change-transform"
+              style={{ gap: `${SLIDE_GAP}px` }}
+            >
+              {loopCards.map((w, i) => (
+                <div
+                  key={`${w.title}-${i}`}
+                  className="shrink-0"
+                  style={{ flexBasis: `calc((100% - ${(pv - 1) * SLIDE_GAP}px) / ${pv})` }}
+                >
+                  <WebAppCard w={w} i={i % webApps.length} shown={gridShown} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button type="button" onClick={next} aria-label="Next cards" className={`${arrowCls} right-1 sm:right-3`}>
+            <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <svg className="relative h-4 w-4 transition-transform duration-300 group-hover/arr:translate-x-0.5" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ===== EXPLORE MOBILE APP FEATURES =====
+const mobileFeatures = [
+  { title: "E-commerce App", c: "#fb923c", text: "Online shopping, product catalog, payment gateway, order tracking.",
+    icon: <><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></> },
+  { title: "Social Networking App", c: "#38bdf8", text: "Connect, share and engage with friends and communities anytime, anywhere. Stay social, stay updated.",
+    icon: <><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.3 11 15.7 7M8.3 13l7.4 4" /></> },
+  { title: "Educational App", c: "#3b9cff", text: "Learn anytime, anywhere with interactive lessons, quizzes and expert guidance, all in one app.",
+    icon: <><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6" /></> },
+  { title: "Healthcare & Fitness App", c: "#fb7185", text: "Doctor booking, telemedicine, workout plans, health monitoring.",
+    icon: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /><path d="M8 11.5h2l1-2 2 4 1-2h2" /></> },
+  { title: "News & Magazine App", c: "#f5b942", text: "Article feeds, push notifications, category filtering.",
+    icon: <><path d="M5 4h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" /><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h5" /></> },
+  { title: "Finance & Banking App", c: "#34d399", text: "Wallets, transactions, expense tracking, crypto trading.",
+    icon: <path d="M3 9l9-5 9 5H3ZM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" /> },
+  { title: "Travel & Tourism App", c: "#22d3ee", text: "Explore, plan and book your next adventure with ease. Your perfect trip starts here.",
+    icon: <path d="M21 3 3 10l7 3 3 8 8-18ZM10 13l5-5" /> },
+  { title: "Productivity App", c: "#a78bfa", text: "Stay organized and focused with to-do lists, calendar, reminders and file management.",
+    icon: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M9 3h6v3H9zM8 11l2 2 4-4M8 17h8" /></> },
+  { title: "Entertainment & Streaming App", c: "#f87171", text: "Music, video streaming and podcast apps (like Netflix, Spotify).",
+    icon: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3V9Z" /></> },
+  { title: "Event or Ticket Booking App", c: "#e879f9", text: "Event listings, booking, e-tickets, reminders.",
+    icon: <><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7Z" /><path d="M14 7v10" /></> },
+  { title: "Gaming App", c: "#c084fc", text: "Casual games, strategy games, multiplayer or AR/VR games.",
+    icon: <><rect x="2" y="7" width="20" height="11" rx="5.5" /><path d="M7 10.5v4M5 12.5h4M16 11h.01M18 14h.01" /></> },
+  { title: "Real Estate App", c: "#2dd4bf", text: "Find, buy or rent your dream property with smart search, real-time listings, agent contact and visit scheduling.",
+    icon: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" /> },
+  { title: "Food & Restaurant App", c: "#f97316", text: "Menu browsing, ordering, table booking, delivery tracking.",
+    icon: <path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 21V3c-2 1-3 4-3 7v3h3" /> },
+  { title: "Job & Recruitment App", c: "#60a5fa", text: "Job search, resume upload, recruiter profiles, alerts.",
+    icon: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></> },
+  { title: "Voice Search & Voice Commands", c: "#06b6d4", text: "Supports hands-free navigation and accessibility.",
+    icon: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></> },
+  { title: "Dark Mode & Dynamic Themes", c: "#818cf8", text: "Lets users switch manually or follow system preferences.",
+    icon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /> },
+];
+
+// sizes from the reference image (centre card first)
+const M_HEIGHT = 322;
+const M_WIDTH = [288, 288, 288];   // same shape for every card
+const M_SCALE = [1, 0.82, 0.72];   // side cards are only smaller
+const M_SHIFT = [0, 270, 500];     // no overlapping
+const M_SPAN = [288, 776, 1208];   // total row width
+
+
+const MobileAppFeatures = () => {
+  const [ref, shown] = useReveal(0.2);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [vw, setVw] = useState(1280);
+  const lastX = useRef(null);
+  const travel = useRef(0);
+  const total = mobileFeatures.length;
+
+  const sides = vw >= 1000 ? 2 : vw >= 700 ? 1 : 0;
+  const unit = Math.min(1.15, (vw - 100) / M_SPAN[sides]);
+  const go = (s) => setActive((a) => (a + s + total) % total);
+
+  useEffect(() => {
+    const calc = () => setVw(window.innerWidth);
+    calc();
+    window.addEventListener("resize", calc);
+    return () => window.removeEventListener("resize", calc);
+  }, []);
+
+  // slow automatic running, stops on hover
+  useEffect(() => {
+    if (paused || !shown) return undefined;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = setInterval(() => setActive((a) => (a + 1) % total), 3000);
+    return () => clearInterval(id);
+  }, [paused, shown, total]);
+
+  // cursor / finger movement scrolls the cards
+  const onMove = (e) => {
+    if (lastX.current !== null) travel.current += lastX.current - e.clientX;
+    lastX.current = e.clientX;
+    const limit = e.pointerType === "mouse" ? 130 : 50;
+    if (Math.abs(travel.current) > limit) {
+      go(travel.current > 0 ? 1 : -1);
+      travel.current = 0;
+    }
+  };
+  const release = () => {
+    setPaused(false);
+    lastX.current = null;
+    travel.current = 0;
+  };
+
+  const arrowCls =
+    "absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/60 bg-[#0a1a38]/90 text-2xl text-white shadow-[0_0_18px_rgba(34,211,238,0.35)] transition hover:scale-110 active:scale-90";
+
+  return (
+    <section id="mobile-app-features" className="relative isolate px-3 pb-16 pt-6">
+      <div ref={ref} className={`bu-reveal text-center ${shown ? "bu-in" : ""}`}>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">Mobile Solutions</span>
+        <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+          Explore Mobile App <span className="ab-grad">Features</span>
+        </h3>
+
+        <div className="relative mt-6">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous feature" className={`${arrowCls} left-0`}>‹</button>
+
+          <div
+            className="relative h-[400px] overflow-hidden"
+            style={{ touchAction: "pan-y" }}
+            onPointerEnter={() => setPaused(true)}
+            onPointerDown={(e) => { setPaused(true); lastX.current = e.clientX; }}
+            onPointerMove={onMove}
+            onPointerUp={(e) => { if (e.pointerType !== "mouse") release(); }}
+            onPointerCancel={release}
+            onPointerLeave={release}
+          >
+            {mobileFeatures.map((f, i) => {
+              const d = ((i - active + total + total / 2) % total) - total / 2;
+              const far = Math.abs(d);
+              const visible = far <= sides;
+              const front = d === 0;
+              const k = Math.min(far, 2);
+
+              return (
+                <div
+                  key={f.title}
+                  onClick={() => setActive(i)}
+                  aria-hidden={!visible}
+                  className="absolute left-1/2 top-1/2 cursor-pointer"
+                  style={{
+                    width: M_WIDTH[k],
+                    height: M_HEIGHT,
+                    zIndex: 20 - far,
+                    opacity: visible ? 1 : 0,
+                    pointerEvents: visible ? "auto" : "none",
+                    transform: `translate(calc(-50% + ${Math.sign(d) * M_SHIFT[k] * unit}px), -50%) scale(${M_SCALE[k] * unit})`,
+                    transition: "transform 1s cubic-bezier(.2,.8,.2,1), width 1s, opacity .6s",
+                  }}
+                >
+                  <div
+                    className="relative flex h-full flex-col items-center overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0d2a63] via-[#0a1d4a] to-[#06122e] px-5 py-5"
+                    style={{
+  border: `2px solid ${f.c}`,
+  boxShadow: `0 0 28px ${f.c}66, inset 0 0 30px ${f.c}22`,
+}}
+                  >
+                    <span className="absolute -top-16 h-48 w-48 rounded-full blur-3xl" style={{ background: `${f.c}${front ? "55" : "2e"}` }} />
+
+                    {/* glossy icon circle */}
+                    <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border" style={{ borderColor: `${f.c}44`, background: `${f.c}14` }}>
+                      <div
+                        className="flex h-[72px] w-[72px] items-center justify-center rounded-full border-2"
+                        style={{
+                          borderColor: f.c,
+                          background: `radial-gradient(circle at 30% 22%, ${f.c}bb, ${f.c}33 45%, #06122e 80%)`,
+                          boxShadow: `0 0 18px ${f.c}88, inset 0 2px 5px rgba(255,255,255,.35)`,
+                        }}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={`h-9 w-9 ${front ? "ab-bob" : ""}`}>
+                          {f.icon}
+                        </svg>
+                      </div>
+                    </div>
+
+                    <h4 className="relative mt-4 text-lg font-bold leading-snug text-white">{f.title}</h4>
+
+                    {/* divider with glowing centre */}
+                    <div className="relative mt-3 flex w-full shrink-0 items-center justify-center">
+                      <span className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent, ${f.c}88, transparent)` }} />
+                      <span className="absolute h-[3px] w-12 rounded-full" style={{ background: f.c, boxShadow: `0 0 12px 2px ${f.c}` }} />
+                    </div>
+
+                    <p className="relative mt-3 text-[13px] leading-snug text-slate-300">{f.text}</p>
+
+                    {/* light flare on the bottom edge */}
+                    <span
+                      className="absolute inset-x-6 bottom-0 h-[3px] rounded-full"
+                      style={{ background: `linear-gradient(90deg, transparent, ${f.c}, #fff, ${f.c}, transparent)`, boxShadow: `0 0 18px 4px ${f.c}`, opacity: front ? 1 : 0.3 }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <button type="button" onClick={() => go(1)} aria-label="Next feature" className={`${arrowCls} right-0`}>›</button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const HomePage = () => {
   const tiltRef = useRef(null);
   const [aboutRef, aboutShown] = useReveal(0.15);
@@ -1577,20 +2620,20 @@ const HomePage = () => {
 
   return (
     // no background here: the common background comes from App.jsx
-    <div className="text-white">
+    <div className="hp-root text-white">
       {/* ===================== HERO BANNER ===================== */}
       <section
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         className="relative overflow-hidden"
       >
-        <div className="grid items-center lg:min-h-[500px] lg:grid-cols-[44%_56%]">
+        <div className="grid items-center lg:min-h-[500px] lg:grid-cols-[44%_56%] 2xl:min-h-[620px]">
           {/* ---------- LEFT: TEXT ---------- */}
           <div className="hp-textcol relative z-10 px-5 py-8 lg:py-6 lg:pr-0">
             <div className="max-w-2xl">
               {/* small badge */}
               <div
-                className="hp-rise relative mb-6 inline-flex items-center gap-2 overflow-hidden rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200 backdrop-blur"
+                className="hp-rise relative mb-6 inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200 backdrop-blur sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
                 style={{ animationDelay: "0s" }}
               >
                 {/* shimmer across the badge */}
@@ -1603,7 +2646,7 @@ const HomePage = () => {
               </div>
 
               <h2
-                className="hp-rise text-[38px] font-semibold leading-[1.12] tracking-tight sm:text-5xl xl:text-[56px]"
+                className="hp-rise text-[28px] font-semibold leading-[1.12] tracking-tight sm:text-[42px] md:text-5xl lg:text-[40px] xl:text-[52px] 2xl:text-[56px]"
                 style={{ animationDelay: "0.1s" }}
               >
                 <span className="block">
@@ -1638,7 +2681,7 @@ const HomePage = () => {
                   <span className="hp-cta-spin absolute -inset-[150%]" />
 
                   {/* inner dark glass pill */}
-                  <span className="relative flex min-w-[290px] items-center justify-between gap-8 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-9 pr-1 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#0d2147]">
+                  <span className="relative flex min-w-[240px] items-center justify-between gap-6 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-7 pr-1 text-sm sm:min-w-[290px] sm:gap-8 sm:pl-9 font-bold text-white transition-colors duration-300 group-hover:bg-[#0d2147]">
                     {/* periodic shine across the button */}
                     {/* <span className="hp-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" /> */}
                     <span className="relative transition-colors duration-300 group-hover:text-cyan-200">
@@ -1769,6 +2812,10 @@ const HomePage = () => {
   
 
 <BrandUniverse />
+<FeaturesSection />
+<ProductCategories />
+<WebApplications />
+<MobileAppFeatures />
 
            {/* ===================== ABOUT ELITEINOVA ===================== */}
       <section className="relative overflow-hidden pb-16 pt-6 lg:pb-24">
@@ -1916,7 +2963,7 @@ const HomePage = () => {
 
       
       {/* ===================== TECHNOLOGIES WE WORK WITH ===================== */}
-      <section className="relative px-5 pb-10 lg:px-10 -mt-10">
+      <section className="relative px-5 pb-10 lg:px-0 -mt-10">
         <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
           <Tilt maxX={2} maxY={3} style={{ "--acc": "#22d3ee" }} className="group">
             <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-8 sm:px-10 lg:py-10">
@@ -1957,7 +3004,7 @@ const HomePage = () => {
                         draggable="false"
                         className={`h-10 w-10 object-contain ${t.invert ? "invert" : ""}`}
                       />
-                      <span className="text-[11px] font-medium text-slate-200">{t.name}</span>
+                      <span className="text-center text-[11px] font-medium text-slate-200">{t.name}</span>
                     </div>
                   ))}
                 </div>
@@ -1975,9 +3022,9 @@ const HomePage = () => {
         <ContactSection />
 
             {/* ===================== FOOTER ===================== */}
-      <footer className="relative border-t border-white/10 bg-slate-900/40 px-5 pb-6 pt-12 backdrop-blur lg:px-10">
+      <footer className="relative border-t border-white/10 bg-slate-900/40 px-5 pb-6 pt-12 backdrop-blur lg:px-0">
         <div className="hp-eco-wrap mx-auto max-w-[1600px]">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr_1.4fr]">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr_1.4fr]">
             {/* brand */}
             <div>
               <NavLink to="/" onClick={scrollTop} className="flex items-center gap-3">
@@ -2629,6 +3676,83 @@ const HomePage = () => {
   .bu-scan, .bu-spin-y, .bu-heartbeat, .bu-conn, .bu-drift { animation: none !important; }
   .bu-point { opacity: 1; }
   .bu-point-in { animation: none; }
+}
+
+/* page never scrolls sideways */
+.hp-root { overflow-x: hidden; }
+@supports (overflow: clip) { .hp-root { overflow-x: clip; } }
+
+/* tablet: the 3rd brand card sits centered instead of alone on the left */
+@media (min-width: 768px) and (max-width: 1279px) {
+  #ecosystem .grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem);
+  }
+}
+
+/* ---------- FEATURES SECTION ---------- */
+@keyframes fx-bar { 0%,100% { transform: scaleX(.35); } 50% { transform: scaleX(1); } }
+@keyframes fx-blink { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes fx-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+@keyframes fx-grow { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+@keyframes fx-streak { 0% { transform: translateX(-120%); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(160%); opacity: 0; } }
+
+.fx-bar { transform-origin: left center; animation: fx-bar 2.6s ease-in-out infinite; }
+.fx-blink { animation: fx-blink 2.4s ease-in-out infinite; }
+.fx-float { animation: fx-float 4s ease-in-out infinite; }
+.fx-grow { animation: fx-grow 2.4s ease-in-out infinite; }
+.fx-streak { animation: fx-streak 1.8s ease-in infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bar, .fx-blink, .fx-float, .fx-grow, .fx-streak { animation: none !important; }
+}
+
+.fx-lift { transition: transform .25s ease-out, translate .3s ease; }
+.fx-lift:hover { translate: 0 -8px; }
+
+@media (hover: none) {
+    .fx-lift:hover { translate: none; }
+}
+
+/* ---------- PRODUCT CATEGORIES (flip cards) ---------- */
+.pc-tilt {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .25s ease-out;
+  will-change: transform;
+}
+.pc-flip {
+  position: absolute; inset: 0; cursor: pointer; outline: none; border-radius: 26px;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.2,.8,.2,1);
+}
+.pc-flip:focus-visible { box-shadow: 0 0 0 3px var(--acc); }
+.pc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pc-back { transform: rotateY(180deg); }
+
+/* flip on hover (mouse) or when tapped / Enter pressed */
+@media (hover: hover) {
+  .pc-tilt:hover .pc-flip { transform: rotateY(180deg); }
+  .pc-tilt:hover .pc-flip.pc-flipped { transform: rotateY(0deg); }
+}
+.pc-flip.pc-flipped { transform: rotateY(180deg); }
+
+.pc-img { transform: scale(1); transition: transform .8s ease-out; }
+.pc-tilt:hover .pc-img { transform: scale(1.03); }
+
+/* Web Applications carousel: use the full screen width */
+#web-applications .hp-eco-wrap { max-width: none; padding-left: 0; padding-right: 0; }
+
+.pc-glare {
+  opacity: 0; transition: opacity .3s ease; transform: translateZ(1px);
+  background: radial-gradient(240px circle at var(--gx) var(--gy), rgba(255,255,255,.22), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.pc-tilt:hover .pc-glare { opacity: 1; }
+
+@media (hover: none) { .pc-tilt { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .pc-flip, .pc-img, .pc-tilt { transition: none !important; }
 }
   
       `}</style>

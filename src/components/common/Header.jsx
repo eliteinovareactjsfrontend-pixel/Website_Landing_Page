@@ -16,7 +16,10 @@ const navItems = [
     name: "Website",
     href: "https://www.eliteinovatechpvtltd.in/html/website.html",
   },
-  // { name: "Mobile App", path: "/mobile-app" },
+    {
+    name: "Mobile App",
+    href: "https://www.eliteinovatechpvtltd.in/html/mobile.html",
+  },
   // {
   //   name: "Maintenance",
   //   path: "/maintenance",
