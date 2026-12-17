@@ -513,7 +513,7 @@ const BrandCard = ({ b, index }) => {
               window.open(b.href, "_blank", "noopener,noreferrer");
           }
         }}
-        className="hp-card3d group relative flex min-h-[230px] cursor-pointer rounded-2xl"
+        className="hp-card3d group relative flex min-h-[230px] max-md:min-h-[185px] cursor-pointer rounded-2xl"
       >
         {/* ---------- FACE: everything that must be clipped to the rounded card ---------- */}
         <div
@@ -575,7 +575,7 @@ const BrandCard = ({ b, index }) => {
         </div>
 
         {/* ---------- TEXT SIDE (pushed forward in 3D) ---------- */}
-        <div className="hp-card-layer relative z-10 flex w-[62%] flex-col justify-between p-4 sm:w-[54%] sm:p-5 xl:w-[60%] 2xl:w-[54%]">
+        <div className="hp-card-layer relative z-10 flex w-[62%] max-md:w-[58%] flex-col justify-between p-4 max-md:p-3 sm:w-[54%] sm:p-5 xl:w-[60%] 2xl:w-[54%]">
           {/* logo + heading */}
           <div className="flex items-center gap-3">
             <div className="hp-logo-wrap relative h-11 w-11 shrink-0">
@@ -594,13 +594,13 @@ const BrandCard = ({ b, index }) => {
               )}
             </div>
             <div className="leading-tight">
-              <div className={`text-lg font-bold ${b.titleCls}`}>{b.title}</div>
-              <div className={`text-sm font-semibold ${b.subCls}`}>{b.sub}</div>
+              <div className={`text-lg max-md:text-base font-bold ${b.titleCls}`}>{b.title}</div>
+              <div className={`text-sm max-md:text-xs font-semibold ${b.subCls}`}>{b.sub}</div>
             </div>
           </div>
 
           {/* bottom text */}
-          <p className={`mt-4 max-w-[210px] text-[14px] font-medium leading-snug ${b.textCls}`}>
+          <p className={`mt-4 max-md:mt-2 max-w-[210px] text-[14px] max-md:text-[11.5px] font-medium leading-snug ${b.textCls}`}>
             {b.text}
           </p>
 
@@ -611,8 +611,8 @@ const BrandCard = ({ b, index }) => {
               e.preventDefault();
               window.open(b.href, "_blank", "noopener,noreferrer");
             }}
-            className={`hp-card-btn relative mt-4 inline-flex w-fit items-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-[12px] font-semibold transition-all duration-300 active:scale-95 sm:text-[13px] ${
-              b.fancyBtn ? "py-1 pl-4 pr-1 sm:pl-5" : "px-5 py-2"
+            className={`hp-card-btn relative mt-4 max-md:mt-2 inline-flex w-fit items-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-[12px] font-semibold transition-all duration-300 active:scale-95 max-md:!text-[10px] sm:text-[13px] ${
+              b.fancyBtn ? "py-1 pl-4 pr-1 sm:pl-5 max-md:!py-0.5 max-md:!pl-3 max-md:!pr-0.5" : "px-5 py-2"
             } ${b.btnCls}`}
           >
             {/* shine sweeping across (fancy button only) */}
@@ -624,7 +624,7 @@ const BrandCard = ({ b, index }) => {
 
             {b.fancyBtn ? (
               <span
-                className={`relative flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110 ${b.arrowCls}`}
+                className={`relative flex h-7 w-7 max-md:h-5 max-md:w-5 items-center justify-center rounded-full transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110 ${b.arrowCls}`}
               >
                 <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none">
                   <path
@@ -865,15 +865,15 @@ const UniverseRow = ({ b, index }) => {
 
         {/* ---------- content ---------- */}
         <div
-          className={`relative z-10 grid items-center gap-5 p-4 sm:p-5 lg:gap-8 lg:px-8 lg:py-6 ${
-            right ? "lg:grid-cols-[1fr_1.08fr]" : "lg:grid-cols-[1.08fr_1fr]"
+          className={`relative z-10 grid items-center gap-5 p-4 max-md:!gap-1.5 max-md:!p-2.5 sm:p-5 lg:gap-8 lg:px-8 lg:py-6 ${
+            right ? "max-md:grid-cols-1 lg:grid-cols-[1fr_1.08fr]" : "max-md:grid-cols-1 lg:grid-cols-[1.08fr_1fr]"
           }`}
         >
                {/* IMAGE CELL */}
           <div className={`relative order-1 min-w-0 ${right ? "lg:order-2" : ""}`}>
             {/* masked picture layer (merges into the card) */}
             <div
-              className={`relative -my-8 px-6 py-8
+              className={`relative -my-8 px-6 py-8 max-md:px-1 max-md:![mask-image:none] max-md:![-webkit-mask-image:none]
                 [-webkit-mask-image:linear-gradient(to_bottom,#000_0,#000_75%,transparent_100%)]
                 [mask-image:linear-gradient(to_bottom,#000_0,#000_75%,transparent_100%)]
                 ${
@@ -890,13 +890,13 @@ const UniverseRow = ({ b, index }) => {
 
               {/* stacked outline layers */}
               <span
-                className={`pointer-events-none absolute inset-x-6 inset-y-8 rounded-[30px] border ${
+                className={`pointer-events-none max-md:hidden absolute inset-x-6 inset-y-8 rounded-[30px] border ${
                   right ? "-skew-x-[6deg] translate-x-5" : "skew-x-[6deg] -translate-x-5"
                 } translate-y-3 opacity-40`}
                 style={{ borderColor: b.acc }}
               />
               <span
-                className={`pointer-events-none absolute inset-x-6 inset-y-8 rounded-[30px] border-2 ${
+                className={`pointer-events-none max-md:hidden absolute inset-x-6 inset-y-8 rounded-[30px] border-2 ${
                   right ? "-skew-x-[6deg] translate-x-2.5" : "skew-x-[6deg] -translate-x-2.5"
                 } translate-y-1.5 opacity-70`}
                 style={{ borderColor: b.acc, boxShadow: `0 0 18px ${b.acc}55` }}
@@ -904,7 +904,7 @@ const UniverseRow = ({ b, index }) => {
 
               {/* main slanted frame */}
               <div
-                className={`relative h-[170px] overflow-hidden rounded-[30px] border-2 sm:h-[210px] lg:h-[250px] 2xl:h-[290px] ${
+                className={`relative h-[170px] max-md:!h-auto max-md:aspect-[16/10] max-md:!skew-x-0 overflow-hidden rounded-[30px] max-md:!rounded-2xl border-2 sm:h-[210px] lg:h-[250px] 2xl:h-[290px] ${
                   right ? "-skew-x-[6deg]" : "skew-x-[6deg]"
                 }`}
                 style={{
@@ -912,13 +912,13 @@ const UniverseRow = ({ b, index }) => {
                   boxShadow: `0 0 0 4px ${b.acc}14, 0 0 34px ${b.acc}66, 14px 22px 44px rgba(0,0,0,.5)`,
                 }}
               >
-                <div className={`absolute inset-y-0 -inset-x-[3%] ${right ? "skew-x-[6deg]" : "-skew-x-[6deg]"}`}>
+                <div className={`absolute inset-y-0 -inset-x-[3%] max-md:!inset-x-0 max-md:!skew-x-0 ${right ? "skew-x-[6deg]" : "-skew-x-[6deg]"}`}>
                   <img
                     src={b.image}
                     alt={b.title}
                     draggable="false"
                     style={{ objectPosition: b.imgPos }}
-                    className="bu-img h-full w-full object-cover"
+                    className="bu-img h-full w-full object-cover max-md:!object-center max-md:![transform:none]"
                   />
                 </div>
 
@@ -956,7 +956,7 @@ const UniverseRow = ({ b, index }) => {
 
     {/* floating 3D glow badge (rotating) */}
 <div
-  className={`bu-badge-float absolute -top-6 z-20 ${right ? "right-2" : "left-2"}`}
+  className={`bu-badge-float absolute -top-6 max-md:-top-2 max-md:[scale:0.6] z-20 ${right ? "right-2" : "left-2"}`}
   style={{ perspective: "700px" }}
 >
   <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d" }}>
@@ -1016,9 +1016,9 @@ const UniverseRow = ({ b, index }) => {
           </div>
           
           {/* TEXT */}
-          <div className={`ab-layer relative order-2 px-1 lg:px-3 ${right ? "lg:order-1" : ""}`}>
+          <div className={`ab-layer relative order-2 min-w-0 px-1 lg:px-3 ${right ? "lg:order-1" : ""}`}>
             <span
-              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs max-md:px-2 max-md:py-0.5 max-md:text-[9px] font-bold text-white"
               style={{
                 borderColor: `${b.acc}88`,
                 background: `linear-gradient(90deg, ${b.acc}33, ${b.acc2}33)`,
@@ -1029,16 +1029,16 @@ const UniverseRow = ({ b, index }) => {
               {b.badge}
             </span>
 
-            <h3 className="mt-2.5 text-xl font-extrabold leading-tight text-white sm:text-2xl lg:text-[28px]">{b.title}</h3>
+            <h3 className="mt-2.5 text-xl font-extrabold leading-tight text-white max-md:!mt-1.5 max-md:!text-lg sm:text-2xl lg:text-[28px]">{b.title}</h3>
 
-            <p className="mt-2.5 max-w-xl text-[13px] leading-5 text-slate-200/90 sm:text-sm sm:leading-6">{b.text}</p>
+            <p className="mt-2.5 max-w-xl text-[13px] leading-5 text-slate-200/90 max-md:!mt-1 max-md:!text-[12.5px] max-md:!leading-[1.5] sm:text-sm sm:leading-6">{b.text}</p>
 
             {/* feature points: 3D flip-in with hover lift */}
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2" style={{ perspective: "700px" }}>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 max-md:mt-1.5 max-md:gap-y-1.5" style={{ perspective: "700px" }}>
               {b.points.map((p, i) => (
                 <li
                   key={p.t}
-                  className={`bu-point flex items-center gap-2 text-[13px] font-semibold text-slate-100 sm:text-sm ${shown ? "bu-point-in" : ""}`}
+                  className={`bu-point flex items-center gap-2 text-[13px] font-semibold text-slate-100 max-md:!text-[12px] sm:text-sm ${shown ? "bu-point-in" : ""}`}
                   style={{ animationDelay: `${0.5 + i * 0.15}s` }}
                 >
                   <span
@@ -1056,7 +1056,7 @@ const UniverseRow = ({ b, index }) => {
   href={b.href}
   target="_blank"
   rel="noopener noreferrer"
-  className="group/btn relative mt-4 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+  className="group/btn relative mt-4 max-md:mt-2 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
   style={{ boxShadow: `0 0 18px ${b.acc}33` }}
 >
   {/* spinning gradient border */}
@@ -1067,11 +1067,11 @@ const UniverseRow = ({ b, index }) => {
     }}
   />
   {/* dark pill */}
-  <span className="relative flex items-center gap-3 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-6 pr-1 text-[13px] font-semibold text-white">
+  <span className="relative flex items-center gap-3 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-6 pr-1 text-[13px] font-semibold text-white max-md:gap-1.5 max-md:py-0.5 max-md:pl-2.5 max-md:pr-0.5 max-md:text-[9.5px]">
     <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
     <span className="relative">{b.button}</span>
     <span
-      className="relative flex h-8 w-8 items-center justify-center rounded-full text-[#06152f] transition-transform duration-500 group-hover/btn:-rotate-45 group-hover/btn:scale-110"
+      className="relative flex h-8 w-8 max-md:h-5 max-md:w-5 items-center justify-center rounded-full text-[#06152f] transition-transform duration-500 group-hover/btn:-rotate-45 group-hover/btn:scale-110"
       style={{
         background: `linear-gradient(135deg, ${b.acc}, ${b.acc2})`,
         boxShadow: `0 0 12px ${b.acc}99`,
@@ -1095,7 +1095,7 @@ const BrandUniverse = () => {
   const [barRef, barShown] = useReveal(0.3);
 
   return (
-    <section id="our-brands" className="relative isolate pt-2 pb-12 sm:pt-3 sm:pb-16">
+    <section id="our-brands" className="relative isolate pt-2 pb-12 max-md:!pb-2 sm:pt-3 sm:pb-16">
       {/* background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="bu-glow absolute -left-32 top-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-[90px]" />
@@ -1150,7 +1150,7 @@ const BrandUniverse = () => {
         </div>
 
         {/* THREE ROWS + animated connectors */}
-        <div className="space-y-0">
+        <div className="space-y-0 max-md:space-y-4">
           {universeBrands.map((b, i) => (
             <React.Fragment key={b.key}>
               <UniverseRow b={b} index={i} />
@@ -1176,7 +1176,7 @@ const BrandUniverse = () => {
 <div ref={barRef} className={`mt-8 bu-reveal ${barShown ? "bu-in" : ""}`} style={{ perspective: "1400px" }}>
   <Tilt maxX={3} maxY={4} style={{ "--acc": "#22d3ee" }} className="group relative">
     <div
-      className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[26px] border border-cyan-300/50 px-6 py-3 backdrop-blur-xl lg:flex-row lg:justify-between lg:px-8"
+      className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[26px] border border-cyan-300/50 px-6 py-3 max-md:!flex-row max-md:flex-wrap max-md:justify-between backdrop-blur-xl lg:flex-row lg:justify-between lg:px-8"
       style={{
         background: "linear-gradient(100deg, rgba(4,20,64,.92) 0%, rgba(8,40,110,.78) 50%, rgba(4,20,64,.92) 100%)",
         boxShadow: "0 0 36px rgba(34,211,238,.25), inset 0 0 28px rgba(54,132,255,.25), inset 0 1px 0 rgba(255,255,255,.25)",
@@ -1190,9 +1190,9 @@ const BrandUniverse = () => {
       <div className="ab-glare pointer-events-none absolute inset-0" />
 
       {/* LEFT: sparkle badge + text */}
-      <div className="ab-layer relative flex items-center gap-4">
+      <div className="ab-layer relative flex items-center gap-4 max-md:w-full">
         <div className="relative h-11 w-11 shrink-0">
-          <span className="ab-pulse absolute inset-0 rounded-2xl border border-cyan-300" />
+          <span className="ab-pulse max-md:hidden absolute inset-0 rounded-2xl border border-cyan-300" />
           <div
             className="relative h-full w-full rounded-2xl p-[4px]"
             style={{
@@ -1220,8 +1220,8 @@ const BrandUniverse = () => {
           </div>
         </div>
         <div className="text-base font-bold leading-snug text-white sm:text-lg">
-          Building a Smarter, Kinder and
-          <span className="block bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+          Building a Smarter, Kinder<span className="max-md:hidden"> and</span>
+          <span className="block max-md:!hidden bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
             More Connected World
           </span>
         </div>
@@ -1231,7 +1231,7 @@ const BrandUniverse = () => {
       <div className="hidden h-10 w-px bg-gradient-to-b from-transparent via-cyan-300/60 to-transparent lg:block" />
 
       {/* MIDDLE: three glowing icons */}
-      <div className="ab-layer relative flex items-center gap-6 sm:gap-10">
+      <div className="ab-layer relative flex items-center gap-6 max-md:!gap-1.5 sm:gap-10">
         {[
           { t: "Technology", ic: "monitor", c: "#38bdf8", g: "linear-gradient(145deg,#1b4fd8,#0a2a6b)" },
           { t: "Matrimony", ic: "heart", c: "#c084fc", g: "linear-gradient(145deg,#6d28d9,#2e1065)" },
@@ -1247,12 +1247,12 @@ const BrandUniverse = () => {
                 boxShadow: `0 0 18px ${x.c}88, inset 0 0 10px ${x.c}55`,
               }}
             >
-              <span className="ab-pulse pointer-events-none absolute inset-0 rounded-full border" style={{ borderColor: x.c }} />
+              <span className="ab-pulse max-md:hidden pointer-events-none absolute inset-0 rounded-full border" style={{ borderColor: x.c }} />
               <span style={{ filter: `drop-shadow(0 0 4px ${x.c}) drop-shadow(0 0 9px ${x.c})` }}>
                 <UIcon n={x.ic} className="h-4 w-4" />
               </span>
             </span>
-            <span className="text-xs font-semibold text-slate-100 sm:text-sm">{x.t}</span>
+            <span className="text-xs font-semibold text-slate-100 sm:text-sm max-md:hidden">{x.t}</span>
           </div>
         ))}
       </div>
@@ -1262,7 +1262,7 @@ const BrandUniverse = () => {
         href="https://www.eliteinovatechpvtltd.in/html/contact.html"
         target="_blank"
         rel="noopener noreferrer"
-        className="ab-layer group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#22d36b] via-[#2f9bff] to-[#8b3cf0] py-2 pl-6 pr-5 text-[13px] font-bold text-white shadow-[0_0_22px_rgba(80,140,255,.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(139,60,240,.7)] active:scale-95"
+        className="ab-layer group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/40 bg-gradient-to-r from-[#22d36b] via-[#2f9bff] to-[#8b3cf0] py-2 pl-6 pr-5 text-[13px] max-md:!gap-1.5 max-md:!py-1.5 max-md:!px-3 max-md:!text-[11px] max-md:whitespace-nowrap font-bold text-white shadow-[0_0_22px_rgba(80,140,255,.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(139,60,240,.7)] active:scale-95"
       >
         <span className="bu-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
         <span className="relative">Connect With Us</span>
@@ -1339,7 +1339,7 @@ const footerServices = [
 const footerContact = {
   email: "info@eliteinovatechpvtltd.in",
   phone: "+91 73972 60093",
-  address: "Plot 78, 1st Street, Kumaran Colony, Vadaplani, Chennai, Tamil Nadu, India.",
+  address: "Plot 13, 1st Street, Kumaran Colony, Vadaplani, Chennai, Tamil Nadu, India.",
   hours: "10:00 AM – 6:00 PM",
 };
 
@@ -1373,6 +1373,14 @@ const ContactSection = () => {
   const [ref, shown] = useReveal(0.15);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sent, setSent] = useState(false);
+
+  const [mapReady, setMapReady] = useState(false);
+
+useEffect(() => {
+  if (!shown) return undefined;
+  const t = setTimeout(() => setMapReady(true), 1200);
+  return () => clearTimeout(t);
+}, [shown]);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -1422,11 +1430,11 @@ const ContactSection = () => {
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none backdrop-blur transition focus:border-cyan-300/70 focus:bg-white/10 focus:shadow-[0_0_16px_rgba(34,211,238,0.15)]";
 
   return (
-    <section id="contact" className="relative px-5 pb-16 lg:px-0">
+    <section id="contact" className="relative px-5 pb-16 max-md:px-4 max-md:pb-8 lg:px-0">
       <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
-        <div ref={ref} className={`ab-flip ${shown ? "ab-flip-in" : ""}`}>
-          <Tilt maxX={0} maxY={0} style={{ "--acc": "#3684ff" }} className="group">
-            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-6 sm:px-8 lg:py-6">
+        <div ref={ref} className={`ab-flip ${shown ? "ab-flip-in" : ""} max-md:!opacity-100 max-md:![animation:none]`}>
+          <Tilt maxX={0} maxY={0} style={{ "--acc": "#3684ff" }} className="group max-md:![transform:none] max-md:![transform-style:flat] max-md:![will-change:auto]">
+            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-6 max-md:px-3 max-md:py-4 sm:px-8 lg:py-6">
               {/* glow effects */}
               <span className="ab-orb pointer-events-none absolute -left-10 top-4 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
               <span className="ab-orb pointer-events-none absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-purple-500/20 blur-3xl" style={{ animationDelay: "2s" }} />
@@ -1435,7 +1443,7 @@ const ContactSection = () => {
                 <span className="ab-bar absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
               </div>
 
-              <div className="relative grid items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
+              <div className="relative grid items-stretch gap-6 max-md:grid-cols-1 max-md:gap-4 lg:grid-cols-2 lg:gap-10">
                 {/* ---------- LEFT: details + map ---------- */}
                 <div>
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200 backdrop-blur">
@@ -1445,14 +1453,14 @@ const ContactSection = () => {
                   <h3 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
                     Get in <span className="ab-grad">Touch</span>
                   </h3>
-                  <p className="mt-2 text-lg font-semibold text-cyan-200">Eliteinova Tech Pvt Ltd</p>
+                  <p className="mt-2 max-md:mt-1 text-lg max-md:text-sm font-semibold text-cyan-200">Eliteinova Tech Pvt Ltd</p>
 
-                  <ul className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-x-4 gap-y-3 max-md:mt-3 max-md:grid-cols-2 max-md:gap-x-2 max-md:gap-y-2.5 sm:grid-cols-2">
                     {rows.map((r) => {
                       const inner = (
                         <>
                           <span
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-white/5"
+                            className="flex h-10 w-10 max-md:h-8 max-md:w-8 shrink-0 items-center justify-center rounded-full border bg-white/5"
                             style={{ color: r.c, borderColor: `${r.c}66`, filter: `drop-shadow(0 0 6px ${r.c}88)` }}
                           >
                             <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -1461,43 +1469,78 @@ const ContactSection = () => {
                           </span>
                           <span className="min-w-0">
                             <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">{r.label}</span>
-                            <span className="block break-words text-sm leading-relaxed text-slate-100">{r.value}</span>
+                            <span className="block break-words text-sm max-md:text-[12px] leading-relaxed text-slate-100">{r.value}</span>
                           </span>
                         </>
                       );
                       return (
-                        <li key={r.label} className={r.label === "Address" ? "sm:col-span-2" : ""}>
+                        <li key={r.label} className={r.label === "Address" ? "col-span-2" : r.label === "Email" ? "max-md:col-span-2" : ""}>
                           {r.href ? (
                             <a
                               href={r.href}
                               target={r.href.startsWith("http") ? "_blank" : undefined}
                               rel="noopener noreferrer"
-                              className="flex items-start gap-3 transition hover:text-cyan-300"
+                              className="flex items-start gap-3 max-md:gap-2 transition hover:text-cyan-300"
                             >
                               {inner}
                             </a>
                           ) : (
-                            <div className="flex items-start gap-3">{inner}</div>
+                            <div className="flex items-start gap-3 max-md:gap-2">{inner}</div>
                           )}
                         </li>
                       );
                     })}
                   </ul>
 
-                  {/* map (dark look, normal colours on hover) */}
-                  <div className="mt-4 overflow-hidden rounded-2xl border border-cyan-300/30 shadow-[0_0_24px_rgba(34,211,238,0.15)]">
-                    <iframe
-                      title="Eliteinova Tech Pvt Ltd location"
-                      src={`https://www.google.com/maps?q=${encodeURIComponent(footerContact.address)}&output=embed`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="block h-[150px] w-full opacity-90 transition duration-500 [filter:invert(90%)_hue-rotate(180deg)] hover:opacity-100 hover:[filter:none]"
-                    />
-                  </div>
+                  {/* map */}
+                    <div className="max-md:hidden relative mt-4 h-[150px] w-full overflow-hidden rounded-2xl border border-cyan-300/30 shadow-[0_0_24px_rgba(34,211,238,0.15)] max-md:mt-3 max-md:h-[160px]">
+                      {mapReady && (
+                        <iframe
+                          title="Eliteinova Tech Pvt Ltd location"
+                          src={`https://www.google.com/maps?q=${encodeURIComponent(footerContact.address)}&output=embed`}
+                          referrerPolicy="no-referrer-when-downgrade"
+                          className="absolute inset-0 h-full w-full border-0 [filter:invert(90%)_hue-rotate(180deg)] hover:[filter:none] max-md:[filter:none]"
+                        />
+                      )}
+                    </div>
+{/* mobile-only: small map + directions */}
+<div className="mt-3 flex items-center gap-3 rounded-2xl border border-cyan-300/30 bg-[#0a1d4a]/80 p-2 shadow-[0_0_18px_rgba(34,211,238,0.15)] md:hidden">
+  {/* small live map (tap to open) */}
+  <div className="relative h-[90px] w-[150px] shrink-0 overflow-hidden rounded-xl bg-[#06152f]">
+    <iframe
+      title="Eliteinova small location map"
+      src={`https://www.google.com/maps?q=${encodeURIComponent(footerContact.address)}&output=embed`}
+      tabIndex={-1}
+      style={{ width: "300px", height: "180px", maxWidth: "none", border: 0, display: "block" }}
+      referrerPolicy="no-referrer-when-downgrade"
+    />
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open location in Google Maps"
+      className="absolute inset-0 z-10"
+    />
+  </div>
+
+  {/* text + button */}
+  <div className="min-w-0 flex-1">
+    <span className="block text-[13px] font-semibold text-white">Find us on map</span>
+    <span className="block text-[11px] text-slate-300">Vadapalani, Chennai</span>
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-2 inline-block rounded-full bg-gradient-to-r from-[#00b9ed] to-[#9145f5] px-3 py-1.5 text-[11px] font-bold text-white active:scale-95"
+    >
+      Directions
+    </a>
+  </div>
+</div>
                 </div>
 
                                {/* ---------- RIGHT: form ---------- */}
-                <div className="flex flex-col rounded-2xl border border-white/15 bg-white/5 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur sm:p-6">
+                <div className="flex flex-col rounded-2xl border border-white/15 bg-white/5 p-5 max-md:p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur sm:p-6">
                   <h4 className="text-xl font-bold text-white sm:text-2xl">Send us a message</h4>
                   <p className="mb-5 mt-1 text-sm text-slate-300">
                     Tell us about your project and our team will get back to you shortly.
@@ -1632,23 +1675,22 @@ const FeatureCard = ({ f, i, shown }) => (
     style={{ animationDelay: `${i * 0.12}s`, perspective: "1000px" }}
   >
     <Tilt maxX={14} maxY={18} style={{ "--acc": f.c }} className="fx-lift group h-full">
-      {/* floor shadow + stacked back layers (real depth behind the card) */}
-      <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl" style={{ transform: "translateZ(-50px)" }} />
+      {/* floor shadow + back layers */}
+      <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl max-md:hidden" style={{ transform: "translateZ(-50px)" }} />
       <span
-        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-30"
+        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-30 max-md:hidden"
         style={{ borderColor: f.c, transform: "translateZ(-24px) translate(9px, 9px)" }}
       />
       <span
-        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-50"
+        className="pointer-events-none absolute inset-0 rounded-[26px] border opacity-50 max-md:hidden"
         style={{ borderColor: f.c, transform: "translateZ(-12px) translate(4px, 4px)", boxShadow: `0 0 16px ${f.c}33` }}
       />
 
-      {/* FACE: background, glows, effects (clipped to the rounded card) */}
+      {/* FACE */}
       <div
-        className="ab-face absolute inset-0 overflow-hidden rounded-[26px] border bg-gradient-to-br from-[#0b2358]/90 via-[#0a1d4a]/90 to-[#06122e]/95 backdrop-blur"
+        className="ab-face absolute inset-0 overflow-hidden rounded-[26px] border bg-gradient-to-br from-[#0b2358]/90 via-[#0a1d4a]/90 to-[#06122e]/95 backdrop-blur max-md:rounded-2xl"
         style={{ borderColor: `${f.c}44` }}
       >
-        {/* dotted tech grid */}
         <span
           className="pointer-events-none absolute inset-0 opacity-40"
           style={{ backgroundImage: `radial-gradient(${f.c}33 1px, transparent 1px)`, backgroundSize: "16px 16px" }}
@@ -1659,14 +1701,11 @@ const FeatureCard = ({ f, i, shown }) => (
         {whySparks.map((s, k) => (
           <span
             key={k}
-            className="ab-spark pointer-events-none absolute bottom-0 rounded-full"
+            className="ab-spark pointer-events-none absolute bottom-0 rounded-full max-md:hidden"
             style={{ left: s.l, width: s.s, height: s.s, background: f.c, boxShadow: `0 0 8px 2px ${f.c}`, animationDuration: s.dur, animationDelay: s.d }}
           />
         ))}
 
-
-
-        {/* corner brackets (appear on hover) */}
         {[
           "left-3 top-3 border-l-2 border-t-2",
           "right-3 top-3 border-r-2 border-t-2",
@@ -1675,12 +1714,11 @@ const FeatureCard = ({ f, i, shown }) => (
         ].map((c) => (
           <span
             key={c}
-            className={`pointer-events-none absolute h-3 w-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${c}`}
+            className={`pointer-events-none absolute h-3 w-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-md:hidden ${c}`}
             style={{ borderColor: f.c, filter: `drop-shadow(0 0 4px ${f.c})` }}
           />
         ))}
 
-        
         <div className="ab-glare pointer-events-none absolute inset-0" />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
@@ -1688,21 +1726,24 @@ const FeatureCard = ({ f, i, shown }) => (
         </div>
       </div>
 
-      {/* decoration floats furthest forward */}
-      <div className="pointer-events-none absolute inset-0" style={{ transform: "translateZ(70px)" }}>
+      {/* decoration (hidden on mobile) */}
+      <div className="pointer-events-none absolute inset-0 max-md:hidden" style={{ transform: "translateZ(70px)" }}>
         <FeatureDeco k={f.k} c={f.c} />
       </div>
 
-      {/* CONTENT: pushed forward in 3D */}
-      <div className="relative min-h-[150px] p-5" style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}>
-        {/* 3D rotating glass badge */}
+      {/* CONTENT */}
+      <div
+        className="relative min-h-[150px] p-5 max-md:grid max-md:min-h-0 max-md:grid-cols-[auto_1fr] max-md:content-start max-md:gap-x-3 max-md:p-3.5"
+        style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}
+      >
+        {/* icon badge */}
         <div
-          className="relative h-14 w-14 transition-transform duration-500 group-hover:scale-110"
+          className="relative h-14 w-14 transition-transform duration-500 group-hover:scale-110 max-md:row-span-3 max-md:self-start max-md:[zoom:0.8]"
           style={{ perspective: "700px", transform: "translateZ(30px)" }}
         >
           <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d", animationDelay: `${i * 0.5}s` }}>
             <span className="pointer-events-none absolute inset-0 rounded-[18px] blur-xl" style={{ background: `${f.c}44`, transform: "translateZ(-12px) scale(1.1)" }} />
-            <span className="ab-pulse pointer-events-none absolute inset-0 rounded-[18px] border" style={{ borderColor: f.c }} />
+            <span className="ab-pulse pointer-events-none absolute inset-0 rounded-[18px] border max-md:hidden" style={{ borderColor: f.c }} />
             <span className="absolute inset-0 rounded-[18px]" style={{ background: f.c2, filter: "brightness(.35)", transform: "translateZ(-6px)" }} />
             <span className="absolute inset-0 rounded-[18px]" style={{ background: f.c2, filter: "brightness(.5)", transform: "translateZ(-3px)" }} />
             <div
@@ -1720,7 +1761,7 @@ const FeatureCard = ({ f, i, shown }) => (
                   boxShadow: `inset 0 0 8px ${f.c}55, inset 0 -3px 6px rgba(0,0,0,.35)`,
                 }}
               >
-                 <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
                 <span className="ab-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
                 <svg
                   viewBox="0 0 24 24"
@@ -1739,13 +1780,13 @@ const FeatureCard = ({ f, i, shown }) => (
           </div>
         </div>
 
-        <h4 className="mt-3 text-lg font-bold text-white">{f.title}</h4>
-        <span className="mt-1.5 block h-[2px] w-10 rounded-full transition-all duration-500 group-hover:w-24" style={{ background: `linear-gradient(90deg, ${f.c}, ${f.c2})` }} />
-        <p className="mt-2 text-[13px] leading-snug text-slate-300">{f.text}</p>
+        <h4 className="mt-3 text-lg font-bold text-white max-md:mt-0 max-md:text-[15px]">{f.title}</h4>
+        <span className="mt-1.5 block h-[2px] w-10 rounded-full transition-all duration-500 group-hover:w-24 max-md:mt-1" style={{ background: `linear-gradient(90deg, ${f.c}, ${f.c2})` }} />
+        <p className="mt-2 text-[13px] leading-snug text-slate-300 max-md:mt-1.5 max-md:text-[12px]">{f.text}</p>
       </div>
 
-      {/* animated gradient border on hover */}
-      <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
+      {/* animated border on hover */}
+      <div className="ab-border pointer-events-none absolute inset-0 overflow-hidden rounded-[26px] max-md:rounded-2xl">
         <span className="ab-border-spin absolute -inset-[60%]" />
       </div>
     </Tilt>
@@ -1754,15 +1795,13 @@ const FeatureCard = ({ f, i, shown }) => (
 
 const FeaturesSection = () => {
   const [headRef, headShown] = useReveal(0.3);
-  const [gridRef, gridShown] = useReveal(0.1);
+  const [gridRef, gridShown] = useReveal(0.05);
 
   return (
-    <section id="features" className="relative isolate px-5 pb-14 pt-6 lg:px-0">
-            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <section id="features" className="relative isolate px-5 pb-14 pt-6 max-md:px-4 max-md:pb-8 max-md:pt-5 lg:px-0">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <span className="ab-orb absolute left-[-5%] top-[10%] h-60 w-60 rounded-full bg-cyan-500/10 blur-3xl" />
         <span className="ab-orb absolute right-[-4%] bottom-[8%] h-64 w-64 rounded-full bg-purple-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
-
-        {/* faint grid */}
         <div
           className="absolute inset-0 opacity-[0.05]"
           style={{
@@ -1772,15 +1811,13 @@ const FeaturesSection = () => {
           }}
         />
 
-        {/* 3D orbit rings */}
-        <div className="bu-ring-wrap absolute left-[3%] top-[12%] h-36 w-36" style={{ perspective: "800px" }}>
+        <div className="bu-ring-wrap absolute left-[3%] top-[12%] h-36 w-36 max-md:hidden" style={{ perspective: "800px" }}>
           <div className="bu-ring absolute inset-0 rounded-full border border-cyan-300/30" />
         </div>
-        <div className="bu-ring-wrap absolute bottom-[6%] right-[4%] h-48 w-48" style={{ perspective: "800px" }}>
+        <div className="bu-ring-wrap absolute bottom-[6%] right-[4%] h-48 w-48 max-md:hidden" style={{ perspective: "800px" }}>
           <div className="bu-ring absolute inset-0 rounded-full border border-purple-300/30" style={{ animationDirection: "reverse" }} />
         </div>
 
-        {/* rotating wireframe cubes */}
         <div className="ab-cube-scene absolute right-[7%] top-[6%] hidden lg:block">
           <div className="ab-cube">
             {["f", "b", "l", "r", "t", "u"].map((s) => (
@@ -1796,9 +1833,8 @@ const FeaturesSection = () => {
           </div>
         </div>
 
-        {/* drifting squares + rising dots */}
-        <span className="bu-drift absolute right-[22%] top-[14%] h-5 w-5 rotate-12 rounded-md border border-cyan-300/40 bg-cyan-400/5" />
-        <span className="bu-drift absolute bottom-[20%] left-[18%] h-4 w-4 -rotate-12 rounded-md border border-emerald-300/40 bg-emerald-400/5" style={{ animationDelay: "2s" }} />
+        <span className="bu-drift absolute right-[22%] top-[14%] h-5 w-5 rotate-12 rounded-md border border-cyan-300/40 bg-cyan-400/5 max-md:hidden" />
+        <span className="bu-drift absolute bottom-[20%] left-[18%] h-4 w-4 -rotate-12 rounded-md border border-emerald-300/40 bg-emerald-400/5 max-md:hidden" style={{ animationDelay: "2s" }} />
         {[10, 30, 52, 70, 90].map((l, i) => (
           <span
             key={l}
@@ -1810,19 +1846,19 @@ const FeaturesSection = () => {
 
       <div className="hp-eco-wrap mx-auto max-w-[1600px]">
         {/* heading */}
-        <div ref={headRef} className={`bu-reveal mb-10 text-center ${headShown ? "bu-in" : ""}`}>
+        <div ref={headRef} className={`bu-reveal mb-10 text-center max-md:mb-5 ${headShown ? "bu-in" : ""}`}>
           <div className="mb-3 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">What You Get</span>
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
           </div>
-          <h3 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+          <h3 className="text-2xl font-extrabold leading-tight text-white max-md:text-xl sm:text-3xl lg:text-4xl">
             Web Design &amp; Mobile App <span className="ab-grad">Features</span>
           </h3>
         </div>
 
         {/* cards */}
-        <div ref={gridRef} className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div ref={gridRef} className="grid gap-6 max-md:gap-3.5 md:grid-cols-2 xl:grid-cols-3">
           {featureCards.map((f, i) => (
             <FeatureCard key={f.k} f={f} i={i} shown={gridShown} />
           ))}
@@ -1917,7 +1953,7 @@ const CategoryCard = ({ item, index, shown }) => {
         onMouseMove={move}
         onMouseLeave={leave}
         style={{ "--acc": item.c }}
-        className="pc-tilt group relative aspect-[5/4] sm:aspect-[4/3]"
+        className="pc-tilt group relative aspect-[5/4] max-md:!aspect-[16/10] sm:aspect-[4/3]"
       >
         <span className="pointer-events-none absolute inset-x-6 -bottom-4 h-6 rounded-full bg-black/60 blur-xl" style={{ transform: "translateZ(-40px)" }} />
 
@@ -1959,7 +1995,7 @@ const CategoryCard = ({ item, index, shown }) => {
             </div>
 
             <div className="absolute inset-x-0 bottom-0 p-3.5">
-              <h4 className="text-[16px] font-bold leading-snug text-white [text-shadow:0_2px_10px_rgba(0,0,0,.7)] 2xl:text-[19px]">{item.title}</h4>
+              <h4 className="text-[16px] max-md:text-[14px] font-bold leading-snug text-white [text-shadow:0_2px_10px_rgba(0,0,0,.7)] 2xl:text-[19px]">{item.title}</h4>
               <span className="mt-1.5 block h-[3px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${item.c}, ${item.c2})`, boxShadow: `0 0 10px ${item.c}` }} />
             </div>
 
@@ -2014,14 +2050,14 @@ const CategoryCard = ({ item, index, shown }) => {
                     </div>
                   </div>
                 </div>
-                <h4 className="text-[16px] font-bold leading-snug text-white 2xl:text-[18px]">{item.title}</h4>
+                <h4 className="text-[16px] font-bold leading-snug text-white max-md:text-[13.5px] 2xl:text-[18px]">{item.title}</h4>
               </div>
 
               {/* bottom: text + button */}
               <div>
                 <span className="mb-2 block h-[3px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${item.c}, ${item.c2})`, boxShadow: `0 0 10px ${item.c}` }} />
                 <p
-                  className="text-[16px] leading-snug text-slate-200 2xl:text-[17px]"
+                  className="text-[16px] max-md:text-[15px] leading-snug text-slate-200 2xl:text-[17px]"
                   style={{ display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}
                 >
                   {item.text}
@@ -2064,7 +2100,7 @@ const ProductCategories = () => {
   const [gridRef, gridShown] = useReveal(0.1);
 
   return (
-    <section id="product-categories" className="relative isolate px-5 pb-16 pt-6 lg:px-0">
+    <section id="product-categories" className="relative isolate px-5 pb-16 pt-6 max-md:px-4 max-md:pb-8 max-md:pt-2 lg:px-0">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <span className="ab-orb absolute left-[-5%] top-[12%] h-60 w-60 rounded-full bg-cyan-500/10 blur-3xl" />
         <span className="ab-orb absolute bottom-[8%] right-[-4%] h-64 w-64 rounded-full bg-purple-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
@@ -2086,7 +2122,7 @@ const ProductCategories = () => {
       </div>
 
       <div className="hp-eco-wrap mx-auto max-w-[1600px]">
-        <div ref={headRef} className={`bu-reveal mb-10 text-center ${headShown ? "bu-in" : ""}`}>
+        <div ref={headRef} className={`bu-reveal mb-10 max-md:mb-5 text-center ${headShown ? "bu-in" : ""}`}>
           <div className="mb-3 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/70 sm:w-20" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">What We Offer</span>
@@ -2097,7 +2133,7 @@ const ProductCategories = () => {
           </h3>
         </div>
 
-        <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div ref={gridRef} className="grid gap-4 max-md:!grid-cols-1 max-md:gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
           {categories.map((c, i) => (
             <CategoryCard key={c.key} item={c} index={i} shown={gridShown} />
           ))}
@@ -2190,7 +2226,7 @@ const WebAppCard = ({ w, i, shown }) => (
       </div>
 
       {/* CONTENT (pushed forward in 3D) */}
-      <div className="relative flex min-h-[200px] flex-col p-5" style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}>
+      <div className="relative flex min-h-[200px] flex-col p-5 max-sm:min-h-[180px] max-sm:p-4" style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}>
         {/* rotating 3D glass badge */}
         <div className="relative h-14 w-14 transition-transform duration-500 group-hover:scale-110" style={{ perspective: "700px", transform: "translateZ(30px)" }}>
           <div className="bu-badge-rot relative h-14 w-14" style={{ transformStyle: "preserve-3d", animationDelay: `${i * 0.4}s` }}>
@@ -2246,7 +2282,7 @@ const WebApplications = () => {
   const jumpRef = useRef(0);
   const hoverRef = useRef(false);
   const speedRef = useRef(1); // 1 = running, 0 = stopped (eases between them)
-  const touchX = useRef(null);
+  const tapStopRef = useRef(false); // mobile: tap to stop or start
 
   // cards per screen: 4 desktop, 2 tablet, 1 mobile
   useEffect(() => {
@@ -2283,9 +2319,9 @@ const WebApplications = () => {
         const loop = step * webApps.length; // width of one full set of cards
         let o = offsetRef.current;
         // ease to a stop while hovering, ease back to full speed when the cursor leaves
-        const target = hoverRef.current ? 0 : 1;
+        const target = hoverRef.current || tapStopRef.current ? 0 : 1;
         speedRef.current += (target - speedRef.current) * Math.min(1, dt * 4);
-        if (!reduce) o += SLIDE_SPEED * dt * speedRef.current;
+        if (!reduce && pv > 1) o += SLIDE_SPEED * dt * speedRef.current;
 
         // smooth nudge when an arrow is clicked
         const d = jumpRef.current * Math.min(1, dt * 5);
@@ -2303,6 +2339,19 @@ const WebApplications = () => {
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pv]);
+
+  // mobile: move one full card every 3 seconds
+useEffect(() => {
+  if (pv !== 1) return undefined;
+  offsetRef.current = 0;
+  jumpRef.current = 0;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+  const id = setInterval(() => {
+  if (!tapStopRef.current) jumpRef.current += getStep();
+}, 4000);
+  return () => clearInterval(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [pv]);
 
   const next = () => { jumpRef.current += getStep(); };
   const prev = () => { jumpRef.current -= getStep(); };
@@ -2322,7 +2371,7 @@ const WebApplications = () => {
   const loopCards = [...webApps, ...webApps];
 
   return (
-    <section id="web-applications" className="relative isolate px-3 pb-16 pt-6 lg:px-4">
+    <section id="web-applications" className="relative isolate px-3 pb-16 pt-6 max-md:pb-8 max-md:pt-2 lg:px-4">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <span className="ab-orb absolute right-[-5%] top-[10%] h-60 w-60 rounded-full bg-purple-500/10 blur-3xl" />
         <span className="ab-orb absolute bottom-[6%] left-[-4%] h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" style={{ animationDelay: "3s" }} />
@@ -2357,7 +2406,7 @@ const WebApplications = () => {
           </h3>
         </div>
 
-        {/* ---------- non-stop sliding row ---------- */}
+               {/* ---------- non-stop sliding row ---------- */}
         <div
           ref={gridRef}
           className="relative"
@@ -2372,9 +2421,20 @@ const WebApplications = () => {
           </button>
 
           <div
-            className="-my-8 overflow-hidden px-12 py-8 sm:px-14"
+            className="-my-8 overflow-hidden px-12 py-8 max-sm:!mx-10 max-sm:!px-0 sm:px-14"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
+            onClick={() => {
+              if (window.innerWidth >= 768) return; // mobile only
+              tapStopRef.current = !tapStopRef.current;
+
+              if (tapStopRef.current) {
+                const step = getStep();
+                offsetRef.current = Math.round((offsetRef.current + jumpRef.current) / step) * step;
+                jumpRef.current = 0;
+                speedRef.current = 0;
+              }
+            }}
           >
             <div
               ref={trackRef}
@@ -2458,8 +2518,10 @@ const MobileAppFeatures = () => {
   const travel = useRef(0);
   const total = mobileFeatures.length;
 
-  const sides = vw >= 1000 ? 2 : vw >= 700 ? 1 : 0;
-  const unit = Math.min(1.15, (vw - 100) / M_SPAN[sides]);
+  const sides = vw >= 1000 ? 2 : 1; // mobile also shows side cards
+const unit = vw < 700
+  ? 0.7                                            // mobile card size
+  : Math.min(1.15, (vw - 100) / M_SPAN[sides]);
   const go = (s) => setActive((a) => (a + s + total) % total);
 
   useEffect(() => {
@@ -2494,21 +2556,21 @@ const MobileAppFeatures = () => {
   };
 
   const arrowCls =
-    "absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/60 bg-[#0a1a38]/90 text-2xl text-white shadow-[0_0_18px_rgba(34,211,238,0.35)] transition hover:scale-110 active:scale-90";
+    "absolute top-1/2 z-30 flex h-11 w-11 max-md:h-8 max-md:w-8 max-md:!text-lg -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/60 bg-[#0a1a38]/90 text-2xl text-white shadow-[0_0_18px_rgba(34,211,238,0.35)] transition hover:scale-110 active:scale-90";
 
   return (
-    <section id="mobile-app-features" className="relative isolate px-3 pb-16 pt-6">
+    <section id="mobile-app-features" className="relative isolate px-3 pb-16 pt-6 max-md:pb-8 max-md:pt-2">
       <div ref={ref} className={`bu-reveal text-center ${shown ? "bu-in" : ""}`}>
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">Mobile Solutions</span>
-        <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+        <h3 className="mt-3 max-md:mt-1.5 text-2xl max-md:text-xl font-extrabold text-white sm:text-3xl lg:text-4xl">
           Explore Mobile App <span className="ab-grad">Features</span>
         </h3>
 
-        <div className="relative mt-6">
+        <div className="relative mt-6 max-md:mt-2">
           <button type="button" onClick={() => go(-1)} aria-label="Previous feature" className={`${arrowCls} left-0`}>‹</button>
 
           <div
-            className="relative h-[400px] overflow-hidden"
+            className="relative h-[400px] max-md:h-[250px] overflow-hidden"
             style={{ touchAction: "pan-y" }}
             onPointerEnter={() => setPaused(true)}
             onPointerDown={(e) => { setPaused(true); lastX.current = e.clientX; }}
@@ -2622,171 +2684,135 @@ const HomePage = () => {
     // no background here: the common background comes from App.jsx
     <div className="hp-root text-white">
       {/* ===================== HERO BANNER ===================== */}
-      <section
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        className="relative overflow-hidden"
-      >
-        <div className="grid items-center lg:min-h-[500px] lg:grid-cols-[44%_56%] 2xl:min-h-[620px]">
-          {/* ---------- LEFT: TEXT ---------- */}
-          <div className="hp-textcol relative z-10 px-5 py-8 lg:py-6 lg:pr-0">
-            <div className="max-w-2xl">
-              {/* small badge */}
-              <div
-                className="hp-rise relative mb-6 inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200 backdrop-blur sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
-                style={{ animationDelay: "0s" }}
-              >
-                {/* shimmer across the badge */}
-                <span className="hp-badge-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" />
-                </span>
-                <span className="relative">Technology · Connections · Property</span>
-              </div>
-
-              <h2
-                className="hp-rise text-[28px] font-semibold leading-[1.12] tracking-tight sm:text-[42px] md:text-5xl lg:text-[40px] xl:text-[52px] 2xl:text-[56px]"
-                style={{ animationDelay: "0.1s" }}
-              >
-                <span className="block">
-                  Building <span className="font-bold">Digital</span>
-                </span>
-                <span className="block font-bold">Experiences.</span>
-                <span className="hp-grad hp-grad-1 block">Creating Real-World</span>
-                <span className="hp-grad hp-grad-2 block">Opportunities.</span>
-              </h2>
-
-              <p
-                className="hp-rise relative mt-7 max-w-xl border-l-2 border-cyan-400/50 pl-4 text-[15px] leading-relaxed text-slate-300 sm:text-base"
-                style={{ animationDelay: "0.3s" }}
-              >
-                {/* light travelling down the quote line */}
-                <span className="hp-bar pointer-events-none absolute -left-[2px] top-0 h-6 w-[2px] rounded-full bg-gradient-to-b from-transparent via-cyan-200 to-transparent shadow-[0_0_10px_2px_rgba(103,232,249,0.7)]" />
-                Eliteinova brings technology, meaningful connections and
-                property opportunities together through innovative digital
-                platforms.
-              </p>
-
-              <div
-                className="hp-rise hp-btnrow mt-5 flex flex-wrap items-center gap-4"
-                style={{ animationDelay: "0.5s" }}
-              >
-                {/* Primary button: rotating gradient border + arrow circle */}
-                <a
-                  href="#ecosystem"
-                  className="hp-cta group relative inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(54,132,255,0.45)] active:translate-y-0 active:scale-95"
-                >
-                  {/* rotating gradient border */}
-                  <span className="hp-cta-spin absolute -inset-[150%]" />
-
-                  {/* inner dark glass pill */}
-                  <span className="relative flex min-w-[240px] items-center justify-between gap-6 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-7 pr-1 text-sm sm:min-w-[290px] sm:gap-8 sm:pl-9 font-bold text-white transition-colors duration-300 group-hover:bg-[#0d2147]">
-                    {/* periodic shine across the button */}
-                    {/* <span className="hp-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" /> */}
-                    <span className="relative transition-colors duration-300 group-hover:text-cyan-200">
-                      Explore Our Ecosystem
-                    </span>
-                    <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#00b9ed] via-[#3684ff] to-[#9145f5] shadow-[0_0_16px_rgba(54,132,255,0.6)] transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110">
-                      {/* pulse ring around the arrow */}
-                      <span className="hp-pulse absolute inset-0 rounded-full border border-cyan-300/70" />
-                      <svg className="relative h-4 w-4" viewBox="0 0 20 20" fill="none">
-                        <path
-                          d="M4 10H16M10 4L16 10L10 16"
-                          stroke="white"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* ---------- RIGHT: CITY IMAGE with 3D tilt ---------- */}
-          <div className="hp-scene relative lg:-ml-6 lg:-mt-10 lg:-mb-6">
-            <div ref={tiltRef} className="hp-tilt relative">
-              {/* rotating 3D orbit rings */}
-              <div className="hp-orbit-wrap pointer-events-none absolute inset-0 hidden sm:block">
-                <div className="hp-orbit hp-orbit-1" />
-                <div className="hp-orbit hp-orbit-2" />
-              </div>
-
-              {/* the picture (melts into the background) */}
-              <div className="hp-blend relative overflow-hidden">
-                <img
-                  src={HERO_IMAGE}
-                  alt="Eliteinova city skyline at dusk"
-                  className="hp-breathe block h-auto w-full"
-                  draggable="false"
-                />
-
-                {/* slow light sweep across the glass towers */}
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  <div className="hp-sweep absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-                </div>
-
-                {/* pulse rings on the ground around the main building */}
-                <div className="pointer-events-none absolute left-[50%] top-[70%] h-[8%] w-[44%] -translate-x-1/2">
-                  <span className="hp-ground absolute inset-0 rounded-[50%] border border-cyan-300/60" />
-                  <span
-                    className="hp-ground absolute inset-0 rounded-[50%] border border-purple-300/50"
-                    style={{ animationDelay: "1.6s" }}
-                  />
-                </div>
-
-                {/* water ripples */}
-                {ripples.map((r, i) => (
-                  <span
-                    key={i}
-                    className="hp-ripple pointer-events-none absolute h-px rounded-full bg-gradient-to-r from-transparent via-amber-200/80 to-transparent"
-                    style={{ left: r.l, top: r.t, width: r.w, animationDelay: r.d }}
-                  />
-                ))}
-
-                {/* twinkling lights */}
-                {twinkles.map((s, i) => (
-                  <span
-                    key={i}
-                    className="hp-twinkle absolute h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_3px_rgba(155,231,255,0.8)]"
-                    style={{ left: s.l, top: s.t, animationDelay: s.d }}
-                  />
-                ))}
-
-                {/* warm window flicker */}
-                {windows.map((w, i) => (
-                  <span
-                    key={i}
-                    className="hp-window absolute h-1 w-1 rounded-full bg-amber-200 shadow-[0_0_8px_2px_rgba(253,224,71,0.7)]"
-                    style={{ left: w.l, top: w.t, animationDelay: w.d }}
-                  />
-                ))}
-              </div>
-
-              {/* floating glass chips, pushed forward in 3D */}
-              {chips.map((c, i) => (
-                <div
-                  key={i}
-                  className={`hp-chip pointer-events-none absolute hidden items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md md:flex ${c.pos}`}
-                  style={{ "--z": `${c.z}px`, animationDelay: c.d }}
-                >
-                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-cyan-300 to-purple-400 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
-                  {c.label}
-                </div>
-              ))}
-            </div>
-          </div>
+<section onMouseMove={handleMove} onMouseLeave={handleLeave} className="relative overflow-hidden">
+  <div className="grid items-center max-md:grid-cols-[55%_45%] lg:min-h-[500px] lg:grid-cols-[44%_56%] 2xl:min-h-[620px]">
+    {/* ---------- LEFT: TEXT ---------- */}
+    <div className="hp-textcol relative z-10 px-5 py-8 max-md:min-w-0 max-md:self-start max-md:pt-1.5 max-md:pb-3 max-md:pl-3 max-md:pr-0 lg:py-6 lg:pr-0">
+      <div className="max-w-2xl">
+        {/* badge */}
+        <div
+          className="hp-rise relative mb-6 inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200 backdrop-blur max-md:mb-1.5 max-md:gap-1 max-md:px-1.5 max-md:py-0.5 max-md:text-[6.5px] max-md:tracking-[0.04em] max-md:whitespace-nowrap sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
+          style={{ animationDelay: "0s" }}
+        >
+          <span className="hp-badge-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" />
+          </span>
+          <span className="relative">Technology · Connections · Property</span>
         </div>
-      </section>
+
+        <h2
+          className="hp-rise text-[28px] font-semibold leading-[1.12] tracking-tight max-md:!text-[length:clamp(14px,4.2vw,28px)] max-md:!leading-[1.18] sm:text-[42px] md:text-5xl lg:text-[40px] xl:text-[52px] 2xl:text-[56px]"
+          style={{ animationDelay: "0.1s" }}
+        >
+          <span className="block">Building <span className="font-bold">Digital</span></span>
+          <span className="block font-bold">Experiences.</span>
+          <span className="hp-grad hp-grad-1 block">Creating Real-World</span>
+          <span className="hp-grad hp-grad-2 block">Opportunities.</span>
+        </h2>
+
+        <p
+          className="hp-rise relative mt-7 max-w-xl border-l-2 border-cyan-400/50 pl-4 text-[15px] leading-relaxed text-slate-300 max-md:!mt-1.5 max-md:!pl-2 max-md:!text-[length:clamp(8.5px,2.35vw,13px)] max-md:!leading-[1.45] sm:text-base"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <span className="hp-bar pointer-events-none absolute -left-[2px] top-0 h-6 w-[2px] rounded-full bg-gradient-to-b from-transparent via-cyan-200 to-transparent shadow-[0_0_10px_2px_rgba(103,232,249,0.7)]" />
+          Eliteinova brings technology, meaningful connections and property
+          opportunities together through innovative digital platforms.
+        </p>
+
+        <div className="hp-rise hp-btnrow mt-5 flex flex-wrap items-center gap-4 max-md:mt-2.5" style={{ animationDelay: "0.5s" }}>
+          <a
+            href="#ecosystem"
+            className="hp-cta group relative inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(54,132,255,0.45)] active:translate-y-0 active:scale-95"
+          >
+            <span className="hp-cta-spin absolute -inset-[150%]" />
+            <span className="relative flex min-w-[240px] items-center justify-between gap-6 overflow-hidden rounded-full bg-[#0a1a38] py-1 pl-7 pr-1 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#0d2147] max-md:!min-w-0 max-md:!gap-1.5 max-md:!py-0.5 max-md:!pl-2.5 max-md:!pr-0.5 max-md:whitespace-nowrap max-md:text-[length:clamp(8.5px,2.4vw,12px)] sm:min-w-[290px] sm:gap-8 sm:pl-9">
+              <span className="relative transition-colors duration-300 group-hover:text-cyan-200">
+                Explore Our Ecosystem
+              </span>
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#00b9ed] via-[#3684ff] to-[#9145f5] shadow-[0_0_16px_rgba(54,132,255,0.6)] transition-transform duration-500 group-hover:-rotate-45 group-hover:scale-110 max-md:h-6 max-md:w-6">
+                <span className="hp-pulse absolute inset-0 rounded-full border border-cyan-300/70" />
+                <svg className="relative h-4 w-4 max-md:h-3 max-md:w-3" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10H16M10 4L16 10L10 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {/* ---------- RIGHT: CITY IMAGE ---------- */}
+    <div className="hp-scene relative max-md:-ml-[14%] max-md:min-w-0 lg:-mb-6 lg:-ml-6 lg:-mt-10">
+      <div ref={tiltRef} className="hp-tilt relative">
+        <div className="hp-orbit-wrap pointer-events-none absolute inset-0 block">
+          <div className="hp-orbit hp-orbit-1" />
+          <div className="hp-orbit hp-orbit-2" />
+        </div>
+
+        <div className="hp-blend relative overflow-hidden max-md:![mask-composite:intersect] max-md:![-webkit-mask-composite:source-in] max-md:![mask-image:linear-gradient(to_right,transparent_0,#000_38%),linear-gradient(to_bottom,transparent_0,#000_16%,#000_84%,transparent_100%)] max-md:![-webkit-mask-image:linear-gradient(to_right,transparent_0,#000_38%),linear-gradient(to_bottom,transparent_0,#000_16%,#000_84%,transparent_100%)]">
+          <img
+            src={HERO_IMAGE}
+            alt="Eliteinova city skyline at dusk"
+            className="hp-breathe block h-auto w-full max-md:h-[clamp(190px,46vw,320px)] max-md:object-cover max-md:object-[55%_center]"
+            draggable="false"
+          />
+
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="hp-sweep absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          </div>
+
+          <div className="pointer-events-none absolute left-[50%] top-[70%] h-[8%] w-[44%] -translate-x-1/2 max-md:hidden">
+            <span className="hp-ground absolute inset-0 rounded-[50%] border border-cyan-300/60" />
+            <span className="hp-ground absolute inset-0 rounded-[50%] border border-purple-300/50" style={{ animationDelay: "1.6s" }} />
+          </div>
+
+          {ripples.map((r, i) => (
+            <span
+              key={i}
+              className="hp-ripple pointer-events-none absolute h-px rounded-full bg-gradient-to-r from-transparent via-amber-200/80 to-transparent max-md:hidden"
+              style={{ left: r.l, top: r.t, width: r.w, animationDelay: r.d }}
+            />
+          ))}
+
+          {twinkles.map((s, i) => (
+            <span
+              key={i}
+              className="hp-twinkle absolute h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_3px_rgba(155,231,255,0.8)] max-md:hidden"
+              style={{ left: s.l, top: s.t, animationDelay: s.d }}
+            />
+          ))}
+
+          {windows.map((w, i) => (
+            <span
+              key={i}
+              className="hp-window absolute h-1 w-1 rounded-full bg-amber-200 shadow-[0_0_8px_2px_rgba(253,224,71,0.7)] max-md:hidden"
+              style={{ left: w.l, top: w.t, animationDelay: w.d }}
+            />
+          ))}
+        </div>
+
+        {chips.map((c, i) => (
+          <div
+            key={i}
+            className={`hp-chip pointer-events-none absolute flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md max-md:!hidden ${c.pos}`}
+            style={{ "--z": `${c.z}px`, animationDelay: c.d }}
+          >
+            <span className="h-2 w-2 rounded-full bg-gradient-to-r from-cyan-300 to-purple-400 shadow-[0_0_8px_rgba(103,232,249,0.9)] max-md:h-1.5 max-md:w-1.5" />
+            {c.label}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* ===================== BRAND ECOSYSTEM ===================== */}
-      <section id="ecosystem" className="relative py-14 lg:py-16">
+      <section id="ecosystem" className="relative py-14 max-md:py-6 lg:py-16">
         <div className="hp-eco-wrap mx-auto max-w-[1600px] px-5 lg:px-10">
           {/* heading */}
-          <div className="mb-10 text-center">
+          <div className="mb-10 text-center max-md:mb-5">
             <div className="mb-3 flex items-center justify-center gap-4">
               <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-300/60 sm:w-20" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
@@ -2794,7 +2820,7 @@ const HomePage = () => {
               </span>
               <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/60 sm:w-20" />
             </div>
-            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            <h3 className="text-3xl font-bold leading-tight tracking-tight max-md:text-2xl sm:text-4xl">
               Three Powerful Brands. One{" "}
               <span className="hp-grad hp-grad-1">Eliteinova.</span>
             </h3>
@@ -2818,7 +2844,7 @@ const HomePage = () => {
 <MobileAppFeatures />
 
            {/* ===================== ABOUT ELITEINOVA ===================== */}
-      <section className="relative overflow-hidden pb-16 pt-6 lg:pb-24">
+      <section className="relative overflow-hidden pb-16 pt-6 max-md:pb-4 max-md:pt-0 lg:pb-24">
         {/* background extras */}
         <div className="pointer-events-none absolute inset-0">
           <span className="ab-orb absolute left-[-6%] top-[6%] h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
@@ -2830,57 +2856,51 @@ const HomePage = () => {
         </div>
 
         <div className="hp-eco-wrap relative mx-auto max-w-[1600px] px-5 lg:px-10">
-          {/* ---- ABOUT ---- */}
+                    {/* ---- ABOUT ---- */}
           <div
             ref={aboutRef}
-            className={`grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] ${aboutShown ? "ab-on" : ""}`}
+            className={`grid items-center gap-12 max-md:gap-0 lg:grid-cols-[1.05fr_1fr] ${aboutShown ? "ab-on" : ""}`}
           >
-           {/* picture */}
-<div className="ab-slide-l relative" style={{ perspective: "1300px" }}>
-  <Tilt maxX={6} maxY={8} className="relative">
-    {/* image: rounded, right edge melts into the background */}
-    <div className="ab-pic-fade relative overflow-hidden rounded-[28px]">
-      <img
-        src={ABOUT_IMG}
-        alt="Eliteinova office building"
-        draggable="false"
-        className="ab-parallax block h-auto w-full object-cover"
-      />
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        
-      </div>
-      <div className="ab-glare pointer-events-none absolute inset-0" />
-    </div>
-
-    
-  </Tilt>
-</div>
+            {/* picture */}
+            <div className="ab-slide-l relative max-md:mt-2" style={{ perspective: "1300px" }}>
+              <Tilt maxX={6} maxY={8} className="relative">
+                <div className="ab-pic-fade relative overflow-hidden rounded-[28px] max-md:rounded-2xl max-md:![mask-image:none] max-md:![-webkit-mask-image:none]">
+                  <img
+                    src={ABOUT_IMG}
+                    alt="Eliteinova office building"
+                    draggable="false"
+                    className="ab-parallax block h-auto w-full object-cover"
+                  />
+                  <div className="ab-glare pointer-events-none absolute inset-0" />
+                </div>
+              </Tilt>
+            </div>
 
             {/* text */}
-            <div className="lg:pl-6">
-              <div className="mb-4 flex items-center gap-3">
+            <div className="max-md:contents lg:pl-6">
+              <div className="mb-4 flex items-center gap-3 max-md:-order-2 max-md:mb-1">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
                   About Eliteinova
                 </span>
                 <span className="ab-line h-px w-12 bg-gradient-to-r from-cyan-300/70 to-transparent" />
               </div>
 
-              <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-[44px]">
+              <h3 className="text-3xl font-bold leading-tight tracking-tight max-md:-order-1 max-md:text-2xl sm:text-4xl xl:text-[44px]">
                 <span className="ab-word block" style={{ transitionDelay: "0.15s" }}>One Vision.</span>
                 <span className="ab-word block" style={{ transitionDelay: "0.3s" }}>
                   Multiple <span className="ab-grad">Possibilities.</span>
                 </span>
               </h3>
 
-              <p className="ab-word mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300" style={{ transitionDelay: "0.45s" }}>
+              <p className="ab-word mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300 max-md:mt-2 max-md:text-[13px] max-md:leading-[1.45]" style={{ transitionDelay: "0.45s" }}>
                 At Eliteinova Tech Pvt Ltd, we turn innovative ideas into powerful software solutions that help businesses thrive in the digital age. We have been driven by a single goal: to empower organizations with technology that solves real-world problems, streamlines operations, and creates lasting value.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3" style={{ perspective: "800px" }}>
+              <div className="mt-6 flex flex-wrap gap-3 max-md:mt-2 max-md:flex-nowrap max-md:gap-1.5" style={{ perspective: "800px" }}>
                 {pills.map((p, i) => (
                   <div
                     key={p.t}
-                    className="ab-pill flex items-center gap-2 rounded-xl border bg-white/5 px-3.5 py-2 text-[12px] font-semibold text-white backdrop-blur"
+                    className="ab-pill flex items-center gap-2 rounded-xl border bg-white/5 px-3.5 py-2 text-[12px] font-semibold text-white backdrop-blur max-md:gap-1.5 max-md:px-2 max-md:py-1.5 max-md:text-[11px]"
                     style={{ borderColor: `${p.c}55`, "--acc": p.c, transitionDelay: `${0.55 + i * 0.12}s` }}
                   >
                     <span className="h-4 w-4" style={{ color: p.c, filter: `drop-shadow(0 0 5px ${p.c})` }}>
@@ -2891,11 +2911,11 @@ const HomePage = () => {
                 ))}
               </div>
 
-               <a
+              <a
                 href="https://www.eliteinovatechpvtltd.in/html/about.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ab-word group relative mt-8 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_26px_rgba(245,185,66,0.4)] active:scale-95"
+                className="ab-word group relative mt-8 inline-flex overflow-hidden rounded-full p-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_26px_rgba(245,185,66,0.4)] active:scale-95 max-md:mt-2.5 max-md:justify-self-start"
                 style={{ transitionDelay: "0.9s" }}
               >
                 <span className="ab-gold-spin absolute -inset-[150%]" />
@@ -2913,14 +2933,14 @@ const HomePage = () => {
           </div>
 
           {/* ---- WHY ELITEINOVA ---- */}
-          <div className="mt-20" ref={whyRef}>
-            <div className={`ab-word mb-9 flex items-center justify-center gap-4 ${whyShown ? "ab-on" : ""}`}>
+          <div className="mt-20 max-md:mt-7" ref={whyRef}>
+            <div className={`ab-word mb-9 max-md:mb-4 flex items-center justify-center gap-4 ${whyShown ? "ab-on" : ""}`}>
               <span className="ab-line h-px w-16 bg-gradient-to-r from-transparent to-blue-400/70 sm:w-28" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-200">Why Eliteinova</span>
               <span className="ab-line h-px w-16 bg-gradient-to-l from-transparent to-amber-400/70 sm:w-28" />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-5 max-md:gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {whyCards.map((c, i) => (
                 <WhyCard key={c.title} c={c} i={i} shown={whyShown} />
               ))}
@@ -2928,30 +2948,30 @@ const HomePage = () => {
           </div>
 
           {/* ---- STATS BAR ---- */}
-          <div ref={statRef} className="mt-10" style={{ perspective: "1200px" }}>
+          <div ref={statRef} className="mt-10 max-md:mt-4" style={{ perspective: "1200px" }}>
             <Tilt maxX={4} maxY={5}>
               <div
-                className={`ab-flip relative overflow-hidden rounded-2xl border border-cyan-300/25 bg-gradient-to-r from-[#0a2250]/75 via-[#0c2a5e]/65 to-[#0a2250]/75 px-4 py-3 shadow-[0_0_40px_rgba(54,132,255,0.18)] backdrop-blur ${statShown ? "ab-flip-in" : ""}`}
+                className={`ab-flip relative overflow-hidden rounded-2xl border border-cyan-300/25 bg-gradient-to-r from-[#0a2250]/75 via-[#0c2a5e]/65 to-[#0a2250]/75 px-4 py-3 shadow-[0_0_40px_rgba(54,132,255,0.18)] backdrop-blur max-md:py-2 ${statShown ? "ab-flip-in" : ""}`}
               >
                 
                 <span className="ab-bar pointer-events-none absolute inset-x-0 top-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
 
-                <div className="relative grid grid-cols-2 gap-y-4 lg:grid-cols-4">
+                <div className="relative grid grid-cols-2 gap-y-4 max-md:gap-y-2 lg:grid-cols-4">
                   {stats.map((s, i) => (
                     <div
                       key={s.small}
                       className={`ab-layer flex flex-col items-center text-center ${i !== 0 ? "lg:border-l lg:border-white/15" : ""}`}
                     >
-                      <div className="relative mb-1 flex h-9 w-9 items-center justify-center">
+                      <div className="relative mb-1 flex h-9 w-9 max-md:h-8 max-md:w-8 items-center justify-center">
                         <span className="ab-pulse absolute inset-0 rounded-full border" style={{ borderColor: s.color }} />
                         <div className="ab-bob h-5 w-5" style={{ color: s.color, filter: `drop-shadow(0 0 6px ${s.color})` }}>
                           {s.icon}
                         </div>
                       </div>
-                      <div className="text-xl font-bold text-white sm:text-[24px]" style={{ textShadow: `0 0 18px ${s.color}66` }}>
+                      <div className="text-xl max-md:text-lg font-bold text-white sm:text-[24px]" style={{ textShadow: `0 0 18px ${s.color}66` }}>
                         {s.text ? s.text : <CountUp to={s.num} suffix={s.suffix} run={statShown} />}
                       </div>
-                      <div className="mt-0.5 text-[12px] font-medium text-slate-300">{s.small}</div>
+                      <div className="mt-0.5 text-[12px] max-md:text-[11px] font-medium text-slate-300">{s.small}</div>
                     </div>
                   ))}
                 </div>
@@ -2963,10 +2983,10 @@ const HomePage = () => {
 
       
       {/* ===================== TECHNOLOGIES WE WORK WITH ===================== */}
-      <section className="relative px-5 pb-10 lg:px-0 -mt-10">
+      <section className="relative px-5 pb-10 lg:px-0 -mt-10 max-md:!mt-0">
         <div className="hp-eco-wrap mx-auto max-w-[1600px]" style={{ perspective: "1200px" }}>
           <Tilt maxX={2} maxY={3} style={{ "--acc": "#22d3ee" }} className="group">
-            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-8 sm:px-10 lg:py-10">
+            <div className="cta-glass relative overflow-hidden rounded-3xl border border-white/20 px-5 py-8 max-md:px-3 max-md:py-4 sm:px-10 lg:py-10">
               {/* glow effects */}
               <span className="ab-orb pointer-events-none absolute -left-10 top-4 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
               <span
@@ -2980,31 +3000,31 @@ const HomePage = () => {
 
               <div className="ab-layer relative">
                 {/* heading */}
-                <div className="mb-8 text-center">
+                <div className="mb-8 max-md:mb-3 text-center">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200 backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
                     Our Stack
                   </div>
-                  <h3 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+                  <h3 className="text-2xl max-md:text-lg font-bold leading-tight sm:text-3xl lg:text-4xl">
                     Technologies we <span className="ab-grad">work with</span>
                   </h3>
                 </div>
 
                 {/* logos */}
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-11">
+                <div className="grid grid-cols-3 gap-3 max-md:!grid-cols-4 max-md:gap-1.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-11">
                   {techLogos.map((t) => (
                     <div
                       key={t.name}
-                        className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2 py-3 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/10 hover:shadow-[0_10px_24px_rgba(34,211,238,0.2)]"
+                        className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2 py-3 max-md:gap-1 max-md:px-1 max-md:py-2 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/10 hover:shadow-[0_10px_24px_rgba(34,211,238,0.2)]"
                     >
                       <img
                         src={t.src}
                         alt={t.name}
                         loading="lazy"
                         draggable="false"
-                        className={`h-10 w-10 object-contain ${t.invert ? "invert" : ""}`}
+                        className={`h-10 w-10 max-md:h-7 max-md:w-7 object-contain ${t.invert ? "invert" : ""}`}
                       />
-                      <span className="text-center text-[11px] font-medium text-slate-200">{t.name}</span>
+                      <span className="text-center text-[11px] max-md:text-[9px] font-medium text-slate-200">{t.name}</span>
                     </div>
                   ))}
                 </div>
@@ -3021,12 +3041,12 @@ const HomePage = () => {
 
         <ContactSection />
 
-            {/* ===================== FOOTER ===================== */}
-      <footer className="relative border-t border-white/10 bg-slate-900/40 px-5 pb-6 pt-12 backdrop-blur lg:px-0">
+              {/* ===================== FOOTER ===================== */}
+      <footer className="relative border-t border-white/10 bg-slate-900/40 px-5 pb-6 pt-12 backdrop-blur max-md:pb-4 max-md:pt-6 lg:px-0">
         <div className="hp-eco-wrap mx-auto max-w-[1600px]">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr_1.4fr]">
+          <div className="grid gap-10 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr_1.4fr]">
             {/* brand */}
-            <div>
+            <div className="max-md:col-span-2">
               <NavLink to="/" onClick={scrollTop} className="flex items-center gap-3">
                 <img
                   src={TECH_LOGO}
@@ -3040,13 +3060,13 @@ const HomePage = () => {
                 </div>
               </NavLink>
               <p className="mt-3 text-xs font-semibold text-cyan-200">Innovating Today, Enriching Tomorrow.</p>
-              <p className="mt-2 max-w-xs text-xs leading-relaxed text-slate-400">
+              <p className="mt-2 max-w-xs text-xs leading-relaxed text-slate-400 max-md:max-w-none">
                 We build websites and digital platforms across technology, matrimony and real estate, so people and businesses can connect and grow.
               </p>
               <button
                 type="button"
                 onClick={openConnectModal}
-                className="group mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(54,132,255,0.4)] transition hover:-translate-y-0.5 active:scale-95"
+                className="group mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(54,132,255,0.4)] transition hover:-translate-y-0.5 active:scale-95 max-md:mt-3"
               >
                 Connect With Us
                 <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none">
@@ -3056,9 +3076,9 @@ const HomePage = () => {
             </div>
 
             {/* quick links (same as header) */}
-            <div>
+            <div className="max-md:min-w-0">
               <FooterHeading>Quick Links</FooterHeading>
-              <ul className="space-y-2.5 text-xs text-slate-300">
+              <ul className="space-y-2.5 text-xs text-slate-300 max-md:space-y-2">
                 {footerLinks.map((l) => (
                   <li key={l.name}>
                     {l.href ? (
@@ -3081,9 +3101,9 @@ const HomePage = () => {
             </div>
 
             {/* our brands */}
-            <div>
+            <div className="max-md:order-1 max-md:col-span-2">
               <FooterHeading>Our Brands</FooterHeading>
-              <ul className="space-y-3 text-xs font-semibold text-slate-200">
+              <ul className="space-y-3 text-xs font-semibold text-slate-200 max-md:space-y-2">
                 {footerBrands.map((b) => (
                   <li key={b.name}>
                     <a href={b.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition hover:text-cyan-300">
@@ -3102,9 +3122,9 @@ const HomePage = () => {
             </div>
 
             {/* what we do */}
-            <div>
+            <div className="max-md:min-w-0">
               <FooterHeading>What We Do</FooterHeading>
-              <ul className="space-y-2.5 text-xs text-slate-300">
+              <ul className="space-y-2.5 text-xs text-slate-300 max-md:space-y-2">
                 {footerServices.map((s) => (
                   <li key={s.name}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-cyan-300">
@@ -3121,39 +3141,39 @@ const HomePage = () => {
             </div>
 
             {/* get in touch */}
-            <div>
+            <div className="max-md:order-2 max-md:col-span-2">
               <FooterHeading>Get in Touch</FooterHeading>
-              <ul className="space-y-3 text-xs text-slate-300">
-  <li>
-    <a href={`mailto:${footerContact.email}`} className="flex items-start gap-2.5 break-all transition hover:text-cyan-300">
-      <span className="mt-0.5"><FIcon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></FIcon></span>
-      {footerContact.email}
-    </a>
-  </li>
-  <li>
-    <a href={`tel:${footerContact.phone.replace(/\s/g, "")}`} className="flex items-start gap-2.5 transition hover:text-cyan-300">
-      <span className="mt-0.5"><FIcon><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></FIcon></span>
-      {footerContact.phone}
-    </a>
-  </li>
-  <li>
-    <a
-      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex items-start gap-2.5 leading-relaxed transition hover:text-cyan-300"
-    >
-      <span className="mt-0.5"><FIcon><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></FIcon></span>
-      {footerContact.address}
-    </a>
-  </li>
-  <li className="flex items-start gap-2.5">
-    <span className="mt-0.5"><FIcon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></FIcon></span>
-    {footerContact.hours}
-  </li>
-</ul>
+              <ul className="space-y-3 text-xs text-slate-300 max-md:space-y-2">
+                <li>
+                  <a href={`mailto:${footerContact.email}`} className="flex items-start gap-2.5 break-all transition hover:text-cyan-300">
+                    <span className="mt-0.5"><FIcon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></FIcon></span>
+                    {footerContact.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${footerContact.phone.replace(/\s/g, "")}`} className="flex items-start gap-2.5 transition hover:text-cyan-300">
+                    <span className="mt-0.5"><FIcon><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></FIcon></span>
+                    {footerContact.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerContact.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 leading-relaxed transition hover:text-cyan-300"
+                  >
+                    <span className="mt-0.5"><FIcon><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></FIcon></span>
+                    {footerContact.address}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-0.5"><FIcon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></FIcon></span>
+                  {footerContact.hours}
+                </li>
+              </ul>
 
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex gap-2 max-md:mt-3">
                 {footerSocials.map((s) => (
                   <a
                     key={s.name}
@@ -3172,12 +3192,11 @@ const HomePage = () => {
           </div>
 
           {/* bottom bar */}
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-400 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-400 max-md:mt-5 max-md:gap-2 max-md:text-center sm:flex-row">
             <span>© {new Date().getFullYear()} Eliteinova Tech Pvt Ltd. All rights reserved.</span>
             <a href={`${SITE}/html/privacy.html`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
               Privacy Policy
             </a>
-           
           </div>
         </div>
       </footer>

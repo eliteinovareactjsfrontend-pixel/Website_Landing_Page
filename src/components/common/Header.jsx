@@ -67,7 +67,7 @@ const LogoMark = () =>
     <img
       src={LOGO_SRC}
       alt="Eliteinova logo"
-      className="h-[65px] w-[65px] rounded-xl object-contain"
+      className="h-[65px] w-[65px] max-md:h-11 max-md:w-11 rounded-xl object-contain"
     />
   ) : (
     <svg
@@ -108,6 +108,265 @@ const Chevron = ({ open, className = "" }) => (
       strokeLinejoin="round"
     />
   </svg>
+);
+
+/* ===== MOBILE ICON TABS ===== */
+const tabs = [
+  { name: "Home", label: "Home", d: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" },
+  { name: "Website", label: "Website", d: "M3 4h18v12H3zM8 20h8M12 16v4" },
+  { name: "Mobile App", label: "App", d: "M7 2h10v20H7zM11 18h2" },
+  { name: "SEO", label: "SEO", d: "M3 17l6-6 4 4 8-8M15 7h6v6" },
+  { name: "About Us", label: "About", d: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01" },
+  { name: "Blog", label: "Blog", d: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" },
+  { name: "Contact Us", label: "Contact", d: "M3 5h18v14H3zM3 7l9 6 9-6" },
+];
+
+const MobileTabs = () => {
+  const [active, setActive] = useState("Home");
+
+  return (
+    <nav className="relative grid grid-cols-7 border-t border-cyan-400/20 bg-gradient-to-r from-[#102b50] via-[#183b67] to-[#102b50] md:hidden">
+      {tabs.map((t) => {
+        const item = navItems.find((n) => n.name === t.name);
+        const on = active === t.name;
+        const cls = `relative flex flex-col items-center gap-0.5 py-1 text-[9px] font-semibold transition ${
+          on ? "bg-cyan-400/15 text-cyan-300" : "text-slate-200"
+        }`;
+        const inner = (
+          <>
+            <svg className="h-[15px] w-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d={t.d} />
+            </svg>
+            {t.label}
+            {on && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5]" />}
+          </>
+        );
+
+        return item.href ? (
+          <a key={t.name} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setActive(t.name)} className={cls}>
+            {inner}
+          </a>
+        ) : (
+          <Link
+            key={t.name}
+            to={item.path}
+            onClick={() => {
+              setActive(t.name);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className={cls}
+          >
+            {inner}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+};
+
+/* ===== LEFT SIDE DRAWER ===== */
+const drawerIcons = {
+  Home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
+  Website: "M3 4h18v12H3zM8 20h8M12 16v4",
+  "Mobile App": "M7 2h10v20H7zM11 18h2",
+  SEO: "M3 17l6-6 4 4 8-8M15 7h6v6",
+  "About Us": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01",
+  Blog: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3",
+  "Contact Us": "M3 5h18v14H3zM3 7l9 6 9-6",
+  "Privacy Policy": "M12 3l8 3v6c0 4.5-3 8-8 9-5-1-8-4.5-8-9V6z",
+};
+
+const drawerBrands = [
+    { name: "Eliteinova Tech Pvt Ltd", href: "https://www.eliteinovatechpvtltd.in/", d: "M3 4h18v12H3zM8 20h8M12 16v4" },
+  { name: "Eliteinova Matrimony", href: "https://eliteinovamatrimony.in/", d: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" },
+  { name: "Eliteinova Properties Hub", href: "https://eliteinovapropertieshub.in/", d: "M4 21V5l8-2v18M12 9h8v12H4M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01" },
+];
+
+const DrawerIcon = ({ d, on }) => (
+  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${on ? "bg-gradient-to-br from-[#00b9ed] via-[#3684ff] to-[#9145f5] shadow-[0_0_12px_rgba(54,132,255,0.6)]" : "bg-white/10 border border-cyan-300/30"}`}>
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  </span>
+);
+
+const MobileDrawer = ({ open, onClose, onConnect, pathname }) => {
+  useEffect(() => {
+    if (!open) return undefined;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = "unset"; };
+  }, [open]);
+
+  const row = (on) =>
+    `flex items-center gap-3 rounded-xl px-2 py-1.5 text-[13px] font-semibold transition active:scale-[0.98] ${
+      on ? "bg-cyan-400/15 text-cyan-300" : "text-slate-100 hover:bg-cyan-400/10"
+    }`;
+
+  return createPortal(
+    <div className={`fixed inset-0 z-[90] xl:hidden ${open ? "visible" : "invisible"}`} style={{ transition: "visibility .3s" }}>
+      <div onClick={onClose} className={`absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
+
+      <aside className={`absolute inset-y-0 left-0 flex w-[82%] max-w-[300px] flex-col bg-gradient-to-b from-[#183358] to-[#142b4d] text-white shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+        {/* top */}
+        <div className="flex items-center gap-3 border-b border-cyan-400/20 bg-gradient-to-r from-[#24497a] to-[#2a548a] px-3 py-3">
+          <img src={LOGO_SRC} alt="Eliteinova logo" className="h-10 w-10 rounded-full bg-white object-contain p-0.5 ring-2 ring-cyan-300/60" />
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="text-[15px] font-bold">Eliteinova</div>
+            <div className="text-[11px] text-cyan-200">Tech Pvt Ltd</div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close menu" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-lg">✕</button>
+        </div>
+
+        {/* links */}
+        <div className="flex-1 overflow-y-auto px-3 py-3">
+          <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300">Menu</div>
+          {navItems.map((item) => {
+            const on = item.path === pathname;
+            const inner = (<><DrawerIcon d={drawerIcons[item.name]} on={on} />{item.name}</>);
+            return item.href ? (
+              <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClose} className={row(false)}>{inner}</a>
+            ) : (
+              <Link key={item.name} to={item.path} onClick={() => { onClose(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={row(on)}>{inner}</Link>
+            );
+          })}
+
+          <div className="mb-2 mt-3 border-t border-cyan-400/20 pt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300">Our Brands</div>
+          {drawerBrands.map((b) => (
+            <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" onClick={onClose} className={row(false)}>
+              <DrawerIcon d={b.d} />{b.name}
+            </a>
+          ))}
+        </div>
+
+        {/* bottom button */}
+        <div className="border-t border-cyan-400/20 p-3">
+          <button type="button" onClick={onConnect} className="w-full rounded-xl bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] py-2.5 text-[13px] font-bold shadow-[0_8px_20px_rgba(54,132,255,0.4)] active:scale-95">
+            Connect With Us →
+          </button>
+        </div>
+      </aside>
+    </div>,
+    document.body
+  );
+};
+
+/* ===== CONNECT FORM ===== */
+const CONTACT_EMAIL = "info@eliteinovatechpvtltd.in";
+
+const ConnectForm = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(null);
+
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: value }));
+    setErrors((er) => ({ ...er, [name]: "" }));
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const er = {};
+    if (!form.name.trim()) er.name = "Please enter your name";
+    if (!form.email.trim()) er.email = "Please enter your email";
+    else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) er.email = "Please enter a valid email";
+    if (!form.message.trim()) er.message = "Please enter your message";
+    setErrors(er);
+    if (Object.keys(er).length) return;
+
+    const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      "Website enquiry from " + form.name
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(form);
+  };
+
+  const input = (name) =>
+    `w-full rounded-xl border bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 ${
+      errors[name] ? "border-red-400" : "border-cyan-400/20"
+    }`;
+
+  const error = (name) =>
+    errors[name] && <p className="mt-1 text-xs text-red-300">{errors[name]}</p>;
+
+  if (sent) {
+    return (
+      <div className="space-y-3 text-sm" role="status">
+        <p className="text-center font-semibold text-emerald-300">
+          Your message is ready. Press Send in your mail app.
+        </p>
+        <div className="space-y-2 break-words rounded-xl border border-cyan-400/20 bg-[#061a36]/60 p-4 text-slate-200">
+          <p><span className="text-cyan-300">Name:</span> {sent.name}</p>
+          <p><span className="text-cyan-300">Email:</span> {sent.email}</p>
+          <p className="whitespace-pre-wrap"><span className="text-cyan-300">Message:</span> {sent.message}</p>
+        </div>
+        <button type="button" onClick={() => setSent(null)} className="w-full rounded-xl border border-cyan-400/30 py-3 font-semibold text-white">
+          Edit Message
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form noValidate onSubmit={onSubmit} className="space-y-4">
+      <div>
+        <input name="name" value={form.name} onChange={onChange} placeholder="Your Name" className={input("name")} />
+        {error("name")}
+      </div>
+      <div>
+        <input name="email" type="email" value={form.email} onChange={onChange} placeholder="Email Address" className={input("email")} />
+        {error("email")}
+      </div>
+      <div>
+        <textarea name="message" rows="3" value={form.message} onChange={onChange} placeholder="Your Message" className={`${input("message")} resize-none`} />
+        {error("message")}
+      </div>
+      <button type="submit" className="mt-2 w-full rounded-xl bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(54,132,255,0.3)] active:scale-[0.98]">
+        Send Message →
+      </button>
+    </form>
+  );
+};
+
+/* ===== TOP CONTACT BAR ===== */
+const PHONE_DISPLAY = "+91 99402 00736";
+const PHONE_TEL = "+919940200736";
+const WHATSAPP_LINK = "https://wa.me/919940200736";
+
+const TopBar = ({ hidden }) => (
+  <div
+    className={`relative z-10 overflow-hidden border-b border-cyan-400/20 bg-gradient-to-r from-[#081a38] via-[#0f2a52] to-[#081a38] transition-all duration-300 ${
+      hidden ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+    }`}
+  >
+    <div className="mx-auto flex max-w-[1600px] items-center justify-end gap-4 px-3 py-1.5 text-[12px] font-semibold text-slate-200 max-md:justify-between sm:text-[13px] lg:px-8 xl:px-10">
+      <a
+        href={`tel:${PHONE_TEL}`}
+        className="group flex items-center gap-1.5 transition hover:text-cyan-300"
+      >
+        <svg className="h-3.5 w-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+        </svg>
+        <span className="text-slate-400 max-sm:hidden">Call:</span>
+        {PHONE_DISPLAY}
+      </a>
+
+      <span className="h-3.5 w-px bg-cyan-400/30 max-md:hidden" />
+
+      <a
+        href={WHATSAPP_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-1.5 transition hover:text-emerald-300"
+      >
+        <svg className="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z" />
+        </svg>
+        <span className="text-slate-400 max-sm:hidden">WhatsApp:</span>
+        {PHONE_DISPLAY}
+      </a>
+    </div>
+  </div>
 );
 
 const Header = () => {
@@ -308,13 +567,16 @@ const Header = () => {
         </div>
       </div>
 
+            {/* ===== TOP CONTACT BAR ===== */}
+      <TopBar hidden={false} />
+
       {/* ===== MAIN BAR ===== */}
       <div
-        className={`relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 transition-all duration-300 lg:px-8 xl:px-10 ${
-          scrolled ? "min-h-[72px] py-2" : "min-h-[88px] py-3"
+        className={`relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 transition-all duration-300 lg:px-8 xl:px-10 max-md:!min-h-[60px] max-md:!gap-2.5 max-md:!px-3 max-md:!py-1.5 ${
+          scrolled ? "min-h-[64px] py-1" : "min-h-[72px] py-1"
         }`}
       >
-        <Link to="/" className="group flex shrink-0 items-center gap-3">
+        <Link to="/" className="group flex shrink-0 items-center gap-3 max-md:gap-2 max-xl:mr-auto">
           <div className="relative">
             <span className="ei-glow absolute inset-0 rounded-full bg-cyan-400/40 blur-xl" />
             <div
@@ -326,11 +588,11 @@ const Header = () => {
             </div>
           </div>
           <div className="leading-tight">
-            <h1 className="text-[19px] font-bold tracking-tight text-white sm:text-[22px]">
+            <h1 className="text-[19px] max-md:!text-[16px] font-bold tracking-tight text-white sm:text-[22px]">
               Eliteinova
             </h1>
             <span className="block h-[2px] w-0 rounded-full bg-gradient-to-r from-cyan-300 to-purple-400 transition-all duration-500 group-hover:w-full" />
-            <p className="mt-1 text-[13px] font-medium text-slate-300 transition-colors duration-300 group-hover:text-cyan-200 sm:text-[15px]">
+            <p className="mt-1 max-md:mt-0 max-md:!text-[11px] text-[13px] font-medium text-slate-300 transition-colors duration-300 group-hover:text-cyan-200 sm:text-[15px]">
               Tech Pvt Ltd
             </p>
           </div>
@@ -455,7 +717,7 @@ const Header = () => {
         </nav>
 
         {/* RIGHT: REDESIGNED 3D CONNECT BUTTON (DESKTOP) */}
-        <div className="hidden shrink-0 sm:block">
+        <div className="shrink-0">
           <button
             onClick={() => setIsModalOpen(true)}
             className="group relative flex items-center justify-center rounded-xl outline-none"
@@ -468,7 +730,7 @@ const Header = () => {
             <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
 
             {/* Main Button Face */}
-            <div className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-2.5 text-[14px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
+            <div className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-2.5 text-[14px] max-md:!gap-1 max-md:!px-3 max-md:!py-2 max-md:!text-[12px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
               {/* Animated Ring / Pulse */}
               <span className="ei-ring pointer-events-none absolute inset-0 rounded-xl" />
 
@@ -517,7 +779,7 @@ const Header = () => {
 
         <button
           onClick={() => setMobileOpen((o) => !o)}
-          className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#12305a] text-white transition hover:bg-cyan-400/20 hover:shadow-[0_0_14px_rgba(34,211,238,0.3)] active:scale-95 xl:hidden"
+          className="relative order-first flex h-11 w-11 max-md:h-10 max-md:w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#12305a] text-white transition hover:bg-cyan-400/20 hover:shadow-[0_0_14px_rgba(34,211,238,0.3)] active:scale-95 xl:hidden"
           aria-label="Toggle navigation"
           aria-expanded={mobileOpen}
         >
@@ -540,146 +802,17 @@ const Header = () => {
       </div>
 
       {/* MOBILE NAVIGATION */}
-      <div
-        className={`relative overflow-hidden border-t border-cyan-400/10 bg-[#061a36]/95 backdrop-blur-xl transition-all duration-500 xl:hidden ${
-          mobileOpen
-            ? "max-h-[900px] opacity-100"
-            : "max-h-0 border-transparent opacity-0"
-        }`}
-      >
-        <nav className="mx-auto max-w-7xl px-5 py-4">
-          <ul className="flex flex-col gap-1">
-            {navItems.map((item, i) => {
-              const active = isItemActive(item);
-              const mobileClass = `relative flex-1 overflow-hidden rounded-xl border px-4 py-3 text-sm font-medium transition ${
-                active
-                  ? "border-cyan-400/60 bg-gradient-to-r from-[#12305a] to-[#12305a]/40 text-white"
-                  : "border-transparent text-slate-200 hover:bg-cyan-400/10 hover:text-cyan-300"
-              }`;
+      <MobileDrawer
+        open={mobileOpen}
+        pathname={pathname}
+        onClose={() => setMobileOpen(false)}
+        onConnect={() => {
+          setMobileOpen(false);
+          setIsModalOpen(true);
+        }}
+      />
 
-              return (
-                <li
-                  key={item.name}
-                  style={{ transitionDelay: mobileOpen ? `${i * 45}ms` : "0ms" }}
-                  className={`transition-all duration-500 ${
-                    mobileOpen
-                      ? "translate-x-0 opacity-100"
-                      : "-translate-x-6 opacity-0"
-                  }`}
-                >
-                  <div className="flex items-center">
-                    {item.href ? (
-                      /* EXTERNAL PAGE -> opens in a separate tab/window */
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setMobileOpen(false)}
-                        className={mobileClass}
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      /* INTERNAL ROUTE */
-                      <NavLink to={item.path} end className={mobileClass}>
-                        {active && (
-                          <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-                        )}
-                        {item.name}
-                      </NavLink>
-                    )}
-
-                    {item.dropdown && (
-                      <button
-                        onClick={() => setMobileDropdown((o) => !o)}
-                        className="px-4 py-3 text-cyan-300"
-                        aria-label="Toggle maintenance submenu"
-                        aria-expanded={mobileDropdown}
-                      >
-                        <Chevron open={mobileDropdown} />
-                      </button>
-                    )}
-                  </div>
-
-                  {item.dropdown && mobileDropdown && (
-                    <div className="ei-drop ml-5 border-l border-cyan-400/30 pl-3">
-                      {item.dropdown.map((sub) => (
-                        <NavLink
-                          key={sub.name}
-                          to={sub.path}
-                          className={({ isActive }) =>
-                            `block rounded-lg px-4 py-3 text-sm transition hover:translate-x-1 hover:text-cyan-300 ${
-                              isActive ? "text-cyan-300" : "text-slate-400"
-                            }`
-                          }
-                        >
-                          {sub.name}
-                        </NavLink>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* MOBILE REDESIGNED 3D CONNECT BUTTON */}
-          <div className="mt-4 sm:hidden">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="group relative flex w-full items-center justify-center rounded-xl outline-none"
-              style={{ perspective: "800px" }}
-            >
-              {/* 3D Depth Layer 1 */}
-              <div className="absolute inset-0 rounded-xl bg-[#0a1d3a] translate-y-2 translate-z-[-10px] shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:translate-y-2.5" />
-
-              {/* 3D Depth Layer 2 */}
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00b9ed] to-[#9145f5] blur-[10px] opacity-40 transition-opacity duration-500 group-hover:opacity-70 translate-y-1 translate-z-[-5px]" />
-
-              {/* Main Button Face */}
-              <div className="relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-5 py-3 text-[14px] font-bold text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5),0_4px_10px_rgba(0,0,0,0.2)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[inset_0_2px_12px_rgba(255,255,255,0.7),0_8px_20px_rgba(54,132,255,0.5)] group-active:translate-y-0.5 group-active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.2)]">
-                <span className="ei-ring pointer-events-none absolute inset-0 rounded-xl" />
-                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-                  <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/40 blur-[3px] group-hover:[animation:ei-shine_0.9s_ease]" />
-                </span>
-
-                {/* Floating particles inside button */}
-                <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
-                  <span
-                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2s_ease-in-out_infinite]"
-                    style={{ left: "10%", bottom: "20%" }}
-                  />
-                  <span
-                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_2.5s_ease-in-out_infinite_0.5s]"
-                    style={{ left: "80%", bottom: "30%" }}
-                  />
-                  <span
-                    className="absolute h-1 w-1 rounded-full bg-white/60 animate-[modal-particle_3s_ease-in-out_infinite_1s]"
-                    style={{ left: "50%", bottom: "10%" }}
-                  />
-                </div>
-
-                <span className="relative z-10 tracking-wide drop-shadow-md">
-                  Connect With Us
-                </span>
-                <svg
-                  className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 drop-shadow-md"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                >
-                  <path
-                    d="M4 10H16M10 4L16 10L10 16"
-                    stroke="white"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-            </button>
-          </div>
-        </nav>
-      </div>
+      <MobileTabs />
 
       {/* SCROLL PROGRESS LINE */}
       <div
@@ -733,8 +866,11 @@ const Header = () => {
               </div>
 
               <button
+                type="button"
+                aria-label="Close"
                 onClick={() => setIsModalOpen(false)}
-                className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                style={{ transform: "translateZ(60px)" }}
+                className="absolute right-4 top-4 z-50 flex h-10 w-10 touch-manipulation items-center justify-center rounded-full bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path
@@ -747,10 +883,9 @@ const Header = () => {
               </button>
 
               <div
-                className="relative z-10"
+                 className="relative z-10 pointer-events-none [&>*]:pointer-events-auto"
                 style={{
                   animation: "modal-float 6s ease-in-out infinite",
-                  transformStyle: "preserve-3d",
                 }}
               >
                 <div className="mb-6 flex justify-center">
@@ -787,59 +922,7 @@ const Header = () => {
                   team will get back to you within 24 hours.
                 </p>
 
-                <form
-                  className="space-y-4"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setIsModalOpen(false);
-                  }}
-                >
-                  <div style={{ transform: "translateZ(10px)" }}>
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
-                    />
-                  </div>
-                  <div style={{ transform: "translateZ(10px)" }}>
-                    <input
-                      type="email"
-                      placeholder="Email Address"
-                      className="w-full rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
-                    />
-                  </div>
-                  <div style={{ transform: "translateZ(10px)" }}>
-                    <textarea
-                      rows="3"
-                      placeholder="Your Message"
-                      className="w-full resize-none rounded-xl border border-cyan-400/20 bg-[#061a36]/50 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/60 focus:bg-[#061a36]/80 focus:shadow-[0_0_15px_rgba(34,211,238,0.1)]"
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(54,132,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_30px_rgba(54,132,255,0.5)] active:translate-y-0 active:scale-[0.98]"
-                    style={{ transform: "translateZ(25px)" }}
-                  >
-                    <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-                      <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[250%] bg-white/30 blur-[2px] group-hover:[animation:ei-shine_0.9s_ease]" />
-                    </span>
-                    <span className="relative">Send Message</span>
-                    <svg
-                      className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                    >
-                      <path
-                        d="M4 10H16M10 4L16 10L10 16"
-                        stroke="white"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </form>
+                <ConnectForm />
               </div>
             </div>
           </div>
