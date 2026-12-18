@@ -23,18 +23,7 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/website" element={<Page title="Website" />} />
-            <Route path="/mobile-app" element={<Page title="Mobile App" />} />
-            <Route path="/maintenance" element={<Page title="Maintenance" />} />
-            <Route path="/website-maintenance" element={<Page title="Website Maintenance" />} />
-            <Route path="/application-maintenance" element={<Page title="Application Maintenance" />} />
-            <Route path="/technical-support" element={<Page title="Technical Support" />} />
-            <Route path="/seo" element={<Page title="SEO" />} />
-            <Route path="/about" element={<Page title="About Us" />} />
-            <Route path="/blog" element={<Page title="Blog" />} />
-            <Route path="/contact" element={<Page title="Contact Us" />} />
-            <Route path="/privacy-policy" element={<Page title="Privacy Policy" />} />
-            <Route path="*" element={<Page title="404 - Page Not Found" />} />
+            
           </Routes>
         </main>
       </div>
