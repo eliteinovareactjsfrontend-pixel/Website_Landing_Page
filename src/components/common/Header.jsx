@@ -20,15 +20,13 @@ const navItems = [
     name: "Mobile App",
     href: "https://www.eliteinovatechpvtltd.in/html/mobile.html",
   },
-  // {
-  //   name: "Maintenance",
-  //   path: "/maintenance",
-  //   dropdown: [
-  //     { name: "Website Maintenance", path: "/website-maintenance" },
-  //     { name: "Application Maintenance", path: "/application-maintenance" },
-  //     { name: "Technical Support", path: "/technical-support" },
-  //   ],
-  // },
+    {
+    name: "Maintenance",
+    dropdown: [
+      { name: "Website Maintenance", href: "https://www.eliteinovatechpvtltd.in/html/websitemodification.html" },
+      { name: "Mobile App Maintenance", href: "https://www.eliteinovatechpvtltd.in/html/appmaintain.html" },
+    ],
+  },
   {
     name: "SEO",
     href: "https://www.eliteinovatechpvtltd.in/html/seo.html",
@@ -115,6 +113,7 @@ const tabs = [
   { name: "Home", label: "Home", d: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" },
   { name: "Website", label: "Website", d: "M3 4h18v12H3zM8 20h8M12 16v4" },
   { name: "Mobile App", label: "App", d: "M7 2h10v20H7zM11 18h2" },
+  { name: "Maintenance", label: "Maintain", d: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6Z" },
   { name: "SEO", label: "SEO", d: "M3 17l6-6 4 4 8-8M15 7h6v6" },
   { name: "About Us", label: "About", d: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01" },
   { name: "Blog", label: "Blog", d: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" },
@@ -123,13 +122,25 @@ const tabs = [
 
 const MobileTabs = () => {
   const [active, setActive] = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const maintenance = navItems.find((n) => n.name === "Maintenance");
+
+  // tap anywhere outside to close the menu
+  useEffect(() => {
+    const close = (e) => {
+      if (!navRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
 
   return (
-    <nav className="relative grid grid-cols-7 border-t border-cyan-400/20 bg-gradient-to-r from-[#102b50] via-[#183b67] to-[#102b50] md:hidden">
+    <nav ref={navRef} className="relative z-20 grid grid-cols-8 border-t border-cyan-400/20 bg-gradient-to-r from-[#102b50] via-[#183b67] to-[#102b50] md:hidden">
       {tabs.map((t) => {
         const item = navItems.find((n) => n.name === t.name);
         const on = active === t.name;
-        const cls = `relative flex flex-col items-center gap-0.5 py-1 text-[9px] font-semibold transition ${
+        const cls = `relative flex flex-col items-center gap-0.5 py-1 text-[8.5px] font-semibold transition ${
           on ? "bg-cyan-400/15 text-cyan-300" : "text-slate-200"
         }`;
         const inner = (
@@ -138,12 +149,24 @@ const MobileTabs = () => {
               <path d={t.d} />
             </svg>
             {t.label}
-            {on && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5]" />}
+            {on && <span className="absolute inset-x-1.5 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#00b9ed] via-[#3684ff] to-[#9145f5]" />}
           </>
         );
+        const select = () => {
+          setActive(t.name);
+          setMenuOpen(false);
+        };
+
+        if (item.dropdown) {
+          return (
+            <button key={t.name} type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)} className={cls}>
+              {inner}
+            </button>
+          );
+        }
 
         return item.href ? (
-          <a key={t.name} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setActive(t.name)} className={cls}>
+          <a key={t.name} href={item.href} target="_blank" rel="noopener noreferrer" onClick={select} className={cls}>
             {inner}
           </a>
         ) : (
@@ -151,7 +174,7 @@ const MobileTabs = () => {
             key={t.name}
             to={item.path}
             onClick={() => {
-              setActive(t.name);
+              select();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className={cls}
@@ -160,6 +183,27 @@ const MobileTabs = () => {
           </Link>
         );
       })}
+
+     {menuOpen && (
+                <div className="absolute left-[43.75%] top-full mt-1 w-40 -translate-x-1/2 overflow-hidden rounded-lg border border-cyan-300/60 bg-gradient-to-br from-[#1e4fa8] to-[#4b2e91] p-1 shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+          {maintenance.dropdown.map((sub) => (
+            <a
+              key={sub.name}
+              href={sub.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setActive("Maintenance");
+                setMenuOpen(false);
+              }}
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-semibold text-white active:bg-white/20"
+            >
+               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
+              {sub.name}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   );
 };
@@ -174,6 +218,7 @@ const drawerIcons = {
   Blog: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3",
   "Contact Us": "M3 5h18v14H3zM3 7l9 6 9-6",
   "Privacy Policy": "M12 3l8 3v6c0 4.5-3 8-8 9-5-1-8-4.5-8-9V6z",
+    Maintenance: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6Z",
 };
 
 const drawerBrands = [
@@ -191,6 +236,7 @@ const DrawerIcon = ({ d, on }) => (
 );
 
 const MobileDrawer = ({ open, onClose, onConnect, pathname }) => {
+    const [subOpen, setSubOpen] = useState(false);
   useEffect(() => {
     if (!open) return undefined;
     document.body.style.overflow = "hidden";
@@ -223,6 +269,21 @@ const MobileDrawer = ({ open, onClose, onConnect, pathname }) => {
           {navItems.map((item) => {
             const on = item.path === pathname;
             const inner = (<><DrawerIcon d={drawerIcons[item.name]} on={on} />{item.name}</>);
+            if (item.dropdown) {
+              return (
+                <div key={item.name}>
+                  <button type="button" onClick={() => setSubOpen((o) => !o)} aria-expanded={subOpen} className={`${row(false)} w-full`}>
+                    {inner}
+                    <Chevron open={subOpen} className="ml-auto" />
+                  </button>
+                  {subOpen && item.dropdown.map((sub) => (
+                    <a key={sub.name} href={sub.href} target="_blank" rel="noopener noreferrer" onClick={onClose} className={`${row(false)} pl-12`}>
+                      {sub.name}
+                    </a>
+                  ))}
+                </div>
+              );
+            }
             return item.href ? (
               <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClose} className={row(false)}>{inner}</a>
             ) : (
@@ -649,6 +710,18 @@ const Header = () => {
                         >
                           {item.name}
                         </a>
+                      ) : item.dropdown ? (
+                        <button
+                          type="button"
+                          onClick={openDropdown}
+                          onFocus={() => setHoverIdx(i)}
+                          onBlur={() => setHoverIdx(null)}
+                          aria-expanded={desktopDropdown}
+                          className={linkClass}
+                        >
+                          {item.name}
+                          <Chevron open={desktopDropdown} className={highlighted ? "text-cyan-300" : ""} />
+                        </button>
                       ) : (
                         /* INTERNAL ROUTE */
                         <NavLink
@@ -679,31 +752,20 @@ const Header = () => {
                           <div className="relative rounded-2xl border border-cyan-400/25 bg-[#0b2041]/95 p-2 shadow-[0_10px_40px_rgba(0,0,0,0.45),0_0_25px_rgba(34,211,238,0.08)] backdrop-blur-xl">
                             <span className="absolute -top-1.5 left-8 h-3 w-3 rotate-45 border-l border-t border-cyan-400/25 bg-[#0b2041]" />
                             {item.dropdown.map((sub, j) => (
-                              <NavLink
+                              <a
                                 key={sub.name}
-                                to={sub.path}
-                                style={{
-                                  transitionDelay: desktopDropdown
-                                    ? `${80 + j * 70}ms`
-                                    : "0ms",
-                                }}
-                                className={({ isActive }) =>
-                                  `group/sub relative flex items-center gap-3 overflow-hidden rounded-xl px-4 py-3 text-sm transition-all duration-300 hover:bg-cyan-400/10 hover:text-cyan-300 ${
-                                    desktopDropdown
-                                      ? "translate-x-0 opacity-100"
-                                      : "-translate-x-3 opacity-0"
-                                  } ${
-                                    isActive
-                                      ? "bg-cyan-400/10 text-cyan-300"
-                                      : "text-slate-300"
-                                  }`
-                                }
+                                href={sub.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setDesktopDropdown(false)}
+                                style={{ transitionDelay: desktopDropdown ? `${80 + j * 70}ms` : "0ms" }}
+                                className={`group/sub relative flex items-center gap-3 overflow-hidden rounded-xl px-4 py-3 text-sm text-slate-300 transition-all duration-300 hover:bg-cyan-400/10 hover:text-cyan-300 ${
+                                  desktopDropdown ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
+                                }`}
                               >
                                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-400/40 transition-all duration-300 group-hover/sub:scale-150 group-hover/sub:bg-cyan-300 group-hover/sub:shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-                                <span className="transition-transform duration-300 group-hover/sub:translate-x-1">
-                                  {sub.name}
-                                </span>
-                              </NavLink>
+                                <span className="transition-transform duration-300 group-hover/sub:translate-x-1">{sub.name}</span>
+                              </a>
                             ))}
                           </div>
                         </div>

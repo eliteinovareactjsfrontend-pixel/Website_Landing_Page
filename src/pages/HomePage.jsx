@@ -27,7 +27,7 @@ import PROP_LOGO from "../assets/properties-logo.png";
 
 // Product Categories images (src/assets/products/)
 import PC_WEB_IMG from "../assets/web-design.png";
-import PC_ECOM_IMG from "../assets/ecommerce-web.png";
+import PC_MAINT_IMG from "../assets/maintenance.png";
 import PC_MOBILE_IMG from "../assets/mobile-app.png";
 import PC_SEO_IMG from "../assets/seo.png";
 
@@ -1883,19 +1883,7 @@ const categories = [
     back: "from-[#0b2c63] via-[#0a2150] to-[#07163a]",
     icon: (<><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4M7 9h6M7 12h10" /></>),
   },
-  {
-    key: "ecommerce",
-    title: "E-Commerce Web Application Development",
-    text: "The process of building online stores with features for product display, shopping carts, and secure payments.",
-    image: PC_ECOM_IMG,
-    imgPos: "50% 35%",
-    href: `${SITE}/html/website.html`,
-    c: "#fb923c",
-    c2: "#f59e0b",
-    back: "from-[#3a1d0b] via-[#2a1a2e] to-[#0b1a3a]",
-    icon: (<><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></>),
-  },
-  {
+   {
     key: "mobile",
     title: "Mobile App Design & Development",
     text: "Creating user-friendly mobile apps with intuitive design and robust functionality for iOS and Android.",
@@ -1906,6 +1894,18 @@ const categories = [
     c2: "#ec4899",
     back: "from-[#2b1660] via-[#1c1b5e] to-[#0f1a48]",
     icon: (<><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>),
+  },
+    {
+    key: "maintenance",
+    title: "Maintenance Services",
+    text: "Keep your websites and mobile apps secure, updated and performing smoothly with our reliable maintenance services.",
+    image: PC_MAINT_IMG,
+    imgPos: "50% 40%",
+    href: "/maintenance",
+    c: "#fb923c",
+    c2: "#f59e0b",
+    back: "from-[#3a1d0b] via-[#2a1a2e] to-[#0b1a3a]",
+    icon: (<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6Z" />),
   },
   {
     key: "seo",
@@ -2143,31 +2143,55 @@ const ProductCategories = () => {
   );
 };
 
-// ===== WEB APPLICATION DEVELOPMENT (11 type cards) =====
+// ===== WEB APPLICATION DEVELOPMENT (23 type cards) =====
 // Edit text / colours here only.
 const webApps = [
-  { title: "Business Website", text: "Corporate or company profile, service listing, contact forms, about us.", c: "#22d3ee", c2: "#3b82f6",
+  { title: "Business Website", text: "A professional website showcasing your company profile, services, business information, achievements and enquiry forms to build trust and attract potential customers.", c: "#22d3ee", c2: "#3b82f6",
     icon: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></>) },
-  { title: "E-commerce Web Application", text: "Online stores with product listings, shopping cart, secure payments and order management.", c: "#fb923c", c2: "#f59e0b",
+  { title: "E-commerce Web Application", text: "An online shopping platform featuring product listings, shopping carts, secure payment gateways, order tracking and customer account management.", c: "#fb923c", c2: "#f59e0b",
     icon: (<><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></>) },
-  { title: "Portfolio Website", text: "Showcasing creative work, ideal for designers, photographers, etc.", c: "#c084fc", c2: "#ec4899",
+  { title: "Portfolio Website", text: "A creative online portfolio displaying projects, professional skills, work experience and achievements to showcase expertise and attract potential clients.", c: "#c084fc", c2: "#ec4899",
     icon: (<><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 9" /></>) },
-  { title: "Blog or News Web Application", text: "Article publishing, categorization, comments, SEO features.", c: "#34d399", c2: "#06b6d4",
+  { title: "Blog or News Web Application", text: "A content publishing platform featuring articles, categories, author profiles, comments and SEO tools to share information and engage readers.", c: "#34d399", c2: "#06b6d4",
     icon: (<><path d="M5 4h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" /><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h5" /></>) },
-  { title: "Landing Page", text: "For marketing campaigns, product launches, or lead generation.", c: "#fb7185", c2: "#f59e0b",
+  { title: "Landing Page", text: "A focused, conversion-driven webpage designed to promote products, services or campaigns and generate customer enquiries, registrations and sales.", c: "#fb7185", c2: "#f59e0b",
     icon: (<><path d="M5 19c0-4 2-7 6-10l5-4 3 3-4 5c-3 4-6 6-10 6Z" /><circle cx="15" cy="9" r="1.3" /><path d="M4 20l3-1" /></>) },
-  { title: "Educational Web Application", text: "Online courses, quizzes, student dashboards, certification.", c: "#3b9cff", c2: "#8b5cf6",
+  { title: "Educational Web Application", text: "An online learning platform offering courses, video lessons, quizzes, student dashboards, progress tracking and digital certificates.", c: "#3b9cff", c2: "#8b5cf6",
     icon: (<><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6" /></>) },
-  { title: "Membership Web Application", text: "Restricted content, user subscriptions, tiered access.", c: "#f5b942", c2: "#fb923c",
+  { title: "Membership Web Application", text: "A subscription-based platform providing member registration, secure logins, payment management, membership plans and exclusive content access.", c: "#f5b942", c2: "#fb923c",
     icon: (<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 14h3" /></>) },
-  { title: "Forum or Community Web Application", text: "User discussions, threads, user profiles.", c: "#38bdf8", c2: "#22d3ee",
+  { title: "Forum or Community Web Application", text: "An interactive community platform where users can create discussions, share knowledge, ask questions and connect through user profiles.", c: "#38bdf8", c2: "#22d3ee",
     icon: (<><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9h8M8 12h5" /></>) },
-  { title: "Event Website", text: "Event details, registration, ticketing, schedule management.", c: "#e879f9", c2: "#8b5cf6",
+  { title: "Event Website", text: "An event management platform featuring event schedules, online registrations, ticket bookings, speaker information and attendee management.", c: "#e879f9", c2: "#8b5cf6",
     icon: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>) },
-  { title: "Non-profit / NGO Web Application", text: "Donation systems, volunteer signups, impact stories.", c: "#f87171", c2: "#ec4899",
+  { title: "Non-profit / NGO Web Application", text: "A digital platform supporting charitable organisations with online donations, volunteer registrations, fundraising campaigns and social impact updates.", c: "#f87171", c2: "#ec4899",
     icon: (<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />) },
-  { title: "Real Estate Web Application", text: "Property listings, filtering, contact agents.", c: "#2dd4bf", c2: "#34d399",
-    icon: (<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />) },
+  { title: "Online Directory & Listing Web Application", text: "A searchable online directory that helps users discover businesses, professional services and organisations through categories, location filters, detailed profiles and contact information.", c: "#2dd4bf", c2: "#34d399",
+    icon: (<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" />) },
+  { title: "Booking & Appointment Web Application", text: "A convenient booking platform allowing customers to schedule appointments, select available time slots, receive confirmations and manage bookings online.", c: "#22d3ee", c2: "#3b82f6",
+    icon: (<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4" />) },
+  { title: "Healthcare Web Application", text: "A healthcare management platform supporting doctor appointments, patient registrations, medical records, prescriptions and hospital administration.", c: "#fb7185", c2: "#f59e0b",
+    icon: (<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" />) },
+  { title: "Restaurant & Food Ordering Web Application", text: "An online food ordering platform featuring digital menus, table reservations, food customisation, online payments and order tracking.", c: "#fb923c", c2: "#f59e0b",
+    icon: (<path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M18 3c-3 2-3 8 0 10v8" />) },
+  { title: "Job Portal & Recruitment Web Application", text: "A recruitment platform connecting employers and job seekers through job listings, resume uploads, applications and candidate management.", c: "#3b9cff", c2: "#8b5cf6",
+    icon: (<path d="M3 7h18v13H3zM9 7V4h6v3M3 13h18" />) },
+  { title: "Multi-Vendor Marketplace Web Application", text: "A marketplace connecting multiple sellers and buyers with product management, seller dashboards, secure payments, commissions and order tracking.", c: "#c084fc", c2: "#ec4899",
+    icon: (<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6" />) },
+  { title: "Travel & Hotel Booking Web Application", text: "A travel reservation platform offering destination discovery, hotel bookings, travel packages, availability checks and online payment facilities.", c: "#38bdf8", c2: "#22d3ee",
+    icon: (<path d="M21 3L3 11l7 3 3 7zM10 14l11-11" />) },
+  { title: "CRM Web Application", text: "A customer relationship management platform that organises customer information, tracks sales leads, manages follow-ups and improves business relationships.", c: "#34d399", c2: "#06b6d4",
+    icon: (<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-8 14-8 14 0M17 8h5M19.500 5.500v5" />) },
+  { title: "Project Management Web Application", text: "A collaborative workspace for managing projects, assigning tasks, monitoring deadlines, tracking progress and coordinating team activities.", c: "#f5b942", c2: "#fb923c",
+    icon: (<path d="M4 4h16v16H4zM9 4v16M15 4v16" />) },
+  { title: "SaaS Web Application", text: "A cloud-based software platform providing subscription services, user accounts, automated workflows, data management and scalable online tools.", c: "#e879f9", c2: "#8b5cf6",
+    icon: (<path d="M7 18a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8z" />) },
+  { title: "Inventory & Stock Management Web Application", text: "A business inventory platform for managing stock levels, product records, supplier details, purchase orders and inventory reports.", c: "#f87171", c2: "#ec4899",
+    icon: (<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" />) },
+  { title: "Logistics & Delivery Management Web Application", text: "A logistics platform for managing shipments, delivery schedules, vehicle information, order tracking and delivery status updates.", c: "#2dd4bf", c2: "#34d399",
+    icon: (<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01" />) },
+  { title: "Finance & Billing Web Application", text: "A financial management platform for generating invoices, recording transactions, tracking expenses, managing payments and creating financial reports.", c: "#22d3ee", c2: "#3b82f6",
+    icon: (<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />) },
 ];
 
 const WebAppCard = ({ w, i, shown }) => (
@@ -2258,7 +2282,7 @@ const WebAppCard = ({ w, i, shown }) => (
 
         <h4 className="mt-4 text-[17px] font-bold leading-snug text-white">{w.title}</h4>
         <span className="mt-2 block h-[3px] w-10 rounded-full transition-all duration-500 group-hover:w-24" style={{ background: `linear-gradient(90deg, ${w.c}, ${w.c2})`, boxShadow: `0 0 10px ${w.c}` }} />
-        <p className="mt-2.5 text-[14px] leading-relaxed text-slate-300">{w.text}</p>
+        <p className="mt-2.5 text-[13px] leading-relaxed text-slate-300">{w.text}</p>
       </div>
 
       {/* animated gradient border on hover */}
@@ -2283,6 +2307,7 @@ const WebApplications = () => {
   const hoverRef = useRef(false);
   const speedRef = useRef(1); // 1 = running, 0 = stopped (eases between them)
   const tapStopRef = useRef(false); // mobile: tap to stop or start
+  const touchX = useRef(null);
 
   // cards per screen: 4 desktop, 2 tablet, 1 mobile
   useEffect(() => {
@@ -2402,7 +2427,7 @@ useEffect(() => {
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-cyan-300/70 sm:w-20" />
           </div>
           <h3 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
-            Web Application <span className="ab-grad">Development</span>
+            Web Application <span className="ab-grad">Design &amp; Development</span>
           </h3>
         </div>
 
@@ -2467,39 +2492,56 @@ useEffect(() => {
 
 // ===== EXPLORE MOBILE APP FEATURES =====
 const mobileFeatures = [
-  { title: "E-commerce App", c: "#fb923c", text: "Online shopping, product catalog, payment gateway, order tracking.",
-    icon: <><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" /></> },
-  { title: "Social Networking App", c: "#38bdf8", text: "Connect, share and engage with friends and communities anytime, anywhere. Stay social, stay updated.",
-    icon: <><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.3 11 15.7 7M8.3 13l7.4 4" /></> },
-  { title: "Educational App", c: "#3b9cff", text: "Learn anytime, anywhere with interactive lessons, quizzes and expert guidance, all in one app.",
-    icon: <><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6" /></> },
-  { title: "Healthcare & Fitness App", c: "#fb7185", text: "Doctor booking, telemedicine, workout plans, health monitoring.",
-    icon: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /><path d="M8 11.5h2l1-2 2 4 1-2h2" /></> },
-  { title: "News & Magazine App", c: "#f5b942", text: "Article feeds, push notifications, category filtering.",
-    icon: <><path d="M5 4h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" /><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h5" /></> },
-  { title: "Finance & Banking App", c: "#34d399", text: "Wallets, transactions, expense tracking, crypto trading.",
-    icon: <path d="M3 9l9-5 9 5H3ZM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" /> },
-  { title: "Travel & Tourism App", c: "#22d3ee", text: "Explore, plan and book your next adventure with ease. Your perfect trip starts here.",
-    icon: <path d="M21 3 3 10l7 3 3 8 8-18ZM10 13l5-5" /> },
-  { title: "Productivity App", c: "#a78bfa", text: "Stay organized and focused with to-do lists, calendar, reminders and file management.",
-    icon: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M9 3h6v3H9zM8 11l2 2 4-4M8 17h8" /></> },
-  { title: "Entertainment & Streaming App", c: "#f87171", text: "Music, video streaming and podcast apps (like Netflix, Spotify).",
-    icon: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3V9Z" /></> },
-  { title: "Event or Ticket Booking App", c: "#e879f9", text: "Event listings, booking, e-tickets, reminders.",
-    icon: <><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7Z" /><path d="M14 7v10" /></> },
-  { title: "Gaming App", c: "#c084fc", text: "Casual games, strategy games, multiplayer or AR/VR games.",
-    icon: <><rect x="2" y="7" width="20" height="11" rx="5.5" /><path d="M7 10.5v4M5 12.5h4M16 11h.01M18 14h.01" /></> },
-  { title: "Real Estate App", c: "#2dd4bf", text: "Find, buy or rent your dream property with smart search, real-time listings, agent contact and visit scheduling.",
-    icon: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" /> },
-  { title: "Food & Restaurant App", c: "#f97316", text: "Menu browsing, ordering, table booking, delivery tracking.",
-    icon: <path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 21V3c-2 1-3 4-3 7v3h3" /> },
-  { title: "Job & Recruitment App", c: "#60a5fa", text: "Job search, resume upload, recruiter profiles, alerts.",
-    icon: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></> },
-  { title: "Voice Search & Voice Commands", c: "#06b6d4", text: "Supports hands-free navigation and accessibility.",
-    icon: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></> },
-  { title: "Dark Mode & Dynamic Themes", c: "#818cf8", text: "Lets users switch manually or follow system preferences.",
-    icon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /> },
+  { title: "E-commerce App", c: "#fb923c", text: "An online shopping application featuring product catalogs, smart search, shopping carts, secure payment options, order tracking and personalised shopping experiences.",
+    icon: <path d="M3 4h3l3 11h9l3-8H7M10 20h.01M17 20h.01" /> },
+  { title: "Social Networking App", c: "#38bdf8", text: "A social platform that allows users to create profiles, share photos and videos, connect with friends, exchange messages and engage with online communities.",
+    icon: <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 10a2.5 2.5 0 1 0 0-5M2 20c0-7 12-7 12 0M17 14c3 0 5 2 5 6" /> },
+  { title: "Educational App", c: "#3b9cff", text: "An interactive learning application offering online courses, video lessons, quizzes, study materials, progress tracking and personalised learning experiences.",
+    icon: <path d="M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6" /> },
+  { title: "Healthcare & Fitness App", c: "#fb7185", text: "A health and wellness application supporting doctor appointments, fitness tracking, workout plans, health monitoring, medication reminders and wellness management.",
+    icon: <path d="M3 12h4l2-6 4 12 2-6h6" /> },
+  { title: "News & Magazine App", c: "#f5b942", text: "A digital reading platform providing the latest news, articles, magazine content, personalised feeds, category filters and instant notifications.",
+    icon: <path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" /> },
+  { title: "Finance & Banking App", c: "#34d399", text: "A financial management application supporting account access, digital payments, fund transfers, transaction history, expense tracking and secure banking services.",
+    icon: <path d="M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" /> },
+  { title: "Travel & Tourism App", c: "#22d3ee", text: "A travel companion application offering destination discovery, hotel and flight bookings, travel itineraries, local guides and reservation management.",
+    icon: <path d="M21 3L3 11l7 3 3 7zM10 14l11-11" /> },
+  { title: "Productivity App", c: "#a78bfa", text: "A productivity application helping users organise daily activities through task lists, calendars, reminders, note-taking, file management and progress tracking.",
+    icon: <path d="M4 4h16v16H4zM8 12l3 3 5-6" /> },
+  { title: "Entertainment & Streaming App", c: "#f87171", text: "An entertainment platform offering movies, television shows, music and podcasts with personalised recommendations, playlists and on-demand streaming.",
+    icon: <path d="M3 5h18v14H3zM10 9l6 3-6 3z" /> },
+  { title: "Event & Ticket Booking App", c: "#e879f9", text: "An event discovery and booking application featuring event listings, seat selection, digital tickets, secure payments, booking confirmations and event reminders.",
+    icon: <path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v10" /> },
+  { title: "Gaming App", c: "#c084fc", text: "An interactive gaming platform featuring casual games, puzzles, strategy challenges, multiplayer experiences, player profiles and achievement tracking.",
+    icon: <path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM7 11v3M5.500 12.500h3M16 12h.01" /> },
+  { title: "Food & Restaurant App", c: "#f97316", text: "A food service application offering digital menus, online ordering, table reservations, secure payments, delivery tracking and restaurant information.",
+    icon: <path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M18 3c-3 2-3 8 0 10v8" /> },
+  { title: "Job & Recruitment App", c: "#60a5fa", text: "A career platform connecting job seekers and employers through job searches, resume uploads, job applications, recruiter profiles and application updates.",
+    icon: <path d="M3 7h18v13H3zM9 7V4h6v3M3 13h18" /> },
+  { title: "Voice Search & Voice Commands", c: "#06b6d4", text: "A voice-enabled application experience supporting speech recognition, hands-free navigation, voice-based searches and convenient voice-controlled interactions.",
+    icon: <path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3" /> },
+  { title: "Messaging & Chat App", c: "#818cf8", text: "A real-time communication application supporting private messaging, group chats, voice and video calls, multimedia sharing and instant notifications.",
+    icon: <path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5" /> },
+  { title: "Grocery Shopping App", c: "#2dd4bf", text: "An online grocery platform featuring product categories, shopping lists, delivery scheduling, secure payments, order tracking and repeat purchases.",
+    icon: <path d="M4 9h16l-2 11H6zM8 9l4-6 4 6" /> },
+  { title: "On-Demand Service App", c: "#fb923c", text: "A service booking application connecting customers with professionals for home repairs, cleaning, maintenance and other everyday services through scheduling and online payments.",
+    icon: <path d="M14 6a4 4 0 0 0 5 5L9 21l-4-4L15 7M14 6l3-3 1 4 4 1-3 3" /> },
+  { title: "Delivery & Logistics App", c: "#38bdf8", text: "A delivery management solution supporting shipment bookings, parcel tracking, delivery partner management, route updates and real-time delivery notifications.",
+    icon: <path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01" /> },
+  { title: "Music & Audio App", c: "#e879f9", text: "An audio entertainment platform offering music streaming, podcasts, playlists, audio downloads, personalised recommendations and playback controls.",
+    icon: <path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" /> },
+  { title: "Photo & Video Editing App", c: "#f87171", text: "A creative editing application providing photo enhancement, video trimming, filters, transitions, visual effects, text overlays and content export tools.",
+    icon: <path d="M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /> },
+  { title: "Language Learning App", c: "#a78bfa", text: "An interactive language learning platform offering vocabulary lessons, grammar exercises, pronunciation practice, quizzes and personalised learning progress.",
+    icon: <path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0zM3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18" /> },
+  { title: "Business & Enterprise Management App", c: "#3b9cff", text: "A business operations application supporting employee management, task coordination, sales tracking, business reports and streamlined organisational workflows.",
+    icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /> },
+  { title: "Vehicle Rental & Ride Booking App", c: "#f5b942", text: "A transportation application enabling users to book rides, rent vehicles, compare fares, track journeys, manage reservations and make secure payments.",
+    icon: <path d="M5 11l2-6h10l2 6M3 11h18v7H3zM7 15h.01M17 15h.01M6 18v2M18 18v2" /> },
+  { title: "Pet Care & Veterinary App", c: "#34d399", text: "A pet management application offering veterinary appointments, vaccination reminders, pet health records, grooming bookings and access to pet care services.",
+    icon: <path d="M12 13c-4 0-7 7-3 7 2 0 1-1 3-1s1 1 3 1c4 0 1-7-3-7zM5 11h.01M9 6h.01M15 6h.01M19 11h.01" /> },
 ];
+
 
 // sizes from the reference image (centre card first)
 const M_HEIGHT = 322;
@@ -2563,8 +2605,9 @@ const unit = vw < 700
       <div ref={ref} className={`bu-reveal text-center ${shown ? "bu-in" : ""}`}>
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">Mobile Solutions</span>
         <h3 className="mt-3 max-md:mt-1.5 text-2xl max-md:text-xl font-extrabold text-white sm:text-3xl lg:text-4xl">
-          Explore Mobile App <span className="ab-grad">Features</span>
+          Mobile App <span className="ab-grad">Design &amp; Development</span>
         </h3>
+
 
         <div className="relative mt-6 max-md:mt-2">
           <button type="button" onClick={() => go(-1)} aria-label="Previous feature" className={`${arrowCls} left-0`}>‹</button>
